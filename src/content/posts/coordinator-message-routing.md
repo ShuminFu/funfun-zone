@@ -118,7 +118,7 @@ tags:
 <div class="lsw"><label for="lang-zh" lang="zh-CN">中文</label><label for="lang-en" lang="en">English</label></div>
 <section class="lz" lang="zh-CN">
 <p>这一天我在一个 Claude 项目里干活。项目里有一个主对话，每件工作另有自己的线程（thread）。一天下来我往主对话里丢了十来条消息：有的开出了新线程，有的当场得到回答，有的被转进了已有的线程。于是我问接待我的那个 Claude：你是怎么分的？和我们自己做的 Super Agent 引擎比，哪种做法更好？</p>
-<p>这篇把它的回答、我当天看到的行为，和 Super Agent（下文叫 SA）引擎的做法摆在一起。主对话里的那个 Claude 下文叫<strong>协调者</strong>。协调者这一边，我只写看得见的行为，不猜它内部怎么写的。引擎这一边根据 2026 年 12 月 2 日的代码写成，我只读了代码，<strong>没有为这篇文章重新跑测试</strong>。</p>
+<p>这篇把它的回答、我当天看到的行为，和 <a href="/posts/super-agent-mechanism/">Super Agent</a>（下文叫 SA）引擎的做法摆在一起。主对话里的那个 Claude 下文叫<strong>协调者</strong>。协调者这一边，我只写看得见的行为，不猜它内部怎么写的。引擎这一边根据 2026 年 12 月 2 日的代码写成，我只读了代码，<strong>没有为这篇文章重新跑测试</strong>。</p>
 
 <div class="tldr"><p>一句话：协调者读懂每条消息的意思，再从三个动作里选一个。引擎让每条事件按固定顺序过一串检查，只在三处问一个很小的模型。没有哪种做法处处更好：没人盯着时，引擎的做法更安全；人就在对话里时，协调者的做法更好用。</p></div>
 
@@ -227,7 +227,7 @@ tags:
 <section class="le" lang="en" data-alt-lang>
 <p class="alt-title">Which thread gets the message: a coordinator that reads for meaning, and an engine with fixed checks</p>
 <p>I spent this day working in a Claude project. The project has one main chat, and each piece of work has its own thread. During the day I dropped about ten messages into the main chat. Some started a new thread, some got an answer on the spot, and some were sent into a thread that already existed. So I asked the Claude that receives me there: how do you decide? And compared with the Super Agent engine we build ourselves, which way is better?</p>
-<p>This post puts three things side by side: its answer, the behaviour I saw that day, and how the Super Agent (SA) engine routes events. I call the Claude in the main chat the <strong>coordinator</strong>. For the coordinator I describe only behaviour that can be seen, and I do not guess how it is built inside. The engine side is written from the code as of 2 December 2026. I read the code and <strong>did not run the tests again for this post</strong>.</p>
+<p>This post puts three things side by side: its answer, the behaviour I saw that day, and how the <a href="/posts/super-agent-mechanism/#en">Super Agent</a> (SA) engine routes events. I call the Claude in the main chat the <strong>coordinator</strong>. For the coordinator I describe only behaviour that can be seen, and I do not guess how it is built inside. The engine side is written from the code as of 2 December 2026. I read the code and <strong>did not run the tests again for this post</strong>.</p>
 
 <div class="tldr"><p>In one sentence: the coordinator reads each message for its meaning and picks one of three moves. The engine sends each event through a fixed order of checks and asks a very small model at only three of them. Neither way is better everywhere. The engine's way is safer when nobody is watching. The coordinator's way works better when a person is in the conversation.</p></div>
 
