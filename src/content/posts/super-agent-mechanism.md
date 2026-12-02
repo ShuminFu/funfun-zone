@@ -22,29 +22,70 @@ tags:
 .html-embed .said{border-left:2px solid var(--accent);padding:2px 14px;margin:20px 0;color:var(--foreground)}
 .html-embed .said p{margin:0}
 .html-embed .said small{display:block;margin-bottom:4px;font-size:13px;color:var(--muted-foreground)}
-.html-embed .fl{margin:28px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
-.html-embed .fl figcaption{margin-top:10px;font-size:14px;color:var(--muted-foreground);text-align:center;max-width:36em}
-.html-embed .fr{display:flex;align-items:center;justify-content:center;width:100%}
-.html-embed .fn{background:var(--muted);border:1px solid transparent;border-radius:10px;padding:10px 14px;text-align:center;flex:0 1 190px;min-width:0}
-.html-embed .fn b{display:block;font-size:15px;font-weight:600;color:var(--foreground);line-height:1.35}
-.html-embed .fn small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--muted-foreground)}
-.html-embed .fn.hi{background:transparent;border:2px solid var(--accent)}
-.html-embed .fa{flex:1 1 70px;min-width:56px;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px;font-size:12.5px;line-height:1.3;color:var(--muted-foreground);text-align:center}
-.html-embed .fa i{position:relative;display:block;width:100%;height:2px;background:currentColor}
-.html-embed .fa i::after{content:"";position:absolute;right:-2px;top:-4px;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.html-embed .fa.v{flex:none;max-width:none;flex-direction:row-reverse;justify-content:center;gap:10px;padding:6px 0}
-.html-embed .fa.v i,.html-embed .fr .fa.v i{width:2px;height:30px}
-.html-embed .fa.v i::after{right:auto;top:auto;left:-4px;bottom:-2px;border-top:8px solid currentColor;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
-.html-embed .fa.v span{width:12em;text-align:left}
-.html-embed .fo{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:10px;font-size:13px}
-.html-embed .fo span{padding:4px 10px;border-radius:999px;border:1px dashed var(--muted-foreground);color:var(--muted-foreground)}
+.html-embed .gf{margin:28px 0;padding:18px 16px 14px;border:1px solid color-mix(in srgb,var(--muted-foreground) 30%,transparent);border-radius:14px;background:color-mix(in srgb,var(--muted) 50%,transparent)}
+.html-embed .gf figcaption{margin:14px auto 0;font-size:14px;line-height:1.55;color:var(--muted-foreground);text-align:center;max-width:38em;text-wrap:balance}
+.html-embed .gg{display:grid;grid-template-columns:minmax(0,1fr) 108px minmax(0,1fr) 108px minmax(0,1fr);align-items:stretch}
+.html-embed .gg .c1{grid-column:1}.html-embed .gg .c2{grid-column:2}.html-embed .gg .c3{grid-column:3}.html-embed .gg .c4{grid-column:4}.html-embed .gg .c5{grid-column:5}
+.html-embed .gg .r1{grid-row:1}.html-embed .gg .r2{grid-row:2}.html-embed .gg .r3{grid-row:3}.html-embed .gg .r4{grid-row:4}.html-embed .gg .r5{grid-row:5}.html-embed .gg .r6{grid-row:6}.html-embed .gg .r7{grid-row:7}
+.html-embed .gg .r46{grid-row:4 / 7}
+.html-embed .gn{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:9px 10px;border-radius:10px;text-align:center;background:var(--background);border:1.5px solid color-mix(in srgb,var(--foreground) 50%,var(--background))}
+.html-embed .gn b{display:block;font-size:15px;font-weight:600;line-height:1.3;color:var(--foreground)}
+.html-embed .gn small{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--muted-foreground);text-wrap:balance}
+.html-embed .gn.eg{background:color-mix(in srgb,var(--accent) 13%,var(--background));border-color:var(--accent)}
+.html-embed .gn.wl{border-style:dashed;border-color:var(--muted-foreground)}
+.html-embed .gn.hi{border-width:3px}
+.html-embed .gn.pp{border-radius:999px}
+.html-embed .ga{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:0 7px;font-size:12.5px;line-height:1.3;color:var(--muted-foreground);text-align:center}
+.html-embed .ga::after{content:"";display:block;height:1.3em}
+.html-embed .ga span,.html-embed .gp span{text-wrap:balance}
+.html-embed .ga.bi::after{content:none}
+.html-embed .ga.bi i.b{margin-top:7px}
+.html-embed .ga.v.bi i.b{margin-top:0}
+.html-embed .ga i{position:relative;display:block;width:100%;height:2px;background:currentColor;color:color-mix(in srgb,var(--foreground) 55%,var(--background))}
+.html-embed .ga.ac i{color:var(--accent)}
+.html-embed .ga i::after{content:"";position:absolute;right:-1px;left:auto;top:-4px;bottom:auto;border:0 solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor}
+.html-embed .ga.lt i::after,.html-embed .ga.bi i.b::after,.html-embed .ga.bi.rv i.f::after{left:-1px;right:auto;border-width:5px 8px 5px 0;border-color:transparent;border-right-color:currentColor}
+.html-embed .ga.bi.rv i.b::after{right:-1px;left:auto;border-width:5px 0 5px 8px;border-color:transparent;border-left-color:currentColor}
+.html-embed .ga.v{position:relative;flex-direction:row;align-items:stretch;gap:12px;padding:5px 0;min-height:48px}
+.html-embed .ga.v::after{content:none}
+.html-embed .ga.v i{width:2px;height:auto;min-height:38px}
+.html-embed .ga.v i::after{left:-4px;right:auto;bottom:-1px;top:auto;border-width:8px 5px 0 5px;border-color:transparent;border-top-color:currentColor}
+.html-embed .ga.v.up i::after,.html-embed .ga.v i.b::after{left:-4px;right:auto;top:-1px;bottom:auto;border-width:0 5px 8px 5px;border-color:transparent;border-bottom-color:currentColor}
+.html-embed .ga.v span{position:absolute;top:50%;transform:translateY(-50%);left:calc(50% + 11px);width:max-content;max-width:10em;text-align:left}
+.html-embed .ga.v.ll span{left:auto;right:calc(50% + 11px);text-align:right}
+.html-embed .ga.v.bi span{left:calc(50% + 18px)}
+.html-embed .ga.v.bi span:first-child{left:auto;right:calc(50% + 18px);text-align:right}
+.html-embed .gb{grid-column:1 / -1;margin-top:16px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--background));text-align:center;font-size:14px;font-weight:600;line-height:1.45;color:var(--foreground)}
+.html-embed .gl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:16px;font-size:12.5px;line-height:1.4;color:var(--muted-foreground)}
+.html-embed .gl span{display:inline-flex;align-items:center;gap:7px}
+.html-embed .gl span::before{content:"";flex:none;width:20px;height:13px;border-radius:4px;background:var(--background);border:1.5px solid color-mix(in srgb,var(--foreground) 50%,var(--background))}
+.html-embed .gl .eg::before{background:color-mix(in srgb,var(--accent) 13%,var(--background));border-color:var(--accent)}
+.html-embed .gl .wl::before{border-style:dashed;border-color:var(--muted-foreground)}
+.html-embed .gp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:12px;font-size:13px;line-height:1.45}
+.html-embed .gp span{padding:4px 12px;border-radius:14px;border:1px dashed var(--muted-foreground);color:var(--muted-foreground);text-align:center}
+@media (min-width:641px){
+.html-embed .op{display:none}
+}
 @media (max-width:640px){
-.html-embed .fr{flex-direction:column}
-.html-embed .fr .fn{flex:none;width:min(100%,300px)}
-.html-embed .fr .fa{flex:none;max-width:none;flex-direction:row-reverse;justify-content:center;gap:10px;padding:6px 0}
-.html-embed .fr .fa i{width:2px;height:28px}
-.html-embed .fr .fa i::after{right:auto;top:auto;left:-4px;bottom:-2px;border-top:8px solid currentColor;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
-.html-embed .fr .fa span{width:12em;text-align:left}
+.html-embed .gf{padding:14px 8px 12px}
+.html-embed .od{display:none}
+.html-embed .gg.st{display:flex;flex-direction:column;align-items:center}
+.html-embed .gg.st .gn{width:min(100%,300px)}
+.html-embed .gg.st .gb{width:100%}
+.html-embed .gg.st .ga{position:relative;flex-direction:row;align-items:stretch;justify-content:center;gap:12px;width:100%;padding:5px 0;min-height:44px}
+.html-embed .gg.st .ga::after{content:none}
+.html-embed .gg.st .ga i,.html-embed .gg.st .ga.bi i.b{width:2px;height:auto;min-height:34px;margin-top:0}
+.html-embed .gg.st .ga i::after,.html-embed .gg.st .ga.bi.rv i.f::after{left:-4px;right:auto;bottom:-1px;top:auto;border-width:8px 5px 0 5px;border-color:transparent;border-top-color:currentColor}
+.html-embed .gg.st .ga i.b::after,.html-embed .gg.st .ga.bi.rv i.b::after{left:-4px;right:auto;top:-1px;bottom:auto;border-width:0 5px 8px 5px;border-color:transparent;border-bottom-color:currentColor}
+.html-embed .gg.st .ga span{position:absolute;top:50%;transform:translateY(-50%);left:calc(50% + 11px);right:auto;width:max-content;max-width:9.5em;text-align:left}
+.html-embed .gg.st .ga.bi span{left:calc(50% + 18px);max-width:8.5em}
+.html-embed .gg.st .ga.bi span:first-child{left:auto;right:calc(50% + 18px);text-align:right}
+.html-embed .gg.kp{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr) 50px minmax(0,1fr)}
+.html-embed .gg.kp .gn{padding:8px 2px}
+.html-embed .gg.kp .gn b{font-size:13px}
+.html-embed .gg.kp .gn small{display:none}
+.html-embed .gg.kp .ga{padding:0 2px;font-size:12px}
+.html-embed .gg.kp .ga.v span{max-width:5.6em}
 }
 .html-embed .lsr{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .html-embed .lsw{display:inline-flex;gap:2px;background:var(--muted);border-radius:999px;padding:3px;margin:0 0 20px}
@@ -72,7 +113,18 @@ tags:
 <li><strong>引擎</strong>是后端里的一段 Go 代码。只有它能写 SA 的状态，全部授权判断也都由它做。</li>
 <li><strong>执行会话</strong>是为一张工单开的无人值守编程 agent 会话，缺省是 Claude Code，也可以选 Codex 或 Cursor。它通常在自己的 git worktree 和分支里干活，只通过自己那一组工具向引擎报告。</li>
 </ul>
-<figure class="fl"><div class="fr"><div class="fn"><b>路由</b><small>对话里的工程师 agent</small></div><div class="fa"><span>请求开单</span><i></i></div><div class="fn hi"><b>引擎</b><small>代码 · 唯一能写状态</small></div><div class="fa"><span>启动 · 投递输入</span><i></i></div><div class="fn"><b>执行会话</b><small>每张工单一个</small></div></div><div class="fo"><span>执行会话的报告回到引擎</span><span>owner 在卡片上的回答直接进引擎</span></div><figcaption>进引擎的每一步都是一个请求，引擎核对之后可以拒绝；两边的模型互相不直接说话。</figcaption></figure>
+<figure class="gf"><div class="gg st">
+<div class="gn pp r1 c1"><b>owner</b><small>这台设备的主人</small></div>
+<div class="ga v r2 c1"><span>在对话里说一句</span><i></i></div>
+<div class="gn r3 c1"><b>路由</b><small>对话里的工程师 agent</small></div>
+<div class="ga r3 c2"><span>请求开单</span><i></i></div>
+<div class="gn eg hi r3 c3"><b>引擎</b><small>代码 · 唯一能写状态</small></div>
+<div class="ga bi r3 c4"><span>启动 · 输入</span><i class="f"></i><i class="b"></i><span>确认 · 报告</span></div>
+<div class="gn r3 c5"><b>执行会话</b><small>每张工单一个</small></div>
+<div class="ga od r1 c2"><span>在卡片上回答、停止</span><i></i></div>
+<div class="gn od r1 c3"><b>工单卡片</b><small>从存储渲染</small></div>
+<div class="ga bi v ac od r2 c3"><span>回答直接进引擎</span><i class="f"></i><i class="b"></i><span>报告更新卡片</span></div>
+</div><div class="gp op"><span>工单卡片从存储渲染，执行会话的报告直接更新它</span><span>owner 在卡片上的回答和停止直接进引擎，不经过路由</span></div><figcaption>进引擎的每一步都是一个请求，引擎核对之后可以拒绝；owner 在卡片上的回答不经过路由，两边的模型也不直接说话。</figcaption></figure>
 <p>这样分是因为三种会话里的模型都读得到别人写的文字，都可能出错，也都可能被说动。有两种更省事的做法被否决了。</p>
 <p>第一种是让对话里的 agent 自己记住工单状态。真实环境里出过这样的事：一条消息被拆成两次开单，两次都没有通过核对，对话里的 agent 却回复「两张都已开成」。所以状态只放在引擎里，agent 要说工单状态时先去读。</p>
 <p>第二种是只靠提示词规定谁能做什么。同事 @ 拉起的群运行，和 owner 自己的对话，用的是同一个角色，同一份提示词，提示词分不出这两种情况。所以工具列表只算一份索引：每次调用到达时，引擎重新检查调用方是谁，不对就用一个固定的错误码拒绝。</p>
@@ -84,7 +136,28 @@ tags:
 <li><strong>不推理。</strong>没有推理机，也没有传递推导。一条规则为什么命中，读它的字段就能说清。</li>
 <li><strong>不依赖别的包。</strong>规则、规则引擎、来源和去向都依赖词表，反过来不行。有一个测试专门守这个方向。</li>
 </ul>
-<figure class="fl"><div class="fr"><div class="fn"><b>人</b><small>某个来源里的一个账号</small></div><div class="fa"><span>发出</span><i></i></div><div class="fn hi"><b>事件</b><small>来源里发生的一件事</small></div><div class="fa"><span>属于</span><i></i></div><div class="fn"><b>话题</b><small>一串连续的事件</small></div></div><div class="fo"><span>事件落在一个地方</span><span>话题可以关于一个工作项</span></div><figcaption>来源适配器把外部世界映射成这五个实体；工单、关联和跟进由引擎创建，对外动作和去向是两张固定的词表。</figcaption></figure>
+<figure class="gf"><div class="gg kp">
+<div class="gn r1 c3"><b>人</b><small>某个来源里的一个账号</small></div>
+<div class="gn wl r1 c5"><b>对外动作</b><small>push · PR · 部署…</small></div>
+<div class="ga v r2 c3"><span>发出</span><i></i></div>
+<div class="ga v up ll ac r2 c5"><span>放行</span><i></i></div>
+<div class="gn r3 c1"><b>地方</b><small>群 · 项目 · 仓库</small></div>
+<div class="ga lt r3 c2"><span>落在</span><i></i></div>
+<div class="gn r3 c3"><b>事件</b><small>来源里发生的一件事</small></div>
+<div class="ga lt ac r3 c4"><span>匹配</span><i></i></div>
+<div class="gn eg r3 c5"><b>规则</b><small>owner 说过的一句话</small></div>
+<div class="ga v r4 c3"><span>属于</span><i></i></div>
+<div class="ga v ll ac r46 c5"><span>指定去向</span><i></i></div>
+<div class="gn r5 c1"><b>工作项</b><small>例如一张 Jira 工单</small></div>
+<div class="ga lt r5 c2"><span>关于</span><i></i></div>
+<div class="gn r5 c3"><b>话题</b><small>一串连续的事件</small></div>
+<div class="ga v up ac r6 c3"><span>关联 · 订阅</span><i></i></div>
+<div class="gn eg r7 c1"><b>跟进</b><small>等一个时刻或一件事</small></div>
+<div class="ga ac r7 c2"><span>叫醒</span><i></i></div>
+<div class="gn eg r7 c3"><b>工单</b><small>SA 的一份工作</small></div>
+<div class="ga ac r7 c4"><span>回复到</span><i></i></div>
+<div class="gn wl r7 c5"><b>去向</b><small>卡片 · 收件箱 · 话题…</small></div>
+</div><div class="gl"><span>来源适配器映射来的事实</span><span class="eg">owner 或引擎创建的</span><span class="wl">固定的词表</span></div><figcaption>规则把事件和两张固定的词表连起来；工单靠话题接住后来的消息，靠跟进等外面的事。</figcaption></figure>
 <div class="tw"><table>
 <thead><tr><th>词</th><th>是什么</th><th>值得知道的设计</th></tr></thead>
 <tbody>
@@ -130,7 +203,21 @@ deliver: { result: [thread, inbox] }</code></pre></div>
 
 <h2>一条请求怎样走完</h2>
 <p>每一步先写下一条记录，然后才行动。下一步读的是记录，而不是模型的记忆。</p>
-<figure class="fl"><div class="fr"><div class="fn"><b>1 读取</b><small>事件进收件表 · 推进书签</small></div><div class="fa"><span>映射成词表事件</span><i></i></div><div class="fn"><b>2 判定</b><small>跟进 · 话题 · 规则</small></div><div class="fa"><span>一条触发</span><i></i></div><div class="fn hi"><b>3 核对并受理</b><small>工单和授权单，一个事务</small></div></div><div class="fa v"><span>排一条启动待办</span><i></i></div><div class="fr"><div class="fn"><b>4 排队并启动</b><small>名额 · 上限</small></div><div class="fa"><span>首轮：规矩和请求</span><i></i></div><div class="fn"><b>5 干活</b><small>确认 · 报告 · 提问</small></div><div class="fa"><span>报告</span><i></i></div><div class="fn"><b>6 交付</b><small>按用途选去向</small></div></div><div class="fo"><span>↺ 卡片上的回答、话题里的新消息：回到第 1 步，直接找到已有的工单</span></div><figcaption>第 3 步是闸门：工单只在核对通过之后才存在，授权单写下之后不再改。</figcaption></figure>
+<figure class="gf"><div class="gg st">
+<div class="gn r1 c1"><b>1 读取</b><small>对话 · 飞书 · Jira · git · 定时</small></div>
+<div class="ga r1 c2"><span>收件表一行</span><i></i></div>
+<div class="gn eg r1 c3"><b>2 判定</b><small>跟进 · 话题 · 规则 · 监听 · 分诊</small></div>
+<div class="ga ac r1 c4"><span>一条触发</span><i></i></div>
+<div class="gn eg hi r1 c5"><b>3 核对并受理</b><small>回源重读 · 一个事务</small></div>
+<div class="ga v ll ac r2 c5"><span>工单 + 授权单</span><i></i></div>
+<div class="gn eg r3 c5"><b>4 排队并启动</b><small>名额 · 上限 · 暂停</small></div>
+<div class="ga bi rv ac r3 c4"><span>派工 · 输入</span><i class="f"></i><i class="b"></i><span>确认 · 报告</span></div>
+<div class="gn r3 c3"><b>5 干活</b><small>执行会话 · 自己的 worktree</small></div>
+<div class="ga lt r3 c2"><span>回复，由引擎发出</span><i></i></div>
+<div class="gn r3 c1"><b>6 交付</b><small>卡片 · 收件箱 · 话题 · 私信</small></div>
+<div class="ga v up od r2 c1"><span>回答、话题里的新消息</span><i></i></div>
+<div class="gb r4">事件日志：每一步追加一行，写下之后不能改</div>
+</div><div class="gp op"><span>↺ 卡片上的回答、话题里的新消息：回到第 1 步，直接找到已有的工单</span></div><figcaption>着色的三步由引擎做决定。第 3 步是闸门：工单只在核对通过之后才存在，授权单写下之后不再改。</figcaption></figure>
 <div class="tw"><table>
 <thead><tr><th>步骤</th><th>写下什么记录</th><th>它定住了什么</th></tr></thead>
 <tbody>
@@ -196,7 +283,18 @@ deliver: { result: [thread, inbox] }</code></pre></div>
 <li><strong>The engine</strong> is Go code in the backend. It is the only writer of SA state and it makes every authorization decision.</li>
 <li><strong>The worker session</strong> is one unattended coding agent session per ticket: Claude Code by default, or Codex or Cursor. It usually works in its own git worktree and branch, and it reports to the engine only through its own set of tools.</li>
 </ul>
-<figure class="fl"><div class="fr"><div class="fn"><b>Router</b><small>engineer agent in the chat</small></div><div class="fa"><span>asks for a ticket</span><i></i></div><div class="fn hi"><b>Engine</b><small>code · only writer of state</small></div><div class="fa"><span>launches · delivers input</span><i></i></div><div class="fn"><b>Worker session</b><small>one per ticket</small></div></div><div class="fo"><span>worker reports go back to the engine</span><span>the owner's answers on the card go straight to the engine</span></div><figcaption>Every step into the engine is a request that the engine checks and may refuse; the two models never talk to each other directly.</figcaption></figure>
+<figure class="gf"><div class="gg st">
+<div class="gn pp r1 c1"><b>Owner</b><small>the person this device belongs to</small></div>
+<div class="ga v r2 c1"><span>says it in the chat</span><i></i></div>
+<div class="gn r3 c1"><b>Router</b><small>engineer agent in the chat</small></div>
+<div class="ga r3 c2"><span>asks for a ticket</span><i></i></div>
+<div class="gn eg hi r3 c3"><b>Engine</b><small>code · only writer of state</small></div>
+<div class="ga bi r3 c4"><span>launch · input</span><i class="f"></i><i class="b"></i><span>ack · reports</span></div>
+<div class="gn r3 c5"><b>Worker session</b><small>one per ticket</small></div>
+<div class="ga od r1 c2"><span>answers or stops on the card</span><i></i></div>
+<div class="gn od r1 c3"><b>Ticket card</b><small>rendered from the store</small></div>
+<div class="ga bi v ac od r2 c3"><span>answers go straight in</span><i class="f"></i><i class="b"></i><span>reports update the card</span></div>
+</div><div class="gp op"><span>the ticket card renders from the store, and worker reports update it directly</span><span>the owner's answers and stops on the card go straight to the engine, not through the router</span></div><figcaption>Every step into the engine is a request that the engine checks and may refuse; the owner's answers on the card bypass the router, and the two models never talk to each other directly.</figcaption></figure>
 <p>The split exists because the models in all three kinds of sessions read text that other people wrote. They can be wrong, and they can be persuaded. Two cheaper designs were rejected.</p>
 <p>The first was to let the chat agent remember ticket state. On a real installation this happened: one message was split into two ticket requests, neither passed verification, and the chat agent still replied that both tickets were open. So state lives only in the engine, and the agent reads it before it says anything about a ticket.</p>
 <p>The second was to rely on the prompt to say who may do what. A run that a colleague starts by mentioning the bot uses the same role and the same prompt as the owner's own chat, so a prompt cannot tell the two apart. The tool list is therefore only an index. The engine checks who is calling on every call and refuses the wrong caller with a fixed error code.</p>
@@ -208,7 +306,28 @@ deliver: { result: [thread, inbox] }</code></pre></div>
 <li><strong>No inference.</strong> There is no reasoner and no transitive deduction. You can explain why a rule matched by reading its fields.</li>
 <li><strong>No dependencies.</strong> Rules, the rule engine, sources and destinations depend on the vocabulary, never the reverse. A test guards the direction.</li>
 </ul>
-<figure class="fl"><div class="fr"><div class="fn"><b>Person</b><small>one account in one source</small></div><div class="fa"><span>writes</span><i></i></div><div class="fn hi"><b>Event</b><small>one thing that happened</small></div><div class="fa"><span>belongs to</span><i></i></div><div class="fn"><b>Topic</b><small>a run of connected events</small></div></div><div class="fo"><span>an event lands in a place</span><span>a topic can be about a work item</span></div><figcaption>A source adapter maps the outside world onto these five entities; tickets, links and follows are created by the engine, and outward actions and destinations are two fixed word lists.</figcaption></figure>
+<figure class="gf"><div class="gg kp">
+<div class="gn r1 c3"><b>Person</b><small>one account in one source</small></div>
+<div class="gn wl r1 c5"><b>Outward action</b><small>push · PR · deploy…</small></div>
+<div class="ga v r2 c3"><span>writes</span><i></i></div>
+<div class="ga v up ll ac r2 c5"><span>allows</span><i></i></div>
+<div class="gn r3 c1"><b>Place</b><small>chat · project · repository</small></div>
+<div class="ga lt r3 c2"><span>lands in</span><i></i></div>
+<div class="gn r3 c3"><b>Event</b><small>one thing that happened</small></div>
+<div class="ga lt ac r3 c4"><span>matches</span><i></i></div>
+<div class="gn eg r3 c5"><b>Rule</b><small>the owner's standing order</small></div>
+<div class="ga v r4 c3"><span>belongs to</span><i></i></div>
+<div class="ga v ll ac r46 c5"><span>delivers to</span><i></i></div>
+<div class="gn r5 c1"><b>Work item</b><small>e.g. a Jira issue</small></div>
+<div class="ga lt r5 c2"><span>is about</span><i></i></div>
+<div class="gn r5 c3"><b>Topic</b><small>a run of connected events</small></div>
+<div class="ga v up ac r6 c3"><span>links · subscribes</span><i></i></div>
+<div class="gn eg r7 c1"><b>Follow</b><small>waits for a time or an event</small></div>
+<div class="ga ac r7 c2"><span>wakes</span><i></i></div>
+<div class="gn eg r7 c3"><b>Ticket</b><small>one piece of SA work</small></div>
+<div class="ga ac r7 c4"><span>replies to</span><i></i></div>
+<div class="gn wl r7 c5"><b>Destination</b><small>card · inbox · topic…</small></div>
+</div><div class="gl"><span>facts mapped by a source adapter</span><span class="eg">created by the owner or the engine</span><span class="wl">fixed word lists</span></div><figcaption>A rule connects events to the two fixed word lists; a ticket catches later messages through its topic and waits for the outside world through a follow.</figcaption></figure>
 <div class="tw"><table>
 <thead><tr><th>Word</th><th>What it is</th><th>Design choice worth knowing</th></tr></thead>
 <tbody>
@@ -254,7 +373,21 @@ deliver: { result: [thread, inbox] }</code></pre></div>
 
 <h2>One request, from start to finish</h2>
 <p>Each step writes a record first and acts second. The next step reads the record, not the model's memory.</p>
-<figure class="fl"><div class="fr"><div class="fn"><b>1 Read</b><small>event into the inbox table · bookmark moves</small></div><div class="fa"><span>mapped to a vocabulary event</span><i></i></div><div class="fn"><b>2 Decide</b><small>follow · topic · rule</small></div><div class="fa"><span>one trigger</span><i></i></div><div class="fn hi"><b>3 Verify and accept</b><small>ticket and mandate, one transaction</small></div></div><div class="fa v"><span>queues a launch</span><i></i></div><div class="fr"><div class="fn"><b>4 Queue and launch</b><small>slots · caps</small></div><div class="fa"><span>first turn: rules and request</span><i></i></div><div class="fn"><b>5 Work</b><small>acknowledge · report · ask</small></div><div class="fa"><span>report</span><i></i></div><div class="fn"><b>6 Deliver</b><small>destination by purpose</small></div></div><div class="fo"><span>↺ an answer on the card or a new message in the topic: back to step 1, straight to the existing ticket</span></div><figcaption>Step 3 is the gate: a ticket exists only after verification passes, and its mandate never changes afterwards.</figcaption></figure>
+<figure class="gf"><div class="gg st">
+<div class="gn r1 c1"><b>1 Read</b><small>chat · Lark · Jira · git · timer</small></div>
+<div class="ga r1 c2"><span>one inbox row</span><i></i></div>
+<div class="gn eg r1 c3"><b>2 Decide</b><small>follow · topic · rule · watch · triage</small></div>
+<div class="ga ac r1 c4"><span>one trigger</span><i></i></div>
+<div class="gn eg hi r1 c5"><b>3 Verify and accept</b><small>re-read at the source · one transaction</small></div>
+<div class="ga v ll ac r2 c5"><span>ticket + mandate</span><i></i></div>
+<div class="gn eg r3 c5"><b>4 Queue and launch</b><small>slots · caps · pause</small></div>
+<div class="ga bi rv ac r3 c4"><span>assignment · input</span><i class="f"></i><i class="b"></i><span>ack · reports</span></div>
+<div class="gn r3 c3"><b>5 Work</b><small>worker session · its own worktree</small></div>
+<div class="ga lt r3 c2"><span>replies, sent by the engine</span><i></i></div>
+<div class="gn r3 c1"><b>6 Deliver</b><small>card · inbox · topic · DM</small></div>
+<div class="ga v up od r2 c1"><span>answers and new topic messages</span><i></i></div>
+<div class="gb r4">Event log: every step appends one row that can never be updated</div>
+</div><div class="gp op"><span>↺ an answer on the card or a new message in the topic: back to step 1, straight to the existing ticket</span></div><figcaption>The three tinted steps are where the engine decides. Step 3 is the gate: a ticket exists only after verification passes, and its mandate never changes afterwards.</figcaption></figure>
 <div class="tw"><table>
 <thead><tr><th>Step</th><th>Record written</th><th>What it fixes in place</th></tr></thead>
 <tbody>
