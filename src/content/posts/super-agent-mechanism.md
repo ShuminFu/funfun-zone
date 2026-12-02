@@ -163,7 +163,7 @@ tags:
 <tbody>
 <tr><td>人</td><td>某个来源里的一个账号</td><td>身份不跨来源对应。飞书的张三和 Jira 的张三是两个人，只有 owner 自己的各个账号连在一起。授权按事件所在来源里的账号算，所以猜错「谁是谁」不会多给出任何授权</td></tr>
 <tr><td>事件</td><td>来源里发生的一件事，共七种：发言、新建工作项、指派变更、状态变更、定时到点、代码评审、CI 结果</td><td>正文是不可信的外部文字，从不参与匹配和授权</td></tr>
-<tr><td>话题</td><td>一串连续的事件：飞书的一条回复串或一个私聊，Jira 一张工单下的评论</td><td>后来的消息靠它找到已经在处理这件事的工单。代码里它还叫 Thread</td></tr>
+<tr><td>话题</td><td>一串连续的事件：飞书的一条回复串或一个私聊，Jira 一张工单下的评论</td><td>后来的消息靠它找到已经在处理这件事的工单。代码和规则里它叫 topic</td></tr>
 <tr><td>工作项</td><td>一件要做的事在各处的同一个身份，例如一张 Jira 工单和与它关联的内部 Issue</td><td>工作项跨来源是同一个，按 id 精确对上。它不是工单</td></tr>
 <tr><td>地方</td><td>事件落在哪：飞书的群、Jira 的项目、git 仓库</td><td>每种来源声明用哪个属性表示地方，引擎里没有按来源写的特例</td></tr>
 <tr><td>工单</td><td>SA 自己的工作单位，每条受理的请求一张</td><td>存下来的状态只有「未结束」和「已结束」，外加一个结局。owner 看到的其余内容都是算出来的</td></tr>
@@ -187,7 +187,7 @@ when:
   judge: 描述里有复现步骤
 do: try
 allow: []
-deliver: { result: [thread, inbox] }</code></pre></div>
+deliver: { result: [topic, inbox] }</code></pre></div>
 <p><code>when</code> 说什么事件、谁、哪些属性相等，外加一句可选的自然语言条件 <code>judge</code>。<code>do</code> 说做到哪一步：<code>ignore</code>（不动）、<code>ask</code>（先问我）、<code>try</code>（先悄悄试）、<code>run</code>（直接做）、<code>claw</code>（交给对话里的 agent 分诊）。<code>allow</code> 列出不用再问的对外动作，<code>deliver</code> 按用途指定回复的去向。规则里没有表达式，没有「或」，也没有脚本。</p>
 <p>保存之后，引擎从这些字段机械地生成一段复述给 owner 看，生成时不经过模型，也不读 owner 的原话。上面这条规则的复述里有这样一段：</p>
 <div class="said"><small>引擎生成的复述（节选）</small><p>……新建工作项或指派变更，认任何人，条件 item.assignee=owner 且 jira.type=Bug，并研判「描述里有复现步骤」 → 先试着做；放开：无；……结果→话题、任务收件箱</p></div>
@@ -239,7 +239,7 @@ deliver: { result: [thread, inbox] }</code></pre></div>
 <h2>话题：后来的消息怎样找到已有的工单</h2>
 <p>工单受理时会订阅触发它的那个话题。之后同一个话题里再来消息，引擎在匹配任何规则之前，先把它作为输入直接送给那张工单。没有这一步，一段五条消息的对话会开出五张工单。同一个话题里的事件按到达先后一条一条处理。</p>
 <p>每条送到 agent 面前的外部消息，前面都有一段由代码写的<strong>事件头</strong>：出处、作者在该来源的账号、点名了谁、关于哪个工作项，以及这位作者带不带授权（owner、规则认可的请求人，或者没有）。只有「授权」这一行决定能做什么，正文和其余各行只是材料。可以把事件头看成词表渲染给模型看的样子。</p>
-<p>关于名字：这个概念在代码里叫 Thread，中文词表叫「话题」。我在英文里也更愿意叫它 topic，因为它指的是「同一件事」，而不是某个聊天产品里的线程。</p>
+<p>关于名字：这个概念在代码和规则里叫 topic，中文词表叫「话题」。它最早叫 thread，后来改了名，因为它指的是「同一件事」，而不是某个聊天产品里的线程。已经存下的规则里写 <code>thread</code> 仍然有效，引擎把它读成 <code>topic</code>。</p>
 
 <h2>等外面的事：关联和跟进</h2>
 <p>执行会话经常要等：等构建，等评审，等同事回复。它可以让引擎替它等，自己结束这一轮。等的时候不占名额，也不计工作时间。</p>
@@ -333,7 +333,7 @@ deliver: { result: [thread, inbox] }</code></pre></div>
 <tbody>
 <tr><td>Person</td><td>One account in one source</td><td>Identity never maps across sources. Zhang San in Lark and Zhang San in Jira are two people; only the owner's own accounts are tied together. Authority is computed from the account in the event's own source, so a wrong guess about who is who grants nothing</td></tr>
 <tr><td>Event</td><td>One thing that happened in a source. Seven kinds: message, item created, item assigned, status changed, timer due, code review, CI result</td><td>The body is untrusted text. It never takes part in matching or authorization</td></tr>
-<tr><td>Topic</td><td>A run of connected events: a Lark reply chain or direct chat, or the comments on one Jira issue</td><td>It is how a later message finds the ticket that already handles the matter. The code still calls it Thread</td></tr>
+<tr><td>Topic</td><td>A run of connected events: a Lark reply chain or direct chat, or the comments on one Jira issue</td><td>It is how a later message finds the ticket that already handles the matter. The code and the rules call it topic</td></tr>
 <tr><td>Work item</td><td>One thing to do, with the same identity everywhere, for example a Jira issue and the internal issue linked to it</td><td>Work items do map across sources, by exact id. A work item is not a ticket</td></tr>
 <tr><td>Place</td><td>Where an event lands: a Lark chat, a Jira project, a git repository</td><td>Each source kind declares which attribute gives the place, so the engine has no per-source special case</td></tr>
 <tr><td>Ticket</td><td>SA's own unit of work, one per accepted request</td><td>Stored state is only open or ended, plus an outcome. Everything else the owner sees is computed</td></tr>
@@ -357,7 +357,7 @@ when:
   judge: the description has steps to reproduce
 do: try
 allow: []
-deliver: { result: [thread, inbox] }</code></pre></div>
+deliver: { result: [topic, inbox] }</code></pre></div>
 <p><code>when</code> says which events, who, and which attributes must be equal, plus one optional free-text condition called <code>judge</code>. <code>do</code> says how far to go: <code>ignore</code>, <code>ask</code> (ask me first), <code>try</code> (try quietly), <code>run</code> (do it) or <code>claw</code> (hand it to the chat agent for triage). <code>allow</code> lists the outward actions that need no question, and <code>deliver</code> names the destination for each purpose. A rule has no expressions, no "or" and no scripts.</p>
 <p>After the rule is saved, the engine generates a restatement from the fields for the owner to read. No model is involved and the owner's own words are not read. For the rule above, the restatement says in effect:</p>
 <div class="said"><small>Restatement generated by the engine (excerpt, translated from Chinese)</small><p>… item created or item assigned, from anyone, where item.assignee=owner and jira.type=Bug, and judged "the description has steps to reproduce" → try first; allowed: none; … result → topic, task inbox</p></div>
@@ -409,7 +409,7 @@ deliver: { result: [thread, inbox] }</code></pre></div>
 <h2>Topics: how a later message finds the existing ticket</h2>
 <p>When a ticket is accepted it subscribes to the topic of the event that caused it. A later message in that topic goes straight to that ticket as an input, before any rule is tried. Without this step a conversation of five messages would open five tickets. Events in one topic are handled one at a time, in arrival order.</p>
 <p>Every external message that reaches an agent starts with an <strong>event header</strong> written by code: where it came from, the author's account in that source, who is mentioned, which work item it is about, and whether the author carries authority (owner, a requester the rule accepts, or none). Only the authority line decides what may be done. The body and the other lines are material. You can read the header as the vocabulary rendered as text for the model.</p>
-<p>A note on the name: the code calls this concept Thread and the Chinese glossary calls it 话题. I prefer "topic" in English, because it means "the same matter", not a thread in some chat product.</p>
+<p>A note on the name: the code and the rules call this concept topic, and the Chinese glossary calls it 话题. It was first named thread. It was renamed because it means "the same matter", not a thread in some chat product. A saved rule that says <code>thread</code> still works: the engine reads it as <code>topic</code>.</p>
 
 <h2>Waiting for the outside world: links and follows</h2>
 <p>A worker often has to wait: for a build, a review, a colleague's reply. It can ask the engine to wait for it and end its turn. Waiting uses no slot and does not count as working time.</p>
