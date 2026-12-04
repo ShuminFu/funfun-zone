@@ -162,7 +162,13 @@ if (!flag('--source')) {
     ['desktop', 1280, 900, 'light'],
     ['desktop', 1280, 900, 'dark'],
   ];
-  for (const [size, width, height, mode] of views) {
+  // The four views run at the same time, each in its own browser context.
+  // Each view keeps its findings to itself; they are added in view order at
+  // the end, so the report does not depend on which view finishes first.
+  const reviewView = async ([size, width, height, mode]) => {
+    const found = [];
+    const defect = (id, text) => found.push(['defects', id, text]);
+    const note = (id, text) => found.push(['notes', id, text]);
     const context = await browser.newContext({ viewport: { width, height } });
     await context.addInitScript((m) => { try { localStorage.setItem('theme', m); } catch {} }, mode);
     const page = await context.newPage();
@@ -177,7 +183,17 @@ if (!flag('--source')) {
         defect(p.id, `${where}: the page did not load (${e.message.split('\n')[0]})`);
         continue;
       }
-      await page.waitForTimeout(350);
+      // Measure the settled page: fonts in, colour and layout transitions done.
+      // This was a fixed 350 ms wait; a page with nothing in flight needs none of it.
+      await page.evaluate(async () => {
+        const settled = async () => {
+          await document.fonts.ready;
+          const running = document.getAnimations().filter((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime));
+          await Promise.all(running.map((a) => a.finished.catch(() => {})));
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        };
+        await Promise.race([settled(), new Promise((r) => setTimeout(r, 1500))]);
+      });
       // Lazy images only load near the viewport: walk the page so each one gets its chance.
       await page.evaluate(async () => {
         const step = window.innerHeight * 2;
@@ -278,6 +294,10 @@ if (!flag('--source')) {
       }
     }
     await context.close();
+    return found;
+  };
+  for (const found of await Promise.all(views.map(reviewView))) {
+    for (const [kind, id, text] of found) findings[id][kind].push(text);
   }
   await browser.close();
 }
