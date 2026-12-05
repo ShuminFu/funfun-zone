@@ -7,6 +7,7 @@
 
 import { getCollection } from 'astro:content';
 import { siteConfig } from '../config';
+import { altLanguage } from '../utils/alt-lang';
 
 // Get all searchable content
 const posts = await getCollection('posts', ({ data }) => {
@@ -21,6 +22,8 @@ const pages = await getCollection('pages', ({ data }) => {
 const searchIndex = [
   ...posts.map((post) => ({
     title: post.data.title,
+    // The translated title of a bilingual note, so a search in that language finds it.
+    altTitle: altLanguage(post.body || '')?.title || '',
     description: post.data.description || '',
     url: `/posts/${post.id}/`,
     type: 'post' as const,
@@ -28,6 +31,7 @@ const searchIndex = [
   })),
   ...pages.map((page) => ({
     title: page.data.title,
+    altTitle: '',
     description: page.data.description || '',
     url: `/${page.id}/`,
     type: 'page' as const,
@@ -35,6 +39,7 @@ const searchIndex = [
   })),
   {
     title: 'Public Notes',
+    altTitle: '',
     description: 'Short notes, kept outside the garden\'s growth stages.',
     url: '/notes/',
     type: 'page' as const,
@@ -74,10 +79,15 @@ const searchData = JSON.stringify(searchIndex);
           <input
             id="command-palette-input"
             type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="command-palette-results"
+            aria-autocomplete="list"
             aria-label="Search notes and pages"
             class="w-full px-4 py-4 bg-transparent text-primary-900 dark:text-primary-100 placeholder-primary-500 focus:outline-hidden"
-            placeholder="Search notes, pages, and more..."
+            placeholder="Search notes and pages..."
             autocomplete="off"
+            spellcheck="false"
           />
           <kbd class="hidden sm:flex items-center px-2 py-1 mr-4 text-xs font-mono text-primary-500 bg-primary-100 dark:bg-primary-800 rounded-sm">
             ESC
@@ -85,11 +95,13 @@ const searchData = JSON.stringify(searchIndex);
         </div>
 
         <!-- Results -->
-        <div id="command-palette-results" class="max-h-80 overflow-y-auto p-2">
+        <div id="command-palette-results" role="listbox" aria-label="Search results" class="max-h-80 overflow-y-auto p-2">
           <!-- Quick Actions (shown when empty) -->
           <div id="command-palette-quick-actions">
             <div class="px-3 py-2 text-xs font-medium text-primary-500 uppercase">Quick Actions</div>
             <button
+              type="button"
+              role="option"
               class="command-palette-item w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800 text-left"
               data-action="toggle-theme"
             >
@@ -101,6 +113,7 @@ const searchData = JSON.stringify(searchIndex);
             </button>
             <a
               href="/posts/"
+              role="option"
               class="command-palette-item w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800"
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -111,6 +124,7 @@ const searchData = JSON.stringify(searchIndex);
             </a>
             <a
               href="/notes/"
+              role="option"
               class="command-palette-item w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800"
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -124,6 +138,13 @@ const searchData = JSON.stringify(searchIndex);
           <!-- Search Results (hidden initially) -->
           <div id="command-palette-search-results" class="hidden"></div>
         </div>
+
+        <!-- Keys. Hidden on touch screens, where there is no keyboard. -->
+        <div class="hidden items-center gap-4 border-t border-primary-200 px-4 py-2 font-sans text-xs text-primary-600 sm:flex dark:border-primary-700 dark:text-primary-400">
+          <span><kbd class="font-mono">↑</kbd> <kbd class="font-mono">↓</kbd> to move</span>
+          <span><kbd class="font-mono">Enter</kbd> to open</span>
+          <span id="command-palette-status" class="ml-auto" role="status" aria-live="polite"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -136,55 +157,235 @@ const searchData = JSON.stringify(searchIndex);
 <script>
   import Fuse from 'fuse.js';
 
-  let fuse: Fuse<any> | undefined;
-  const searchIndex = JSON.parse(document.getElementById('command-palette-data')?.textContent || '[]');
+  interface Entry {
+    title: string;
+    altTitle: string;
+    description: string;
+    url: string;
+    type: 'post' | 'page';
+    tags: string[];
+  }
+  interface Hit {
+    entry: Entry;
+    /** Text around the match when the query was found in the body. */
+    snippet?: string;
+  }
 
-  async function initSearch() {
-    if (!fuse) {
-      fuse = new Fuse(searchIndex, {
-        keys: ['title', 'description', 'tags'],
-        threshold: 0.3,
-        includeScore: true,
+  const MAX_RESULTS = 12;
+  const ACTIVE = ['bg-primary-100', 'dark:bg-primary-800'];
+  const searchIndex: Entry[] = JSON.parse(document.getElementById('command-palette-data')?.textContent || '[]');
+
+  let fuse: Fuse<Entry> | undefined;
+  // Body text by URL. Fetched once, the first time a reader opens search.
+  let bodies: Record<string, string> | undefined;
+  let bodiesRequest: Promise<void> | undefined;
+
+  function initSearch() {
+    fuse ??= new Fuse(searchIndex, {
+      keys: ['title', 'altTitle', 'description', 'tags'],
+      threshold: 0.3,
+      ignoreLocation: true,
+    });
+  }
+
+  function loadBodies(onLoaded: () => void) {
+    bodiesRequest ??= fetch('/search-index.json')
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then((data) => {
+        bodies = data;
+        onLoaded();
+      })
+      .catch(() => {
+        // Titles, summaries and tags still work. Try the body text again next time.
+        bodiesRequest = undefined;
       });
+  }
+
+  function snippetAround(text: string, at: number, length: number): string {
+    const start = Math.max(0, at - 30);
+    const end = Math.min(text.length, at + length + 60);
+    return (start > 0 ? '…' : '') + text.slice(start, end).trim() + (end < text.length ? '…' : '');
+  }
+
+  function search(query: string): Hit[] {
+    const hits: Hit[] = (fuse?.search(query) ?? []).map(({ item }) => ({ entry: item }));
+    if (bodies) {
+      const needle = query.toLowerCase();
+      const found = new Set(hits.map((hit) => hit.entry.url));
+      for (const entry of searchIndex) {
+        if (hits.length >= MAX_RESULTS) break;
+        if (found.has(entry.url)) continue;
+        const body = bodies[entry.url];
+        const at = body ? body.toLowerCase().indexOf(needle) : -1;
+        if (at >= 0) hits.push({ entry, snippet: snippetAround(body, at, needle.length) });
+      }
     }
+    return hits.slice(0, MAX_RESULTS);
+  }
+
+  function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // Results are built as elements and filled with textContent. What the reader
+  // typed, and the titles and summaries, are never parsed as HTML.
+  function resultItem({ entry, snippet }: Hit): HTMLAnchorElement {
+    const link = element('a', 'command-palette-item flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800');
+    link.href = entry.url;
+    link.setAttribute('role', 'option');
+    link.append(
+      element('span', 'text-xs px-1.5 py-0.5 rounded-sm bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-400', entry.type)
+    );
+    const text = element('div', 'flex-1 min-w-0');
+    text.append(element('div', 'text-primary-900 dark:text-primary-100 truncate', entry.title));
+    const detail = snippet ?? entry.description;
+    if (detail) text.append(element('div', 'text-xs text-primary-600 dark:text-primary-400 truncate', detail));
+    link.append(text);
+    return link;
   }
 
   function initCommandPalette() {
     const palette = document.getElementById('command-palette');
-    const input = document.getElementById('command-palette-input');
+    const input = document.getElementById('command-palette-input') as HTMLInputElement | null;
     const backdrop = document.getElementById('command-palette-backdrop');
     const quickActions = document.getElementById('command-palette-quick-actions');
     const searchResults = document.getElementById('command-palette-search-results');
+    const status = document.getElementById('command-palette-status');
 
-    if (!palette || !input) return;
+    if (!palette || !input || !quickActions || !searchResults) return;
+    // DOMContentLoaded and astro:page-load can both fire for one document.
+    if (palette.dataset.ready) return;
+    palette.dataset.ready = 'true';
 
-    // Keyboard shortcut to open
-    document.addEventListener('keydown', async (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        await initSearch();
-        openPalette();
-      }
+    let returnFocus: HTMLElement | null = null;
+    let active = -1;
 
-      if (e.key === 'Escape' && !palette.classList.contains('hidden')) {
-        closePalette();
-      }
-    });
+    const isOpen = () => !palette.classList.contains('hidden');
+    const items = () =>
+      Array.from(palette.querySelectorAll<HTMLElement>('.command-palette-item')).filter((item) => item.offsetParent !== null);
 
-    // Close on backdrop click
-    backdrop?.addEventListener('click', closePalette);
+    function setActive(index: number) {
+      const list = items();
+      active = list.length === 0 ? -1 : (index + list.length) % list.length;
+      // Only the items on show carry an ID, so aria-activedescendant has one target.
+      palette!.querySelectorAll('.command-palette-item[id]').forEach((item) => item.removeAttribute('id'));
+      list.forEach((item, i) => {
+        const on = i === active;
+        item.id = `command-palette-option-${i}`;
+        item.setAttribute('aria-selected', String(on));
+        item.classList.toggle(ACTIVE[0], on);
+        item.classList.toggle(ACTIVE[1], on);
+        if (on) item.scrollIntoView({ block: 'nearest' });
+      });
+      if (active >= 0) input!.setAttribute('aria-activedescendant', `command-palette-option-${active}`);
+      else input!.removeAttribute('aria-activedescendant');
+    }
 
-    // Search on input
-    input.addEventListener('input', (e) => {
-      const query = (e.target as HTMLInputElement).value.trim();
-      if (query.length === 0) {
-        showQuickActions();
+    function showQuickActions() {
+      quickActions!.classList.remove('hidden');
+      searchResults!.classList.add('hidden');
+      if (status) status.textContent = '';
+      setActive(-1);
+    }
+
+    function performSearch(query: string) {
+      const hits = search(query);
+      searchResults!.replaceChildren();
+      if (hits.length === 0) {
+        searchResults!.append(element('div', 'px-3 py-8 text-center text-primary-600 dark:text-primary-400', `No results found for "${query}"`));
       } else {
-        performSearch(query);
+        searchResults!.append(...hits.map(resultItem));
+      }
+      if (status) status.textContent = hits.length === 1 ? '1 result' : `${hits.length} results`;
+      quickActions!.classList.add('hidden');
+      searchResults!.classList.remove('hidden');
+      // The first result is ready for Enter.
+      setActive(hits.length > 0 ? 0 : -1);
+    }
+
+    function refresh() {
+      const query = input!.value.trim();
+      if (query.length === 0) showQuickActions();
+      else performSearch(query);
+    }
+
+    function openPalette() {
+      if (isOpen()) return;
+      initSearch();
+      // Body text arrives later; search again when it does, if a query is waiting.
+      loadBodies(() => {
+        if (isOpen() && input!.value.trim()) refresh();
+      });
+      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      palette!.classList.remove('hidden');
+      input!.value = '';
+      showQuickActions();
+      document.body.style.overflow = 'hidden';
+      input!.focus();
+    }
+
+    function closePalette() {
+      if (!isOpen()) return;
+      palette!.classList.add('hidden');
+      document.body.style.overflow = '';
+      // Give focus back to the control that opened the panel.
+      if (returnFocus?.isConnected) returnFocus.focus();
+      returnFocus = null;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (isOpen()) closePalette();
+        else openPalette();
+        return;
+      }
+      if (!isOpen()) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey)) {
+        // Tab stays inside the panel: it moves through the list like the arrows.
+        e.preventDefault();
+        setActive(active + 1);
+      } else if (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) {
+        e.preventDefault();
+        setActive(active < 0 ? -1 : active - 1);
+      } else if (e.key === 'Enter') {
+        const item = items()[active];
+        if (item) {
+          e.preventDefault();
+          item.click();
+        }
       }
     });
 
-    // Handle quick action clicks
+    // Any control marked data-open-search opens the panel (header, phone menu).
+    document.addEventListener('click', (e) => {
+      const opener = (e.target as Element | null)?.closest('[data-open-search]');
+      if (!opener) return;
+      e.preventDefault();
+      openPalette();
+    });
+
+    backdrop?.addEventListener('click', closePalette);
+    // The panel sits in a full-screen layer; a click beside the panel closes it too.
+    palette.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget || (e.target as Element).parentElement === palette) closePalette();
+    });
+    input.addEventListener('input', refresh);
+    // Keep typing focus in the field when a reader presses a result with the mouse.
+    palette.addEventListener('mousemove', (e) => {
+      const item = (e.target as Element).closest<HTMLElement>('.command-palette-item');
+      if (!item) return;
+      const index = items().indexOf(item);
+      if (index !== active) setActive(index);
+    });
+
     document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
@@ -192,57 +393,6 @@ const searchData = JSON.stringify(searchIndex);
         closePalette();
       });
     });
-
-    function openPalette() {
-      palette.classList.remove('hidden');
-      input.focus();
-      input.value = '';
-      showQuickActions();
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePalette() {
-      palette.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function showQuickActions() {
-      if (quickActions) quickActions.classList.remove('hidden');
-      if (searchResults) searchResults.classList.add('hidden');
-    }
-
-    function performSearch(query: string) {
-      if (!fuse || !searchResults || !quickActions) return;
-
-      const results = fuse.search(query).slice(0, 10);
-
-      if (results.length === 0) {
-        searchResults.innerHTML = `
-          <div class="px-3 py-8 text-center text-primary-500">
-            No results found for "${query}"
-          </div>
-        `;
-      } else {
-        searchResults.innerHTML = results
-          .map(
-            ({ item }) => `
-          <a href="${item.url}" class="command-palette-item flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800">
-            <span class="text-xs px-1.5 py-0.5 rounded-sm bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-400">
-              ${item.type}
-            </span>
-            <div class="flex-1 min-w-0">
-              <div class="text-primary-900 dark:text-primary-100 truncate">${item.title}</div>
-              ${item.description ? `<div class="text-xs text-primary-500 truncate">${item.description}</div>` : ''}
-            </div>
-          </a>
-        `
-          )
-          .join('');
-      }
-
-      quickActions.classList.add('hidden');
-      searchResults.classList.remove('hidden');
-    }
   }
 
   // Initialize
