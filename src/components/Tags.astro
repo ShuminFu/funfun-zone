@@ -2,29 +2,30 @@
 /**
  * Tags Component
  *
- * Display a list of tags with links to tag pages
+ * The one chip list of the site. It shows post tags with links to the tag
+ * pages, and plain labels (technologies, a status) with `linked={false}`
+ * and `hash={false}`. The chip shape is the `chip` utility in global.css.
  */
 
 export interface Props {
   tags: string[];
   linked?: boolean;
+  hash?: boolean;
 }
 
-const { tags, linked = true } = Astro.props;
+const { tags, linked = true, hash = true } = Astro.props;
+const prefix = hash ? '#' : '';
 ---
 
 <div class="flex max-w-full flex-wrap gap-2">
   {tags.map((tag) => (
     linked ? (
-      <a
-        href={`/posts/tag/${tag}/`}
-        class="inline-flex max-w-full items-center wrap-break-word min-h-6 rounded-full bg-primary-100 px-2.5 py-0.5 text-xs text-primary-600 dark:bg-primary-800 dark:text-primary-300 transition-colors hover:bg-accent-100 hover:text-accent-700 dark:hover:bg-accent-900 dark:hover:text-accent-200"
-      >
-        #{tag}
+      <a href={`/posts/tag/${tag}/`} class="chip chip-link">
+        {prefix}{tag}
       </a>
     ) : (
-      <span class="inline-flex max-w-full items-center wrap-break-word min-h-6 rounded-full bg-primary-100 px-2.5 py-0.5 text-xs text-primary-600 dark:bg-primary-800 dark:text-primary-300">
-        #{tag}
+      <span class="chip">
+        {prefix}{tag}
       </span>
     )
   ))}
