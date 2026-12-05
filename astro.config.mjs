@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import fs from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -25,6 +26,15 @@ import { remarkCollapsible } from './src/utils/remark-collapsible.ts';
 import { rehypeTableScroll } from './src/utils/rehype-table-scroll.ts';
 import { rehypeOutline } from './src/utils/rehype-outline.ts';
 
+// The Projects and Documentation index pages are always built. While their
+// folder has no entry they say so and ask not to be indexed, and they stay
+// out of the sitemap.
+const hasEntries = (collection) => {
+  const dir = new URL(`./src/content/${collection}/`, import.meta.url);
+  return fs.existsSync(dir) && fs.readdirSync(dir, { recursive: true }).some((name) => /\.mdx?$/.test(String(name)));
+};
+const emptyIndexPages = ['projects', 'docs'].filter((name) => !hasEntries(name)).map((name) => `/${name}/`);
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://funfun.zone',
@@ -32,7 +42,7 @@ export default defineConfig({
 
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({ filter: (page) => !emptyIndexPages.includes(new URL(page).pathname) }),
   ],
 
   // Tailwind CSS v4 is wired via its Vite plugin (the former @astrojs/tailwind
