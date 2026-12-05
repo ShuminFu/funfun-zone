@@ -23,6 +23,7 @@ import { remarkSidenotes } from './src/utils/remark-sidenotes.ts';
 import { remarkDropcap } from './src/utils/remark-dropcap.ts';
 import { remarkCollapsible } from './src/utils/remark-collapsible.ts';
 import { rehypeTableScroll } from './src/utils/rehype-table-scroll.ts';
+import { rehypeOutline } from './src/utils/rehype-outline.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -60,6 +61,7 @@ export default defineConfig({
       [rehypeAutolinkHeadings, { behavior: 'wrap' }],
       rehypeKatex,  // Render math with KaTeX
       rehypeTableScroll,  // Each table scrolls sideways on its own
+      rehypeOutline,  // Heading IDs and the table of contents, also for raw HTML notes (after rehypeSlug)
     ],
     // Two palettes, no inline default: global.css picks --shiki-light or
     // --shiki-dark per mode and owns the block background.

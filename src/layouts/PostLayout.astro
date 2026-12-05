@@ -32,10 +32,11 @@ import type { Post, GrowthStatus } from '../types';
 import { participatesInGrowth, type GrowthMetrics } from '../utils/growth';
 import { detectLang } from '../utils/lang';
 import { countWords, opensWithDescription, readableText, readingMinutes } from '../utils/reading';
+import { altLanguage } from '../utils/alt-lang';
 
 export interface Props {
   post: Post;
-  headings?: Array<{ depth: number; slug: string; text: string }>;
+  headings?: Array<{ depth: number; slug: string; text: string; alt?: boolean }>;
   effectiveGrowth?: GrowthStatus;
   growthMetrics?: GrowthMetrics;
 }
@@ -69,6 +70,10 @@ const readingTime = readingMinutes(content);
 // Many notes open by restating their description. Printing it under the
 // title as well would show the same sentence twice, so the body's copy wins.
 const showDescription = Boolean(description) && !opensWithDescription(content, description);
+// A bilingual note: the title, the tab title and the page language follow
+// the language the reader chose (see the note-language script below).
+const alt = altLanguage(content);
+const showToc = siteConfig.features.tableOfContents && headings.some((h) => h.depth === 2 || h.depth === 3);
 
 // Build canonical URL
 const canonicalUrl = new URL(`/posts/${post.id}`, Astro.site);
@@ -189,12 +194,17 @@ const breadcrumbLd = {
 
           <!-- Title -->
           <h1 class="mb-4 text-3xl leading-snug text-primary-900 dark:text-primary-100 sm:text-4xl">
-            {title}
+            {alt?.title ? (
+              <Fragment>
+                <span data-note-primary>{title}</span>
+                <span data-note-alt lang={alt.lang}>{alt.title}</span>
+              </Fragment>
+            ) : title}
           </h1>
 
           <!-- Description -->
           {showDescription && (
-            <p class="text-lg text-primary-600 dark:text-primary-400 mb-4">
+            <p class="text-lg text-primary-600 dark:text-primary-400 mb-4" data-note-primary={alt ? '' : undefined}>
               {description}
             </p>
           )}
@@ -204,6 +214,13 @@ const breadcrumbLd = {
             <Tags tags={tags} />
           )}
         </header>
+
+        <!-- Table of contents on a narrow screen, where there is no side column. -->
+        {showToc && (
+          <div class="mb-8 lg:hidden">
+            <TableOfContents headings={headings} variant="fold" />
+          </div>
+        )}
 
         <!-- Cover Image -->
         {image && (
@@ -217,7 +234,7 @@ const breadcrumbLd = {
         )}
 
         <!-- Post Content -->
-        <div class="prose-mycelium">
+        <div class="prose-mycelium" data-note-body data-alt-title={alt?.title}>
           <slot />
         </div>
         <CodeCopyButton />
@@ -231,11 +248,12 @@ const breadcrumbLd = {
 
       <!-- Sidebar. On desktop it is a sticky column with the table of
            contents and Connections. Below lg there is no column: the table
-           of contents stays hidden and Connections drops under the article. -->
+           of contents is the folded block under the title, and Connections
+           drops under the article. -->
       <aside class="mt-10 hidden has-[#local-graph-container]:block lg:mt-0 lg:has-[nav.toc]:block">
         <div class="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
           <!-- Table of Contents -->
-          {siteConfig.features.tableOfContents && headings.length > 0 && (
+          {showToc && (
             <div class="hidden lg:block">
               <TableOfContents headings={headings} />
             </div>
@@ -256,6 +274,50 @@ const breadcrumbLd = {
   {siteConfig.features.linkPreviews && <LinkPreview />}
   {siteConfig.features.imageLightbox && <ImageLightbox />}
 </BaseLayout>
+
+<!-- Bilingual notes: the page follows the language the reader chose.
+     The note itself switches its two sections with a radio control. This
+     script reads which one is drawn and tells the rest of the page: the
+     title, the table of contents, the tab title and <html lang>. Elements
+     marked data-note-primary / data-note-alt are swapped in global.css. -->
+<script>
+  function initNoteLanguage() {
+    const body = document.querySelector<HTMLElement>('[data-note-body]');
+    const section = body?.querySelector<HTMLElement>('[data-alt-lang]');
+    if (!body || !section) return;
+
+    const root = document.documentElement;
+    const primary = { lang: root.lang, title: document.title };
+    const altTitle = body.dataset.altTitle;
+    const altDocTitle = altTitle ? primary.title.replace(/^.*(?= \| [^|]*$)/, altTitle) : primary.title;
+    const switches = Array.from(body.querySelectorAll<HTMLInputElement>('input[type="radio"][name="post-lang"]'));
+    const altShown = () => section.getClientRects().length > 0;
+
+    const sync = () => {
+      const shown = altShown();
+      root.dataset.noteLang = shown ? 'alt' : 'primary';
+      root.lang = shown ? section.lang || 'en' : primary.lang;
+      document.title = shown ? altDocTitle : primary.title;
+      document.dispatchEvent(new CustomEvent('note-lang-change'));
+    };
+
+    // A link to a section of the translation opens the translation.
+    const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (target && section.contains(target) && !altShown()) {
+      const before = switches.find((input) => input.checked);
+      for (const input of switches) {
+        input.checked = true;
+        if (altShown()) break;
+      }
+      if (altShown()) target.scrollIntoView();
+      else if (before) before.checked = true;
+    }
+
+    switches.forEach((input) => input.addEventListener('change', sync));
+    sync();
+  }
+  document.addEventListener('DOMContentLoaded', initNoteLanguage);
+</script>
 
 <!-- Twitter Widget Script for embedded tweets -->
 <script>
