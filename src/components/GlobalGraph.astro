@@ -37,10 +37,12 @@ for (const post of posts) {
 const graphData = { nodes, links };
 ---
 
-<!-- Graph Toggle Button -->
+<!-- Graph Toggle Button. Hidden below md: on a phone it covered the end of a
+     text line, so the phone menu in the header opens the graph instead. -->
 <button
   id="global-graph-toggle"
-  class="graph-fab fixed bottom-6 right-6 z-40 rounded-full border border-primary-200 bg-white p-3 text-primary-700 shadow-lg shadow-primary-900/10 transition-colors hover:border-primary-400 hover:text-primary-900 dark:border-primary-700 dark:bg-primary-900 dark:text-primary-200 dark:shadow-none dark:hover:border-primary-500 dark:hover:text-primary-50"
+  data-open-graph
+  class="graph-fab fixed bottom-6 right-6 z-40 hidden rounded-full md:block border border-primary-200 bg-white p-3 text-primary-700 shadow-lg shadow-primary-900/10 transition-colors hover:border-primary-400 hover:text-primary-900 dark:border-primary-700 dark:bg-primary-900 dark:text-primary-200 dark:shadow-none dark:hover:border-primary-500 dark:hover:text-primary-50"
   aria-label="Open graph view"
   title="View all connections (G)"
 >
@@ -92,8 +94,12 @@ const graphData = { nodes, links };
     </header>
 
     <!-- Graph Container -->
-    <div id="global-graph-container" class="flex-1 relative">
-      <!-- D3 will render here -->
+    <div class="relative flex-1">
+      <div id="global-graph-container" class="absolute inset-0">
+        <!-- D3 will render here -->
+      </div>
+      <!-- Shown while the graph library loads, and when it does not load. -->
+      <p id="global-graph-status" class="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-primary-300" role="status" aria-live="polite"></p>
     </div>
 
     <!-- Legend -->
@@ -161,25 +167,40 @@ const graphData = { nodes, links };
   })();
 </script>
 
-<script define:vars={{ graphData }}>
-  // D3.js for global graph
-  async function initGlobalGraph() {
+<!-- The graph data ships as JSON and the script below is bundled, so d3 comes
+     from the site's own files. It used to load from a CDN when the panel
+     opened; when that network was blocked the panel stayed empty. -->
+<script type="application/json" id="global-graph-data" set:html={JSON.stringify(graphData).replace(/</g, '\\u003c')}></script>
+<script>
+  // @ts-nocheck - d3 selections are used untyped, as in the rest of this file.
+  function initGlobalGraph() {
     const modal = document.getElementById('global-graph-modal');
     const toggle = document.getElementById('global-graph-toggle');
     const close = document.getElementById('graph-close');
     const backdrop = document.getElementById('graph-backdrop');
     const container = document.getElementById('global-graph-container');
 
+    const status = document.getElementById('global-graph-status');
+
     if (!modal || !toggle || !container) return;
+    // DOMContentLoaded and astro:page-load can both fire for one document.
+    if (modal.dataset.ready) return;
+    modal.dataset.ready = 'true';
+
+    const graphData = JSON.parse(document.getElementById('global-graph-data')?.textContent || '{"nodes":[],"links":[]}');
+    let returnFocus = null;
 
     let simulation = null;
     let isOpen = false;
 
     // Open modal
     function openGraph() {
+      if (isOpen) return;
+      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       isOpen = true;
+      close?.focus();
       renderGraph();
     }
 
@@ -191,17 +212,24 @@ const graphData = { nodes, links };
       if (simulation) {
         simulation.stop();
       }
+      if (returnFocus?.isConnected) returnFocus.focus();
+      returnFocus = null;
     }
 
-    toggle.addEventListener('click', openGraph);
+    // Any control marked data-open-graph opens the panel (the round button, the phone menu).
+    document.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('[data-open-graph]')) openGraph();
+    });
     close?.addEventListener('click', closeGraph);
     backdrop?.addEventListener('click', closeGraph);
 
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'g' && !e.ctrlKey && !e.metaKey && !isOpen) {
+      if (e.key === 'g' && !e.ctrlKey && !e.metaKey && !e.altKey && !isOpen) {
         const activeElement = document.activeElement;
-        if (activeElement?.tagName !== 'INPUT' && activeElement?.tagName !== 'TEXTAREA') {
+        const typing = activeElement instanceof HTMLElement
+          && (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeElement.tagName) || activeElement.isContentEditable);
+        if (!typing) {
           openGraph();
         }
       }
@@ -211,11 +239,20 @@ const graphData = { nodes, links };
     });
 
     async function renderGraph() {
-      // Dynamically import D3
-      const d3 = await import('https://cdn.jsdelivr.net/npm/d3@7/+esm');
-
-      // Clear previous
       container.innerHTML = '';
+      if (status) status.textContent = 'Loading the graph…';
+
+      // d3 is fetched the first time the panel opens, from this site.
+      let d3;
+      try {
+        d3 = await import('d3');
+      } catch {
+        if (status) status.textContent = 'The graph did not load. Check your connection, then close this panel and open it again.';
+        return;
+      }
+      // The reader may have closed the panel while d3 was loading.
+      if (!isOpen) return;
+      if (status) status.textContent = '';
 
       const width = container.clientWidth;
       const height = container.clientHeight;
