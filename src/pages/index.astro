@@ -76,18 +76,18 @@ const featuredProjects = allProjects
 
       <!-- Live counts; each stage opens the garden filtered to it. -->
       <p class="mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm tabular-nums text-primary-600 dark:text-primary-400">
-        <a href="/posts/" class="transition-colors hover:text-primary-900 dark:hover:text-primary-100">
+        <a href="/posts/" class="inline-flex min-h-6 items-center transition-colors hover:text-primary-900 dark:hover:text-primary-100">
           {gardenCount} {gardenCount === 1 ? 'note' : 'notes'} in the garden
         </a>
         {publicNoteCount > 0 && (
-          <a href="/notes/" class="transition-colors hover:text-primary-900 dark:hover:text-primary-100">
+          <a href="/notes/" class="inline-flex min-h-6 items-center transition-colors hover:text-primary-900 dark:hover:text-primary-100">
             {publicNoteCount} public {publicNoteCount === 1 ? 'note' : 'notes'}
           </a>
         )}
         {stageCounts.map(({ status, count }) => (
           <a
             href={`/posts/?growth=${status}`}
-            class="inline-flex items-center gap-1.5 transition-colors hover:text-primary-900 dark:hover:text-primary-100"
+            class="inline-flex min-h-6 items-center gap-1.5 transition-colors hover:text-primary-900 dark:hover:text-primary-100"
           >
             <GrowthIndicator status={status} size="sm" />
             {count} {status}
