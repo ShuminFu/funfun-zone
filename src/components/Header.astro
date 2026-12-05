@@ -42,7 +42,7 @@ function isActive(url: string): boolean {
           <a
             href={item.url}
             class:list={[
-              'font-sans text-sm transition-colors',
+              'inline-flex min-h-6 items-center font-sans text-sm transition-colors',
               isActive(item.url)
                 ? 'font-medium text-primary-900 dark:text-primary-100'
                 : 'text-primary-600 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-100',
@@ -56,6 +56,22 @@ function isActive(url: string): boolean {
         <div class="h-4 w-px bg-primary-200 dark:bg-primary-800" />
       </div>
 
+      {siteConfig.features.commandPalette && (
+        <button
+          type="button"
+          data-open-search
+          aria-label="Search"
+          aria-keyshortcuts="Control+K Meta+K"
+          class="inline-flex h-11 w-11 items-center justify-center gap-2 rounded-lg font-sans text-sm text-primary-600 transition-colors hover:text-primary-900 md:h-9 md:w-auto md:border md:border-primary-200 md:px-3 dark:text-primary-400 dark:hover:text-primary-100 md:dark:border-primary-800"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-4 md:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span class="hidden md:inline">Search</span>
+          <kbd data-search-shortcut class="hidden font-mono text-xs text-primary-600 md:inline dark:text-primary-400">Ctrl K</kbd>
+        </button>
+      )}
+
       <ThemeSelector />
       <div class="hidden md:block">
         <ThemeToggle />
@@ -64,8 +80,11 @@ function isActive(url: string): boolean {
       <!-- Mobile Menu Button -->
       <button
         id="mobile-menu-button"
+        type="button"
         class="inline-flex h-11 w-11 items-center justify-center text-primary-600 hover:text-primary-900 md:hidden dark:text-primary-400 dark:hover:text-primary-100"
-        aria-label="Toggle menu"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M4 6h16M4 12h16M4 18h16"/>
@@ -95,6 +114,16 @@ function isActive(url: string): boolean {
         </a>
       ))}
 
+      {siteConfig.features.graphView && (
+        <button
+          type="button"
+          data-open-graph
+          class="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-primary-600 transition-colors hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-100"
+        >
+          Knowledge graph
+        </button>
+      )}
+
       <div class="pt-2 border-t border-primary-200 dark:border-primary-800">
         <div class="flex items-center justify-between py-2 px-3">
           <span class="text-sm text-primary-600 dark:text-primary-400">Theme</span>
@@ -109,21 +138,46 @@ function isActive(url: string): boolean {
   function initMobileMenu() {
     const button = document.getElementById('mobile-menu-button');
     const menu = document.getElementById('mobile-menu');
+    // DOMContentLoaded and astro:page-load can both fire for one document.
+    if (!button || !menu || button.dataset.ready) return;
+    button.dataset.ready = 'true';
 
-    if (button && menu) {
-      button.addEventListener('click', () => {
-        menu.classList.toggle('hidden');
-      });
-
-      // Close menu when clicking outside
-      document.addEventListener('click', (e) => {
-        if (!button.contains(e.target as Node) && !menu.contains(e.target as Node)) {
-          menu.classList.add('hidden');
-        }
-      });
+    const isOpen = () => !menu.classList.contains('hidden');
+    function setOpen(open: boolean) {
+      menu!.classList.toggle('hidden', !open);
+      button!.setAttribute('aria-expanded', String(open));
     }
+
+    button.addEventListener('click', () => setOpen(!isOpen()));
+
+    // Close when the reader clicks outside the menu, or picks an entry that
+    // opens a panel over the page (the knowledge graph).
+    document.addEventListener('click', (e) => {
+      const target = e.target as Element;
+      if (!button.contains(target) && (!menu.contains(target) || target.closest('[data-open-graph]'))) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      setOpen(false);
+      button.focus();
+    });
   }
 
-  document.addEventListener('DOMContentLoaded', initMobileMenu);
-  document.addEventListener('astro:page-load', initMobileMenu);
+  // The shortcut is Command+K on Apple devices and Ctrl+K elsewhere.
+  function showSearchShortcut() {
+    const apple = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    if (!apple) return;
+    document.querySelectorAll('[data-search-shortcut]').forEach((hint) => {
+      hint.textContent = '⌘K';
+    });
+  }
+
+  function initHeader() {
+    initMobileMenu();
+    showSearchShortcut();
+  }
+
+  document.addEventListener('DOMContentLoaded', initHeader);
+  document.addEventListener('astro:page-load', initHeader);
 </script>

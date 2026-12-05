@@ -2,22 +2,34 @@
 /**
  * TableOfContents Component
  *
- * Auto-generated table of contents from headings.
- * Highlights current section on scroll.
+ * Table of contents from the note's headings.
+ * Highlights the current section on scroll.
+ *
+ * Two shapes: "side" is the sticky column on a wide screen, and "fold" is a
+ * folded block under the title on a narrow one.
+ *
+ * In a bilingual note the list follows the language the reader chose: items
+ * of the translation carry `data-note-alt` (see PostLayout).
  */
 
 export interface Props {
-  headings: Array<{ depth: number; slug: string; text: string }>;
+  headings: Array<{ depth: number; slug: string; text: string; alt?: boolean }>;
   maxDepth?: number;
+  variant?: 'side' | 'fold';
 }
 
-const { headings, maxDepth = 3 } = Astro.props;
+const { headings, maxDepth = 3, variant = 'side' } = Astro.props;
 
 // Filter headings by depth (h2-h3 by default)
 const toc = headings.filter(h => h.depth >= 2 && h.depth <= maxDepth);
+const bilingual = toc.some(h => h.alt);
+const langAttrs = (alt?: boolean) =>
+  bilingual ? (alt ? { 'data-note-alt': '' } : { 'data-note-primary': '' }) : {};
+const linkClass =
+  'toc-link block text-primary-600 dark:text-primary-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors border-l-2 border-transparent hover:border-accent-500 pl-3 -ml-3';
 ---
 
-{toc.length > 0 && (
+{toc.length > 0 && variant === 'side' && (
   <nav class="toc" aria-label="Table of contents">
     <h2 class="text-sm font-semibold text-primary-600 dark:text-primary-400 mb-3">
       On this page
@@ -27,18 +39,41 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= maxDepth);
         <li
           style={`padding-left: ${(heading.depth - 2) * 12}px`}
           class="toc-item"
+          {...langAttrs(heading.alt)}
         >
-          <a
-            href={`#${heading.slug}`}
-            class="toc-link block py-1 text-primary-600 dark:text-primary-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors border-l-2 border-transparent hover:border-accent-500 pl-3 -ml-3"
-            data-heading={heading.slug}
-          >
+          <a href={`#${heading.slug}`} class:list={[linkClass, 'py-1']} data-heading={heading.slug}>
             {heading.text}
           </a>
         </li>
       ))}
     </ul>
   </nav>
+)}
+
+{toc.length > 0 && variant === 'fold' && (
+  <details class="toc-fold rounded-lg border border-primary-200 dark:border-primary-800">
+    <summary class="flex min-h-11 cursor-pointer items-center gap-2 px-4 text-sm font-semibold text-primary-600 dark:text-primary-400">
+      <svg xmlns="http://www.w3.org/2000/svg" class="toc-fold-mark h-4 w-4 flex-none transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 6l6 6-6 6"/>
+      </svg>
+      On this page
+    </summary>
+    <nav aria-label="Table of contents" class="px-4 pb-3">
+      <ul class="space-y-1 pl-3 text-sm">
+        {toc.map((heading) => (
+          <li
+            style={`padding-left: ${(heading.depth - 2) * 12}px`}
+            class="toc-item"
+            {...langAttrs(heading.alt)}
+          >
+            <a href={`#${heading.slug}`} class:list={[linkClass, 'py-1.5']} data-heading={heading.slug}>
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
 )}
 
 <style>
@@ -48,56 +83,66 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= maxDepth);
     font-weight: 500;
   }
 
-  .dark .toc-link.active {
+  /* :global, or the scoped selector asks <html> for this component's
+     attribute and never matches, leaving the light colour on a dark page. */
+  :global(.dark) .toc-link.active {
     color: rgb(var(--color-accent-400));
+  }
+
+  .toc-fold summary {
+    list-style: none;
+  }
+  .toc-fold summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc-fold[open] .toc-fold-mark {
+    transform: rotate(90deg);
   }
 </style>
 
 <script>
   function initTOC() {
-    const tocLinks = document.querySelectorAll('.toc-link');
-    if (tocLinks.length === 0) return;
-
-    const headings = Array.from(tocLinks).map(link => {
-      const id = link.getAttribute('data-heading');
-      return document.getElementById(id);
-    }).filter(Boolean);
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
+    if (links.length === 0) return;
 
     function updateActiveLink() {
-      const scrollPos = window.scrollY + 100;
-
-      let activeIndex = 0;
-      for (let i = 0; i < headings.length; i++) {
-        if (headings[i].offsetTop <= scrollPos) {
-          activeIndex = i;
-        }
+      // The last heading above the reading line. A heading that is not drawn
+      // (the other language of a bilingual note) has no box and is skipped.
+      let active = '';
+      const seen = new Set<string>();
+      for (const link of links) {
+        const slug = link.dataset.heading ?? '';
+        if (seen.has(slug)) continue;
+        seen.add(slug);
+        const heading = document.getElementById(slug);
+        if (!heading || heading.getClientRects().length === 0) continue;
+        if (heading.getBoundingClientRect().top <= 100) active = slug;
+        else if (!active) active = slug;
       }
 
-      tocLinks.forEach((link, i) => {
-        if (i === activeIndex) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
-      });
+      for (const link of links) {
+        const on = link.dataset.heading === active;
+        link.classList.toggle('active', on);
+        if (on) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
     }
 
-    // Debounced scroll handler
     let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          updateActiveLink();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
+    const schedule = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateActiveLink();
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    // The reader switched the language of a bilingual note.
+    document.addEventListener('note-lang-change', schedule);
 
-    // Initial update
     updateActiveLink();
   }
 
   document.addEventListener('DOMContentLoaded', initTOC);
-  document.addEventListener('astro:page-load', initTOC);
 </script>

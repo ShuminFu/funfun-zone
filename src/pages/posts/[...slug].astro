@@ -33,9 +33,11 @@ export async function getStaticPaths() {
 }
 
 const { post, effectiveGrowth, growthMetrics } = Astro.props;
-const { Content, headings } = await render(post);
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+// `outline` also lists the headings of a note written as raw HTML (utils/rehype-outline.ts).
+const outline = remarkPluginFrontmatter.outline ?? headings;
 ---
 
-<PostLayout post={post} headings={headings} effectiveGrowth={effectiveGrowth} growthMetrics={growthMetrics}>
+<PostLayout post={post} headings={outline} effectiveGrowth={effectiveGrowth} growthMetrics={growthMetrics}>
   <Content />
 </PostLayout>
