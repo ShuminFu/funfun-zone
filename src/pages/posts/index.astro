@@ -75,7 +75,7 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
           The Garden
         </h1>
         <p class="text-primary-600 dark:text-primary-400">
-          {gardenPosts.length} notes growing in this garden
+          {gardenPosts.length} {gardenPosts.length === 1 ? 'post' : 'posts'} growing in this garden
         </p>
       </div>
       <LayoutToggle defaultLayout={layout} storageKey="posts-layout" />
@@ -137,7 +137,7 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
           <input
             type="text"
             id="tag-search"
-            aria-label="Filter notes by tag"
+            aria-label="Filter posts by tag"
             placeholder="Search tags..."
             autocomplete="off"
             class="w-full max-w-xs rounded-xl border border-primary-200 bg-white px-4 py-2 font-sans text-sm text-primary-800 placeholder:text-primary-500 focus:border-accent-500 focus:outline-none dark:border-primary-800 dark:bg-primary-900 dark:text-primary-100 dark:placeholder:text-primary-400"
@@ -187,7 +187,7 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
     ) : (
       <div class="text-center py-12">
         <p class="text-primary-600 dark:text-primary-400">
-          No notes have been planted yet. Start adding content to see them here!
+          No posts have been planted yet.
         </p>
       </div>
     )}
@@ -195,7 +195,7 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
     <!-- Empty State (when filters match nothing) -->
     <div id="empty-state" class="hidden text-center py-12">
       <p class="text-primary-600 dark:text-primary-400">
-        No notes match your filters.
+        No posts match your filters.
       </p>
     </div>
   </div>

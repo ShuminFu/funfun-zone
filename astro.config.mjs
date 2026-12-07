@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import fs from 'node:fs';
 
 // Remark/Rehype plugins
 import rehypeSlug from 'rehype-slug';
@@ -24,6 +25,16 @@ import { remarkDropcap } from './src/utils/remark-dropcap.ts';
 import { remarkCollapsible } from './src/utils/remark-collapsible.ts';
 import { rehypeTableScroll } from './src/utils/rehype-table-scroll.ts';
 
+// A section index with no content stays out of the sitemap, so a search
+// engine does not send a visitor to an empty page. The page itself also
+// sets noindex while it is empty.
+const hasContent = (section) => {
+  const dir = new URL(`./src/content/${section}/`, import.meta.url);
+  return fs.existsSync(dir)
+    && fs.readdirSync(dir, { recursive: true }).some((name) => /\.mdx?$/.test(String(name)));
+};
+const emptySections = ['projects', 'docs'].filter((section) => !hasContent(section));
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://funfun.zone',
@@ -31,7 +42,9 @@ export default defineConfig({
 
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !emptySections.some((section) => new URL(page).pathname === `/${section}/`),
+    }),
   ],
 
   // Tailwind CSS v4 is wired via its Vite plugin (the former @astrojs/tailwind
