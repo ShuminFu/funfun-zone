@@ -15,10 +15,21 @@ const ALT_LANG = /<section\b[^>]*\bdata-alt-lang\b[^>]*>[\s\S]*?<\/section>/gi;
 
 /** The note's prose with markup, code, styles, scripts and data URIs removed. */
 export function readableText(body: string): string {
+  return proseText(body.replace(/^---\n[\s\S]*?\n---\n/, '').replace(ALT_LANG, ' '));
+}
+
+/**
+ * The text that site search reads. Unlike `readableText` it keeps the
+ * translation of a bilingual note, so a reader can search in either language.
+ */
+export function searchableText(body: string): string {
+  return proseText(body.replace(/^---\n[\s\S]*?\n---\n/, ''));
+}
+
+function proseText(body: string): string {
   return body
-    .replace(/^---\n[\s\S]*?\n---\n/, '')
-    .replace(ALT_LANG, ' ')
-    .replace(/<(style|script|svg|textarea)\b[\s\S]*?<\/\1>/gi, ' ')
+    // A <label> names a control (the language switch of a bilingual note); it is not prose.
+    .replace(/<(style|script|svg|textarea|label)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')

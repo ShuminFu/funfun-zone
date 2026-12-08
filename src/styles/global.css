@@ -300,6 +300,11 @@
     @apply border-b border-primary-200 dark:border-primary-800 pb-2;
   }
 
+  /* A section link stops below the sticky header, not under it. */
+  & :is(h1, h2, h3, h4)[id] {
+    scroll-margin-top: 5rem;
+  }
+
   /* Blockquotes: upright (CJK has no italic) with a thin accent bar. */
   & blockquote {
     @apply border-l-2 border-accent-300 dark:border-accent-600;
@@ -901,4 +906,27 @@ details.collapsible details.collapsible {
 .link-preview-popup.popup-below::before {
   @apply top-[-7px] left-1/2 -translate-x-1/2;
   transform: rotate(45deg);
+}
+
+/* ============================================================================
+   Bilingual notes
+   PostLayout sets data-note-lang on <html> to the language the reader chose.
+   Anything outside the note body that exists in both languages (the title,
+   the table of contents) marks its two copies and is swapped here.
+   ============================================================================ */
+[data-note-alt] {
+  display: none;
+}
+
+:root[data-note-lang="alt"] [data-note-alt] {
+  display: revert;
+}
+
+:root[data-note-lang="alt"] [data-note-primary] {
+  display: none;
+}
+
+/* The translated title is the page title now; the body does not repeat it. */
+:root[data-note-lang] [data-note-body] [data-alt-lang] > .alt-title {
+  display: none;
 }

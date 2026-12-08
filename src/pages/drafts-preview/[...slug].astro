@@ -30,7 +30,7 @@ let headings = [];
 if (post) {
   const rendered = await render(post);
   Content = rendered.Content;
-  headings = rendered.headings;
+  headings = rendered.remarkPluginFrontmatter.outline ?? rendered.headings;
 }
 ---
 {post ? (
