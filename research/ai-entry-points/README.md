@@ -8,7 +8,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| [report.md](report.md) | 调研报告全文：结论、三条筛选标准、红海判断、29 个候选的对比与市场规模、个人理财、从验证出发找切入点、跨平台用户画像与广告、30 天计划 |
+| [report.md](report.md) | 调研报告全文：结论、三条筛选标准、红海判断、29 个候选的对比与市场规模、个人理财、从验证出发找切入点、跨平台用户画像与广告、三条标准没有量到的事、30 天计划 |
 | [notes/market-size-china.md](notes/market-size-china.md) | 国内候选环节的市场规模与 2026 年现状 |
 | [notes/market-size-us-physical-industries.md](notes/market-size-us-physical-industries.md) | 美国实体行业后台环节的市场规模与现状 |
 | [notes/market-size-us-professional-services.md](notes/market-size-us-professional-services.md) | 美国专业服务与小企业后台环节的市场规模与现状 |
@@ -19,6 +19,7 @@
 | [notes/verification-machine-checkable.md](notes/verification-machine-checkable.md) | 从验证出发：机器能判对错的付费任务 |
 | [notes/verification-bills-official-decisions.md](notes/verification-bills-official-decisions.md) | 从验证出发：账单与官方裁定给出结果的服务 |
 | [notes/verification-household-metrics.md](notes/verification-household-metrics.md) | 从验证出发：个人生活里有数字结果的事 |
+| [notes/professional-review.md](notes/professional-review.md) | 专业视角的复盘：报告漏掉的视角、对结论的影响，以及为此打开的来源 |
 
 ## 怎么读
 
