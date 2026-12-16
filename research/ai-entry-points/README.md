@@ -20,6 +20,7 @@
 | [notes/verification-bills-official-decisions.md](notes/verification-bills-official-decisions.md) | 从验证出发：账单与官方裁定给出结果的服务 |
 | [notes/verification-household-metrics.md](notes/verification-household-metrics.md) | 从验证出发：个人生活里有数字结果的事 |
 | [notes/professional-review.md](notes/professional-review.md) | 专业视角的复盘：报告漏掉的视角、对结论的影响，以及为此打开的来源 |
+| [figures/electrification-vs-ai.png](figures/electrification-vs-ai.png) | 报告“背景”一节的图：电气化三步与 AI 的对应 |
 
 ## 怎么读
 

@@ -50,3 +50,18 @@
 - 人在国内能否稳定、合规地用上各家模型，以及跨境收款和合同怎么做，没有查。
 - “预测得分不能迁移到找客户和定价”是判断，没有找到正反两面的研究。
 - 没有做任何客户访谈或报价。
+
+## 同一天按文档批注补充的内容
+
+复盘之后，报告又按文档里的批注改了五处：把自造的说法改成直白的话（“一圈”“裁判”“尺子”等二十多处），解释了“单点工具”，在“背景”一节补了对流程重构下一步的推演和一张图（[figures/electrification-vs-ai.png](../figures/electrification-vs-ai.png)），高亮了一句结论，并给垂直检索补了三个数据集的例子。为此打开的来源：
+
+| 来源 | 日期 | 读到的内容 | 局限 |
+| --- | --- | --- | --- |
+| [Devine 1983, From Shafts to Wires](https://gwern.net/doc/economics/automation/1983-devine.pdf) | 1983 | 电气化的四种传动方式和年份：电动机带动原有传动轴始于 1883 年；按组驱动从 1890 年代末到一战是主要形式，比蒸汽直驱省煤 20% 到 25%；单机驱动 1900 年前后出现、1920 年代成为主流，同样的场地和人手产出常增 20% 到 30%。电动机占机械动力的比例：1899 年不到 5%，1909 年近 25%，1919 年超过 53%，1929 年约 78% | 报告的“三步”对应论文里的后三种传动方式，蒸汽带动传动轴是起点；产出增幅是 1901 年一位工程师的说法 |
+| [TechCrunch：UpCodes](https://techcrunch.com/2023/05/30/upcodes-copilot-series-a/) | 2023-05-30 | 500 多万条规范条文、16 万条地方修订，月活 65 万，累计融资 760 万美元；AI 回答附条文出处 | 2023 年的数字 |
+| [YC：UpCodes 公司页](https://ycombinator.com/companies/upcodes) | 打开于 2026-12-15 | 2016 年成立，团队 35 人，月活 80 万 | 公司自填；页面上辖区数量有两个互相矛盾的数字，没有引用 |
+| [Bee Partners：Zenode](https://beepartners.vc/portfolio/zenode-ai-powered-electronic-component-search) | 未注明 | 3 人团队，种子前融资 60 万美元，覆盖“数百万”元器件，可对规格书提问并给出处 | 投资方页面，没有用户数 |
+| [同花顺转载：云汉芯城的 AI 实践](https://news.10jqka.com.cn/20261130/c682333550.shtml) | 2026-11-30 | 5800 多万条产品数据、1 亿多条参数替代关系、83 万注册用户、19 万企业客户 | 公司口径 |
+| [SamSearch 博客：6 个找政府合同的 AI 工具](https://samsearch.co/blog/6-best-ai-tools-for-finding-government-contracts) | 2026-10-10 | 列出 SamSearch、Civio AI、GovSpend、GovTribe、HigherGov、Govly | 厂商博客，把自己排第一，没有价格 |
+
+AI 的三步对应和“第三步由谁来做”的三种可能是推演，没有来源；“还可能空着”的三个数据方向也没有核实。
