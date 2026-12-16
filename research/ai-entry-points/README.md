@@ -8,7 +8,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| [report.md](report.md) | 调研报告全文：结论、三条筛选标准、红海判断、29 个候选的对比与市场规模、个人理财、从验证出发找切入点、跨平台用户画像与广告、三条标准没有量到的事、和 a16z 报告的对照、30 天计划 |
+| [report.md](report.md) | 调研报告全文：结论、三条筛选标准、红海判断、29 个候选的对比与市场规模、个人理财、从验证出发找切入点、跨平台用户画像与广告、三条标准没有量到的事、和 a16z 报告的对照、给商家做 agent 连接层、30 天计划 |
 | [notes/market-size-china.md](notes/market-size-china.md) | 国内候选环节的市场规模与 2026 年现状 |
 | [notes/market-size-us-physical-industries.md](notes/market-size-us-physical-industries.md) | 美国实体行业后台环节的市场规模与现状 |
 | [notes/market-size-us-professional-services.md](notes/market-size-us-professional-services.md) | 美国专业服务与小企业后台环节的市场规模与现状 |
@@ -21,7 +21,9 @@
 | [notes/verification-household-metrics.md](notes/verification-household-metrics.md) | 从验证出发：个人生活里有数字结果的事 |
 | [notes/professional-review.md](notes/professional-review.md) | 专业视角的复盘：报告漏掉的视角、对结论的影响，以及为此打开的来源 |
 | [notes/a16z-cross-check.md](notes/a16z-cross-check.md) | 和 a16z 2024 年底以来的 AI 报告逐份对照：哪些支持、哪些冲击 |
+| [notes/agent-connection-layer.md](notes/agent-connection-layer.md) | 给商家做 agent 连接层：PayPal 类比、2026 年的协议和平台格局、谁在替商家接入、来源和没核实的部分 |
 | [figures/electrification-vs-ai.png](figures/electrification-vs-ai.png) | 报告“背景”一节的图：电气化三步与 AI 的对应 |
+| [figures/agent-connection-layer.png](figures/agent-connection-layer.png) | 报告“给商家做 agent 连接层”一节的图：每层谁拿走价值，个人在哪 |
 
 ## 怎么读
 
