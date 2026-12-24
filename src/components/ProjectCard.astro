@@ -10,6 +10,7 @@
  */
 
 import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
 
 export interface Props {
   project: CollectionEntry<'projects'>;
@@ -36,12 +37,7 @@ const { title, description, status, technologies } = project.data;
     ]}>
       {title}
     </h3>
-    <span class:list={[
-      "px-2 py-1 text-xs font-medium rounded-sm",
-      featured
-        ? "bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300"
-        : "text-primary-600 dark:text-primary-400"
-    ]}>
+    <span class:list={[featured ? "chip" : "text-xs text-primary-600 dark:text-primary-400"]}>
       {status}
     </span>
   </div>
@@ -54,12 +50,6 @@ const { title, description, status, technologies } = project.data;
   </p>
 
   {technologies && technologies.length > 0 && (
-    <div class="flex flex-wrap gap-2">
-      {technologies.slice(0, featured ? 6 : 3).map((tech: string) => (
-        <span class="px-2 py-1 text-xs bg-primary-100 dark:bg-primary-800 text-primary-700 dark:text-primary-300 rounded-sm">
-          {tech}
-        </span>
-      ))}
-    </div>
+    <Tags tags={technologies.slice(0, featured ? 6 : 3)} linked={false} hash={false} />
   )}
 </a>

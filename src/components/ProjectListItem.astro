@@ -11,6 +11,7 @@
  */
 
 import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
 
 export interface Props {
   project: CollectionEntry<'projects'>;
@@ -34,9 +35,7 @@ const { title, description, status, technologies, repo, url } = project.data;
       ]}>
         {title}
         {featured && (
-          <span class="ml-2 px-2 py-0.5 text-xs font-medium bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 rounded-sm">
-            Featured
-          </span>
+          <span class="chip ml-2 align-middle font-sans font-normal">Featured</span>
         )}
       </h3>
       <span class="text-sm text-primary-600 dark:text-primary-400 whitespace-nowrap ml-4">
@@ -53,13 +52,7 @@ const { title, description, status, technologies, repo, url } = project.data;
   <!-- Footer: Technologies and Links -->
   <div class="flex items-center justify-between">
     {technologies && technologies.length > 0 && (
-      <div class="flex flex-wrap gap-2">
-        {technologies.map((tech: string) => (
-          <span class="px-2 py-1 text-xs bg-primary-100 dark:bg-primary-800 text-primary-700 dark:text-primary-300 rounded-sm">
-            {tech}
-          </span>
-        ))}
-      </div>
+      <Tags tags={technologies} linked={false} hash={false} />
     )}
 
     <div class="flex items-center gap-3 ml-4">

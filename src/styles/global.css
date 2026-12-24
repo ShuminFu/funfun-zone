@@ -172,6 +172,33 @@
   @apply rounded-xl;
 }
 
+@utility chip {
+  /* One shape for every tag, status and technology label. */
+  @apply inline-flex max-w-full items-center wrap-break-word min-h-6 rounded-full px-2.5 py-0.5 text-xs;
+  @apply bg-primary-100 text-primary-600 dark:bg-primary-800 dark:text-primary-300;
+}
+
+@utility chip-link {
+  /* Hover state for a chip that is a link. */
+  @apply transition-colors hover:bg-accent-100 hover:text-accent-700 dark:hover:bg-accent-900 dark:hover:text-accent-200;
+}
+
+@utility btn {
+  /* One size and corner for every call-to-action link. Pair it with
+     btn-primary (filled) or btn-secondary (outlined). */
+  @apply inline-flex items-center rounded-xl px-5 py-2.5 font-sans font-medium transition-colors;
+}
+
+@utility btn-primary {
+  @apply bg-primary-900 text-primary-50 hover:bg-primary-700;
+  @apply dark:bg-primary-100 dark:text-primary-950 dark:hover:bg-white;
+}
+
+@utility btn-secondary {
+  @apply border border-primary-300 text-primary-800 hover:border-primary-500 hover:bg-white;
+  @apply dark:border-primary-700 dark:text-primary-200 dark:hover:border-primary-500 dark:hover:bg-primary-900;
+}
+
 @utility card-lift {
   /* Hover state for a card that is a link. Light mode lifts with a soft
      shadow in the neutral hue; dark mode brightens the edge instead. */

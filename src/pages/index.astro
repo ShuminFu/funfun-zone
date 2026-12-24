@@ -12,13 +12,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PostCard from '../components/PostCard.astro';
+import Tags from '../components/Tags.astro';
 import GrowthIndicator from '../components/GrowthIndicator.astro';
 import { getCollection } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
 import { siteConfig } from '../config';
 import Logo from '../components/Logo.astro';
-import { calculateAllGrowth, getEffectiveGrowth, participatesInGrowth } from '../utils/growth';
+import { calculateAllGrowth, getEffectiveGrowth, isNote, participatesInGrowth } from '../utils/growth';
 import type { GrowthStatus } from '../types';
 
 // Get all posts, filter drafts in production
@@ -38,6 +39,10 @@ const stageCounts = (['seedling', 'budding', 'evergreen'] as const)
     count: allPosts.filter((p) => participatesInGrowth(p.data.tags) && growthOf(p) === status).length,
   }))
   .filter((stage) => stage.count > 0);
+
+// The garden lists posts; Public Notes lists notes. The hero counts each kind.
+const noteCount = allPosts.filter((p) => isNote(p.data.tags)).length;
+const postCount = allPosts.length - noteCount;
 
 // Sort by planted date, newest first
 const recentPosts = allPosts
@@ -73,7 +78,7 @@ const featuredProjects = allProjects
       <!-- Live counts; each stage opens the garden filtered to it. -->
       <p class="mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm tabular-nums text-primary-600 dark:text-primary-400">
         <a href="/posts/" class="transition-colors hover:text-primary-900 dark:hover:text-primary-100">
-          {allPosts.length} notes in the garden
+          {postCount} {postCount === 1 ? 'post' : 'posts'} in the garden
         </a>
         {stageCounts.map(({ status, count }) => (
           <a
@@ -84,12 +89,17 @@ const featuredProjects = allProjects
             {count} {status}
           </a>
         ))}
+        {noteCount > 0 && (
+          <a href="/notes/" class="transition-colors hover:text-primary-900 dark:hover:text-primary-100">
+            {noteCount} public {noteCount === 1 ? 'note' : 'notes'}
+          </a>
+        )}
       </p>
 
       <div class="flex flex-wrap gap-3">
         <a
           href="/posts/"
-          class="inline-flex items-center rounded-xl bg-primary-900 px-5 py-2.5 font-sans font-medium text-primary-50 transition-colors hover:bg-primary-700 dark:bg-primary-100 dark:text-primary-950 dark:hover:bg-white"
+          class="btn btn-primary"
         >
           Explore the Garden
           <svg xmlns="http://www.w3.org/2000/svg" class="ml-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -98,7 +108,7 @@ const featuredProjects = allProjects
         </a>
         <a
           href="/about/"
-          class="inline-flex items-center rounded-xl border border-primary-300 px-5 py-2.5 font-sans font-medium text-primary-800 transition-colors hover:border-primary-500 hover:bg-white dark:border-primary-700 dark:text-primary-200 dark:hover:border-primary-500 dark:hover:bg-primary-900"
+          class="btn btn-secondary"
         >
           About
         </a>
@@ -159,13 +169,7 @@ const featuredProjects = allProjects
                 {project.data.description}
               </p>
               {project.data.technologies && (
-                <div class="flex flex-wrap gap-1">
-                  {project.data.technologies.slice(0, 3).map((tech: string) => (
-                    <span class="text-xs px-2 py-1 rounded-sm bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-400">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <Tags tags={project.data.technologies.slice(0, 3)} linked={false} hash={false} />
               )}
             </a>
           ))}

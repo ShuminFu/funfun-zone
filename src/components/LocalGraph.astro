@@ -142,7 +142,7 @@ const graphData = JSON.stringify({
         </svg>
         Connections
         <span class="rounded-full bg-primary-100 px-2 py-0.5 text-xs tabular-nums text-primary-600 dark:bg-primary-800 dark:text-primary-300">
-          {connectedNotes.length}<span class="sr-only"> linked {connectedNotes.length === 1 ? 'note' : 'notes'}</span>
+          {connectedNotes.length}<span class="sr-only"> linked {connectedNotes.length === 1 ? 'page' : 'pages'}</span>
         </span>
       </span>
       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary-500 transition-transform duration-200 group-open/conn:rotate-180 dark:text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -168,7 +168,7 @@ const graphData = JSON.stringify({
       class="w-full border-t border-primary-200 text-primary-600 dark:border-primary-800 dark:text-primary-400"
       style="height: 220px;"
       role="img"
-      aria-label={`Graph of this note and its ${connectedNotes.length} linked ${connectedNotes.length === 1 ? 'note' : 'notes'}`}
+      aria-label={`Graph of this page and its ${connectedNotes.length} linked ${connectedNotes.length === 1 ? 'page' : 'pages'}`}
     ></div>
   </details>
 )}
@@ -319,7 +319,7 @@ const graphData = JSON.stringify({
     node
       .append('text')
       .text((d) => {
-        if (d.id === data.currentSlug) return 'This note';
+        if (d.id === data.currentSlug) return 'This page';
         const chars = Array.from(d.title);
         return chars.length > LABEL_MAX ? chars.slice(0, LABEL_MAX).join('') + '…' : d.title;
       })
