@@ -85,6 +85,7 @@ follow dark mode. Write it as HTML and give it a quiet special style instead:
 - two options side by side: two cards that stack on phones, one neutral and
   one with the accent border
 - a chart: HTML bars (label, proportional bar, value) beat a raster chart
+- a mock of a chat or agent interface: HTML in the style of `workspace-taste`
 
 Images are for things that are not words: illustrations, real UI
 screenshots, photos.

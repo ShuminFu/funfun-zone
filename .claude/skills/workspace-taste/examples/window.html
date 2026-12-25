@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread window</title>
+<!-- Window: the artifact has the left two thirds, its thread the right third, and 40px on every side keeps the page behind in sight. The artifact can have a style of its own. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Public+Sans:wght@400..600&family=Source+Serif+4:wght@500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ws {
+    .page .rail { position: fixed; inset: 0 auto 0 0; }
+    .page .bar { margin-left: 288px; }
+    .artifact { padding: 32px 40px; font: var(--t-prose); }
+    .artifact h1 { margin: 0 0 16px; font: var(--t-name); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--ink-soft); font: var(--t-meta); }
+    @media (max-width: 900px) { .window { inset: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: 3fr 2fr; border-radius: 0; } .page { display: none; } .pane + .pane { box-shadow: inset 0 1px var(--line); } .artifact { padding: 20px; } .pane .chat { padding-inline: 24px; } .pane .composer { margin: 0 10px 10px; } }
+  }
+</style>
+</head>
+<body class="ws">
+<div class="page" aria-hidden="true">
+  <div class="rail"><div class="rail-head">Fernhill</div><span class="rail-row"><svg class="icon" aria-hidden="true"><use href="#ws-plus"/></svg>New</span><span class="rail-row"><svg class="icon" aria-hidden="true"><use href="#ws-search"/></svg>Search</span><span class="rail-row"><svg class="icon" aria-hidden="true"><use href="#ws-stack"/></svg>Projects</span></div>
+  <div class="bar"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#ws-lamp"/></svg></span>Harbour Library</div>
+</div>
+<div class="scrim"></div>
+
+<div class="window" role="dialog" aria-modal="true" aria-label="Choose the reading-room lamps">
+  <section class="pane" aria-label="Lamp quotes">
+    <div class="bar"><span class="kind">Table</span><span class="cut">Lamp quotes, side by side</span><span class="meta">12m</span><span class="meta push">1 of 2</span><button class="btn is-icon" aria-label="More"><svg class="icon is-small" aria-hidden="true"><use href="#ws-dots"/></svg></button><button class="btn is-icon" aria-label="Move to side panel"><svg class="icon" aria-hidden="true"><use href="#ws-side"/></svg></button></div>
+    <div class="pane-body artifact">
+      <h1>Three lamps, one room</h1>
+      <table>
+        <tr><th>Lamp</th><th>Light</th><th>Price each</th><th>Delivery</th></tr>
+        <tr><td>Brass, green shade</td><td>Warm, narrow pool</td><td>£84</td><td>9 days</td></tr>
+        <tr><td>Oak stand</td><td>Warm, wide pool</td><td>£112</td><td>3 weeks</td></tr>
+        <tr><td>Steel arm</td><td>Neutral, adjustable</td><td>£67</td><td>4 days</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="pane" aria-label="Thread">
+    <div class="bar"><span class="cut">Choose the reading-room lamps</span><button class="btn is-icon push" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#ws-close"/></svg></button></div>
+    <div class="pane-body chat">
+      <div class="mine">put the three quotes next to each other</div>
+      <p><strong>I would take the oak stand.</strong> Its light reaches both sides of a table, so four lamps are enough. The other two need six.</p>
+      <p>Shall I order four?</p>
+    </div>
+    <div class="composer"><button class="btn is-icon" aria-label="Attach"><svg class="icon" aria-hidden="true"><use href="#ws-plus"/></svg></button><input aria-label="Reply in thread" placeholder="Reply in thread"><button class="btn is-icon" aria-label="Send" disabled><svg class="icon" aria-hidden="true"><use href="#ws-up"/></svg></button></div>
+  </section>
+</div>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-plus" viewBox="0 0 20 20"><path d="M10 4.15v11.7M4.15 10h11.7"/></symbol>
+  <symbol id="ws-search" viewBox="0 0 20 20"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></symbol>
+  <symbol id="ws-stack" viewBox="0 0 20 20"><path d="M6.6 2.63h6.8M4.6 5.63h10.8"/><rect x="3.63" y="8.63" width="12.74" height="8.74" rx="2"/></symbol>
+  <symbol id="ws-lamp" viewBox="0 0 20 20"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></symbol>
+  <symbol id="ws-dots" viewBox="0 0 20 20"><path d="M5.31 10h.01M10 10h.01M14.69 10h.01" style="stroke-width: calc(var(--w) * 2)"/></symbol>
+  <symbol id="ws-side" viewBox="0 0 20 20"><rect x="2.63" y="3.63" width="14.74" height="12.74" rx="2"/><path d="M13.87 7.65v4.7"/></symbol>
+  <symbol id="ws-close" viewBox="0 0 20 20"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></symbol>
+  <symbol id="ws-up" viewBox="0 0 20 20"><path d="M10 16.36V4M5 9l5-5 5 5"/></symbol>
+</svg>
+</body>
+</html>

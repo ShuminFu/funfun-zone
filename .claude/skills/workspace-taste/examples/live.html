@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Claude is doing now</title>
+<!-- The live line in English and Chinese, playing the same steps. Look at: the sentence is the newest step, the thread's own or a subagent's; a change takes 180ms; a very short step does not change the dots. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Public+Sans:wght@400..600&family=Source+Serif+4:wght@500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ws {
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+    main { max-width: 1080px; margin: 0 auto; padding-bottom: 32px; }
+    .side + .side { box-shadow: inset 1px 0 var(--line-soft); }
+    .side .bar { padding-left: 20px; }
+    .side .chat { padding: 28px 44px 24px; }
+    .kinds { padding: 24px 32px 0; }
+    .kinds .live { margin: 4px 12px 0; }
+    @media (max-width: 720px) { .side + .side { box-shadow: inset 0 1px var(--line-soft); } .side .chat { padding-inline: 24px; } .kinds { padding-inline: 12px; } }
+  }
+</style>
+</head>
+<body class="ws">
+<main>
+<div class="pair">
+  <section class="side" lang="en">
+    <div class="bar">English</div>
+    <div class="chat">
+      <div class="mine">can you find out how many books need new spines</div>
+      <p>I’ll count them shelf by shelf, with one helper for each floor.</p>
+      <ol class="steps"><li class="is-done"><svg class="mark is-done" role="img" aria-label="Resolved"><use href="#ws-m-done"/></svg>Split the shelves between two helpers</li><li><svg class="mark is-working" role="img" aria-label="Working"><use href="#ws-m-working"/></svg>Count the loose spines</li><li><svg class="mark is-idle" role="img" aria-label="Not started"><use href="#ws-m-idle"/></svg>Write the repair list</li></ol>
+      <div class="live"><span class="live-mark" data-kind="step" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="live-text"><span>Running subagent</span></span><span class="live-detail"></span></div>
+    </div>
+  </section>
+  <section class="side" lang="zh-CN">
+    <div class="bar">中文</div>
+    <div class="chat">
+      <div class="mine">查一下有多少本书要换书脊</div>
+      <p>我按书架一个一个数，每层楼派一个子任务。</p>
+      <ol class="steps"><li class="is-done"><svg class="mark is-done" role="img" aria-label="Resolved"><use href="#ws-m-done"/></svg>把书架分给两个子任务</li><li><svg class="mark is-working" role="img" aria-label="Working"><use href="#ws-m-working"/></svg>数松了的书脊</li><li><svg class="mark is-idle" role="img" aria-label="Not started"><use href="#ws-m-idle"/></svg>写要修的清单</li></ol>
+      <div class="live"><span class="live-mark" data-kind="step" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="live-text"><span>运行子任务</span></span><span class="live-detail"></span></div>
+    </div>
+  </section>
+</div>
+<section class="kinds">
+  <div class="list-group">The dots move by the kind of work</div>
+  <div class="live"><span class="live-mark" data-kind="step" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="live-text"><span>step: no particular step, or neither of the kinds below</span></span><span class="live-detail"></span></div>
+  <div class="live"><span class="live-mark" data-kind="read" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="live-text"><span>read: opens a file or a picture</span></span><span class="live-detail">repairs.csv</span></div>
+  <div class="live"><span class="live-mark" data-kind="code" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="live-text"><span>code: runs a command, checks or edits</span></span><span class="live-detail"></span></div>
+</section>
+</main>
+<script src="../live.js"></script>
+<script>
+  // Both sides play the same steps. The thread's own step is "Running subagent". A subagent's step replaces it, and it returns as soon as that step ends.
+  const steps = [
+    [2.6], [5.2, 'code', 'Comparing the two shelf plans', '核对两份书架平面图'], [1.4],
+    [1.9, 'read', 'Reading', '读取', 'repairs.csv'], [.7], [5.6, 'code', 'Checking which spines came loose this year', '查今年松了的书脊'],
+    [2.2], [.6, 'read', 'Reading', '读取', 'shelf-12.jpg'], [1.2], [4.8, 'code', 'Counting the sea charts again', '重新数一遍海图'],
+  ]
+  const [en, zh] = [...document.querySelectorAll('.side .live')].map(liveLine)
+  const show = (i) => {
+    const [seconds, kind, english, chinese, detail] = steps[i % steps.length]
+    en({ text: english ?? 'Running subagent', kind, detail })
+    zh({ text: chinese ?? '运行子任务', kind, detail })
+    setTimeout(show, seconds * 1000, i + 1)
+  }
+  show(0)
+</script>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-m-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5.25 8.2 1.98 2.33 3.51-4.78" fill="none" style="stroke: var(--ground)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ws-m-working" viewBox="0 0 16 16"><g class="mark-trail" fill="currentColor"><circle cx="12.24" cy="12.24" r="1"/><circle cx="8" cy="14" r="1"/><circle cx="3.76" cy="12.24" r="1"/><circle cx="2" cy="8" r="1"/><circle cx="3.76" cy="3.76" r="1"/><circle cx="8" cy="2" r="1"/><circle cx="12.24" cy="3.76" r="1"/><circle cx="14" cy="8" r="1"/></g><circle class="mark-arc" cx="8" cy="8" r="6.25" pathLength="360" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="200 160" stroke-dashoffset="-45"/></symbol>
+  <symbol id="ws-m-idle" viewBox="0 0 16 16"><g fill="currentColor"><circle cx="12.24" cy="12.24" r="1"/><circle cx="8" cy="14" r="1"/><circle cx="3.76" cy="12.24" r="1"/><circle cx="2" cy="8" r="1"/><circle cx="3.76" cy="3.76" r="1"/><circle cx="8" cy="2" r="1"/><circle cx="12.24" cy="3.76" r="1"/><circle cx="14" cy="8" r="1"/></g></symbol>
+</svg>
+</body>
+</html>

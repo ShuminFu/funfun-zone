@@ -47,6 +47,9 @@ This is a digital garden publishing system built with Astro + Obsidian.
   phone and desktop width in both modes. Run it before publishing a note and
   after any layout or theme change; a note with a defect is not ready:
   `node .claude/skills/post-review/scripts/post-audit.mjs`
+- `.claude/skills/workspace-taste/` - mock chat and agent interfaces for
+  notes, in the quiet style measured on Claude's project page: stylesheet,
+  example pages, spacing and line tables, English and Chinese.
 
 ## Commands
 

@@ -1,0 +1,306 @@
+/* Workspace taste: values by role, then the parts.
+   Measured on Claude's project page in English, light and dark, 2026-12-24. A value marked "ours" was
+   not measured; it follows from its role. Everything sits under .ws, so none of it can reach the rest of the site.
+   In a note, keep sections 1, 2 and 14 and delete the others that the mock does not use. */
+
+.ws {
+  /* ---------- 1. Values by role: light first, then dark ---------- */
+  color-scheme: light dark;
+  --ground: light-dark(#fff, #191919);
+  --rail: light-dark(#fafafa, #1f1f1f);
+  --raised: light-dark(#fff, #303030);                                    /* menu, toolbar, selected tab */
+
+  --ink: light-dark(rgb(0 0 0 / .9), rgb(255 255 255 / .93));
+  --ink-soft: light-dark(rgb(0 0 0 / .6), rgb(255 255 255 / .57));
+  /* Every line is 1px. How dark it is ranks it, in four steps. */
+  --line: light-dark(rgb(0 0 0 / .12), rgb(255 255 255 / .12));           /* top bar, composer, menu */
+  --line-soft: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .1));        /* rail edge, between panes, inside cards, toolbar, wave beside a time */
+  --line-faint: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .04));     /* floating button, resolved notice */
+  --elbow: light-dark(rgb(0 0 0 / .2), rgb(255 255 255 / .2));            /* connectors, pictures in a list */
+
+  --hover: light-dark(rgb(0 0 0 / .03), rgb(255 255 255 / .03));          /* thread row, checklist ground */
+  --fill: light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .075));          /* rail hover, inline code, and the layer a button gains under the pointer */
+  --selected: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .15));
+  --button: light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .15));         /* soft button */
+  --button-hover: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .075));   /* a button with no ground at rest */
+
+  --unread: #257de0;                                                      /* unread, counts, focus ring; white text on it is only 4.1:1 */
+  --link: light-dark(#1757ac, #6aabf1);
+  --waiting: light-dark(#895902, #e49c06);
+  --ready: light-dark(#006c10, #53c556);
+  --new: light-dark(#ba5b3c, #d97757);                                    /* the "New" divider; its wave is 60% of it */
+  --busy: #d97757;                                                        /* the dots of the live line, same in both modes */
+  --shine: light-dark(rgb(203 203 203 / .88), rgb(255 255 255 / .87));    /* the light that runs over the live line */
+  --project: light-dark(#019c7f, #2bc6a5);                                /* the project's own colour; each project has another */
+  --bubble: light-dark(color-mix(in srgb, var(--project) 10%, transparent), color-mix(in srgb, var(--project) 16%, transparent));
+  --tray: light-dark(#dfecfd, #26384d);                                   /* behind a document's sheet; the dark one is ours */
+  --scrim: light-dark(rgb(0 0 0 / .4), rgb(0 0 0 / .5));
+
+  --sans: "Public Sans", Inter, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Songti SC", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --w-title: 435;
+  --w-label: 520;
+  --t-name: 500 20px/20px var(--serif);                   /* product name, the largest text on the page */
+  --t-prose: 400 15px/21px var(--sans);                   /* chat */
+  --t-control: var(--w-title) 14px/20px var(--sans);      /* titles, buttons, rail rows */
+  --t-second: 400 14px/20px var(--sans);                  /* second lines */
+  --t-meta: 400 13px/17px var(--sans);                    /* times, sources */
+  --t-label: var(--w-label) 12px/20px var(--sans);        /* group names in the rail */
+  --t-badge: 500 11px/18px var(--sans);
+  --t-code: 400 13.5px/18px var(--mono);
+
+  --r-control: 8px;
+  --r-card: 12px;                                         /* cards, bubbles, windows, menus */
+  --r-composer: 14px;
+
+  --s-tab: 0 0 1px rgb(0 0 0 / .28), 0 1px 3px rgb(0 0 0 / .12);
+  /* In the dark a shadow must be about three times as strong, or nothing looks raised. */
+  --s-float: 0 1px 2px rgb(0 0 0 / .06), 0 2px 8px light-dark(rgb(0 0 0 / .08), rgb(0 0 0 / .24));
+  --s-composer: 0 4px 20px rgb(0 0 0 / .035), 0 0 0 1px var(--line);
+  --s-menu: 0 0 0 1px var(--line), 0 8px 24px light-dark(rgb(0 0 0 / .12), rgb(0 0 0 / .32)), 0 2px 6px light-dark(rgb(0 0 0 / .08), rgb(0 0 0 / .2));
+
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --quick: 60ms var(--ease);                              /* ground of a thread row, underline of a link */
+  --reveal: 120ms var(--ease);                            /* buttons that appear on hover */
+
+  background: var(--ground);
+  color: var(--ink);
+  font: var(--t-second);
+
+  html[data-theme="light"] & { color-scheme: light; }
+  html[data-theme="dark"] & { color-scheme: dark; }
+
+  /* In a note. The site has Inter at 400, 500 and 600 only: 400 comes closest to 435, and 500 matches 520. */
+  &.not-prose { --w-title: 400; --w-label: 500; position: relative; overflow: hidden; border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--line); }
+
+  /* Chinese, Japanese and Korean: chat is 15/24, which is the page's own rule.
+     The rest is ours. The page keeps 20px there, and two lines of Chinese then look crowded, so each gains 4px. */
+  &:is(:lang(zh), :lang(ja), :lang(ko)), :is(:lang(zh), :lang(ja), :lang(ko)) {
+    --t-prose: 400 15px/24px var(--sans);
+    --t-control: 400 14px/24px var(--sans);
+    --t-second: 400 14px/24px var(--sans);
+    --t-meta: 400 13px/21px var(--sans);
+    --t-label: 500 12px/20px var(--sans);
+    text-autospace: normal;                               /* a little air between Chinese and Latin text */
+  }
+
+  /* ---------- 2. Base ---------- */
+  body& { margin: 0; }
+  &, * { box-sizing: border-box; }
+  p { margin: 0; }
+  svg { display: block; flex: none; }
+  button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+  :focus-visible { outline: 1px solid var(--unread); outline-offset: 0; }
+  .btn:not(.is-pill):focus-visible { box-shadow: inset 0 0 0 1px var(--ground); }                          /* 1px of ground inside the ring sets it off from a grey button */
+  /* Icons are drawn on a grid of 20 with round ends and corners. A smaller icon needs a thicker line to look the same:
+     1.25px on screen at 20 and 16, 1.1px at 14, 1px at 12. The three dots of "more" are twice the line. */
+  .icon { --w: 1.25; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: var(--w); stroke-linecap: round; stroke-linejoin: round; }
+  .icon.is-small { --w: 1.56; width: 16px; height: 16px; }
+  .icon.is-label { --w: 1.57; width: 14px; height: 14px; }
+  .icon.is-tiny { --w: 1.67; width: 12px; height: 12px; }
+  .soft { color: var(--ink-soft); }
+  .meta { color: var(--ink-soft); font: var(--t-meta); white-space: nowrap; }
+  .push { margin-left: auto; }
+  .cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---------- 3. Buttons: the ground changes at once, with no transition ---------- */
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border-radius: var(--r-control); font: var(--t-control); white-space: nowrap; }
+  .btn.is-icon { width: 28px; padding: 0; justify-content: center; }
+  .btn.is-pill { height: 34px; padding: 0 10px; border: 1px solid var(--line-faint); border-radius: 99px; box-shadow: var(--s-float); font: var(--t-second); }
+  .btn.is-pill .icon { color: var(--ink-soft); }
+  .btn:hover { background-color: var(--button-hover); }
+  .btn.is-soft { background-color: var(--button); }
+  .btn.is-pill { background-color: var(--raised); }
+  .btn:active, .btn:is(.is-soft, .is-pill):hover { background-image: linear-gradient(var(--fill) 0 0); }   /* one more layer on its own ground; for the pill, ours */
+  .btn:is(.is-soft, .is-pill):active { background-image: linear-gradient(var(--fill) 0 0), linear-gradient(var(--fill) 0 0); }
+  .btn:disabled { opacity: .45; pointer-events: none; }
+
+  /* Tabs: the selected one is raised, the others are grey text. */
+  .tab { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 9px; border-radius: var(--r-control); color: var(--ink-soft); font: var(--t-second); white-space: nowrap; }
+  .tab:hover { background: var(--fill); }
+  .tab[aria-selected="true"] { background: var(--raised); color: var(--ink); box-shadow: var(--s-tab); }
+  .count { min-width: 18px; height: 18px; padding: 0 4px; border-radius: 99px; background: var(--unread); color: #fff; font: var(--t-badge); text-align: center; }
+
+  /* ---------- 4. Side rail ---------- */
+  .rail { display: flex; flex-direction: column; width: 288px; background: var(--rail); box-shadow: inset -1px 0 var(--line-soft); }
+  .rail-head { display: flex; align-items: center; gap: 6px; height: 45px; padding: 0 8px 0 16px; font: var(--t-name); }
+  .rail-row { display: flex; align-items: center; gap: 8px; flex: none; height: 32px; margin: 0 11px 2px 8px; padding: 0 6px 0 8px; border-radius: var(--r-control); color: inherit; font: var(--t-control); text-decoration: none; }
+  .rail-row:is(:hover, :focus-visible) { background-color: var(--fill); }
+  .rail-row[aria-current] { background-color: var(--selected); }
+  .rail-row[aria-current]:hover { background-image: linear-gradient(var(--fill) 0 0); }
+  .rail-row:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--unread), 0 0 6px color-mix(in srgb, var(--unread) 20%, transparent); }   /* the rail is narrow, so the ring goes inside the row */
+  .rail-row.is-item { font: var(--t-second); }
+  .rail-row.soft:not(:hover) { color: var(--ink-soft); }
+  .rail-row .on-hover { margin-left: auto; opacity: 0; transition: opacity var(--reveal); }
+  .rail-row:hover .on-hover, .rail-row:focus-visible .on-hover, .rail-row[aria-current] .on-hover { opacity: 1; }
+  .rail-group { display: flex; align-items: center; height: 28px; margin: 20px 0 4px 18px; color: var(--ink-soft); font: var(--t-label); }
+
+  /* ---------- 5. Top bar ---------- */
+  .bar { display: flex; align-items: center; gap: 8px; flex: none; height: 45px; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); font: var(--t-control); }
+  .bar .btn + .btn { margin-left: -4px; }                 /* 4px between two buttons */
+  .tile { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin: 0 5px 0 -4px; border-radius: var(--r-control); background: color-mix(in srgb, currentColor 10%, transparent); color: var(--project); }
+  .kind { padding: 0 6px; border-radius: 99px; background: var(--fill); color: var(--ink-soft); font: 400 12px/18px var(--sans); }
+
+  /* ---------- 6. Status marks: told apart by shape first, then by colour ---------- */
+  /* Drawn on a grid of 16. Ring radius 6.25, line 1.5; the pie inside 3.25; dots of the circle 1; solid disc 7 with a tick of 1.5. */
+  .mark { width: 16px; height: 16px; color: var(--ink-soft); }
+  .mark.is-waiting { color: var(--waiting); }
+  .mark.is-ready { color: var(--ready); }
+  .unread { width: 6px; height: 6px; border-radius: 50%; background: var(--unread); }
+  /* Working: an arc of 200° goes round in two seconds and leaves dots that fade. The dots themselves do not turn. */
+  .mark-arc { transform-origin: 8px 8px; animation: ws-turn 2s steps(60) infinite; }
+  .mark-trail circle { opacity: 0; animation: ws-trail 2s cubic-bezier(.37, 0, .63, 1) infinite; }
+  .mark-trail circle:nth-child(2) { animation-delay: -1.75s; }
+  .mark-trail circle:nth-child(3) { animation-delay: -1.5s; }
+  .mark-trail circle:nth-child(4) { animation-delay: -1.25s; }
+  .mark-trail circle:nth-child(5) { animation-delay: -1s; }
+  .mark-trail circle:nth-child(6) { animation-delay: -.75s; }
+  .mark-trail circle:nth-child(7) { animation-delay: -.5s; }
+  .mark-trail circle:nth-child(8) { animation-delay: -.25s; }
+
+  /* ---------- 7. Thread list: no boxes and no rules between rows ---------- */
+  .list-group { display: flex; align-items: center; gap: 4px; height: 28px; margin: 15px 0 6px; padding: 0 12px; color: var(--ink-soft); font: var(--t-control); white-space: nowrap; }
+  .list-group:first-child { margin-top: 0; }
+  .list-group .icon { --w: 2.08; }                        /* this arrow is 1.25px */
+  .thread { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; column-gap: 14px; padding: 10px 12px; border-radius: var(--r-control); font: var(--t-second); transition: background-color var(--quick); }
+  .thread + .thread { margin-top: 2px; }
+  .thread:hover { background: var(--hover); }
+  .thread > .mark { grid-area: 1 / 1; margin-top: calc(.5lh - 8px); }                      /* centred on the first line, whatever its height */
+  .thread > .unread { margin-top: calc(.5lh - 3px); }
+  .thread > .meta { margin-top: 2px; }
+  .thread-open { min-width: 0; }
+  .thread-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }  /* the whole row opens the thread; results sit above it */
+  .thread-open:focus-visible { outline: none; }
+  .thread-open:focus-visible::after { outline: 1px solid var(--unread); outline-offset: -1px; }
+  .thread-title { display: block; font: var(--t-control); }
+  .thread-line { display: -webkit-box; overflow: hidden; color: var(--ink-soft); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .thread.is-done .thread-title { color: var(--ink-soft); font: var(--t-second); }
+  /* One result a row. The line comes down from the mark, sends a branch to each result and rounds the last corner. */
+  .thread:has(> .results)::before { content: ""; grid-area: 1 / 1; margin: calc(.5lh + 13px) 0 0 8px; border-left: 1px solid var(--elbow); }
+  .results { grid-column: 2 / -1; position: relative; z-index: 1; display: grid; gap: 10px; width: fit-content; margin: 10px 0 0; padding: 0; list-style: none; }
+  .results li { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
+  .results li::before, .results li:not(:last-child)::after { content: ""; position: absolute; left: -22px; width: 16px; border: 0 solid var(--elbow); }
+  .results li::before { top: -10px; bottom: 50%; border-width: 0 0 1px 1px; }
+  .results li:last-child::before { border-bottom-left-radius: 8px; }
+  .results li:not(:last-child)::after { top: 50%; bottom: 0; border-left-width: 1px; }
+  .pr { display: flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; }
+  .pr .icon { color: light-dark(#1e9e3c, #32d74b); }      /* open. Merged is #8e6bd9 and #b796ff, closed #ff3a30 and #ff6159, a draft takes --ink-soft */
+
+  /* ---------- 8. File cards: a sheet of paper in a tinted tray ---------- */
+  .files { display: flex; gap: 12px; margin: 10px 0 20px; padding: 4px 12px; overflow-x: auto; }
+  .file { position: relative; display: block; width: 144px; height: 104px; flex: none; overflow: hidden; border-radius: var(--r-card); background: var(--tray); color: var(--ink); font: var(--t-meta); text-decoration: none; }
+  .file::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
+  .file-sheet { position: absolute; left: 17px; top: 14px; width: 110px; height: 78px; padding: 9px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--ground); font: 500 8.5px/10px var(--serif); }
+  .file-sheet i { display: block; height: 2px; margin-top: 4px; border-radius: 1px; background: var(--line); }
+  .file-foot { position: absolute; inset: 71px 0 0; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 10px; border-top: 1px solid var(--line-soft); background: color-mix(in srgb, var(--ground) 86%, transparent); }
+  .file-foot .cut { flex: 1; }
+  .badge { padding: 0 6px; border-radius: 4.5px; background: var(--unread); color: #fff; font: var(--t-badge); }
+  .file .badge { position: absolute; left: 6px; top: 6px; }
+
+  /* ---------- 9. Chat: two margins that meet collapse into the larger one ---------- */
+  .chat { display: flow-root; font: var(--t-prose); }
+  .chat > :first-child { margin-top: 0; }
+  .chat > p { margin-top: .75em; }
+  .chat > :is(ul, ol):not([class]) { margin: .75em 0 1.5em; padding-left: 2em; }
+  .chat > :is(ul, ol):not([class]) > li { padding-left: .5em; }
+  .chat > :is(ul, ol):not([class]) > li + li { margin-top: .25em; }
+  .chat strong { font-weight: 600; }
+  .chat a { color: var(--link); text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color var(--quick); }
+  .chat a:hover { text-decoration-color: currentColor; }
+  .chat code { padding: 1px 4px; border-radius: 4px; background: var(--fill); font: var(--t-code); }
+  .mine { position: relative; width: fit-content; max-width: 85%; margin: 28px 0 34px auto; padding: 12px 16px; border-radius: var(--r-card); background: var(--bubble); }
+  .tools { position: absolute; right: 0; bottom: calc(100% - 4px); display: flex; align-items: center; height: 28px; padding: 2px; border-radius: var(--r-control); background: var(--raised); box-shadow: 0 0 0 1px var(--line-soft), var(--s-float); color: var(--ink-soft); opacity: 0; transition: opacity var(--reveal); }
+  .mine:hover .tools, .tools:focus-within { opacity: 1; }
+  .tools .meta { padding: 0 4px 0 6px; }
+  .tools .btn { width: 24px; height: 24px; border-radius: 6px; }
+  .tools .btn:hover { color: var(--ink); }
+  /* A time or "New" between messages: small text with a wave on each side. */
+  .rule { display: flex; align-items: center; gap: 12px; margin: 33px 0 20px; color: var(--ink-soft); font: var(--t-meta); }
+  .rule::before, .rule::after { content: ""; flex: 1; height: 5px; background: var(--line-soft); --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5'%3E%3Cpath d='M0 2.5Q3 .5 6 2.5T12 2.5' fill='none' stroke='%23000'/%3E%3C/svg%3E"); mask: var(--wave) 0 0 / 12px 5px repeat-x; }
+  .rule.is-new { color: var(--new); }
+  .rule.is-new::before, .rule.is-new::after { background: color-mix(in srgb, currentColor 60%, transparent); }
+  /* From the chat to a thread and back: a small curve and the thread's name. The curve points at the text above or below. */
+  .jump { display: flex; align-items: center; gap: 4px; color: var(--ink-soft); font: var(--t-meta); white-space: nowrap; }
+  .jump::before { content: ""; position: relative; width: 12px; height: 11px; margin-right: 2px; flex: none; border: 0 solid var(--elbow); }
+  .jump.is-to { margin-top: 8px; }
+  .jump.is-to::before { top: -5px; border-width: 0 0 1px 1px; border-radius: 0 0 0 11px / 0 0 0 9px; }
+  .jump.is-from { margin-top: 30px; }
+  .jump.is-from::before { top: 5px; border-width: 1px 0 0 1px; border-radius: 11px 0 0 0 / 9px 0 0 0; }
+  .rule + .jump { margin-top: 35px; }
+
+  /* ---------- 10. Checklist and live line ---------- */
+  .steps { display: grid; gap: 8px; margin: 28px 0; padding: 14px; border-radius: var(--r-card); background: var(--hover); font: var(--t-second); list-style: none; }
+  .steps li { display: flex; gap: 12px; }
+  .steps .mark { margin-top: calc(.5lh - 8px); }
+  .steps .is-done { color: var(--ink-soft); text-decoration: line-through color-mix(in srgb, currentColor 60%, transparent); }
+  /* What it is doing now: dots, one sentence, sometimes a file name. live.js changes the sentence and the dots. */
+  .live { display: flex; align-items: center; height: 28px; margin-top: 28px; color: var(--ink-soft); font: var(--t-prose); white-space: nowrap; }
+  .live-text { display: inline-grid; min-width: 0; margin-left: 12px; overflow-x: clip; }
+  .live-text span { grid-area: 1 / 1; overflow: hidden; width: fit-content; max-width: 100%; text-overflow: ellipsis; -webkit-text-fill-color: transparent; background: linear-gradient(120deg, transparent 37.5%, var(--shine) 50%, transparent 62.5%) 83.333% 0 / 400% 100% var(--ink-soft); background-clip: text; animation: ws-shine 3s infinite; }
+  .live-text.is-moving span { max-width: none; }          /* no ellipsis while the width slides */
+  .live-detail:not(:empty) { margin-left: 8px; }
+  /* The dots move by the kind of work. step: in a row, drawing in and out. */
+  .live-mark { position: relative; flex: none; width: 20px; height: 20px; color: var(--busy); transition: scale .55s var(--ease); }
+  .live-mark i { position: absolute; left: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: ws-step 1.333s infinite; }
+  .live-mark i:nth-child(1) { --from: 1.2px 8px; --to: 3.3px 8px; --big: .875; --small: .6; }
+  .live-mark i:nth-child(2) { --from: 8px 8px; --to: 8px 8px; --big: .6; --small: .85; }
+  .live-mark i:nth-child(3) { --from: 14.7px 8px; --to: 12.6px 8px; --big: .875; --small: .6; }
+  .live-mark i:nth-child(4) { scale: 0; animation: none; }
+  /* read: three dots cross the middle in turn, smallest at the centre. */
+  .live-mark[data-kind="read"] i { animation: ws-read 2s infinite; }
+  .live-mark[data-kind="read"] i:nth-child(1) { --from: 2.6px 4.9px; --to: 13.4px 11.1px; animation-delay: -1.767s; }
+  .live-mark[data-kind="read"] i:nth-child(2) { --from: 8px 1.7px; --to: 8px 14.3px; animation-delay: -1.4s; }
+  .live-mark[data-kind="read"] i:nth-child(3) { --from: 2.6px 11.1px; --to: 13.4px 4.9px; animation-delay: -1.1s; }
+  .live-mark[data-kind="read"] i:nth-child(4) { animation: none; }
+  /* code: four dots at four corners; one diagonal pair swaps along a curve, then the other. A dot is 3.8px, written as 4px and scaled, or browsers round it. */
+  .live-mark[data-kind="code"] i { scale: .95; transform-origin: 10px 10px; offset: path("M4.79 4.79C7.63 12.21 10.74 19.21 15.21 15.21C12.37 7.79 9.26 .79 4.79 4.79Z") 0deg / 2px 2px; animation: ws-code 2.5s cubic-bezier(.45, 0, .35, 1) infinite; }
+  .live-mark[data-kind="code"] i:nth-child(2) { rotate: 180deg; }
+  .live-mark[data-kind="code"] i:nth-child(3) { scale: -.95 .95; animation-delay: -1.875s; }
+  .live-mark[data-kind="code"] i:nth-child(4) { scale: .95 -.95; animation-delay: -1.875s; }
+  /* Between two kinds the dots gather into one and spread again. */
+  .live-mark::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: currentColor; scale: 0; transition: scale .55s var(--ease); }
+  .live-mark.is-changing, .live-mark.is-changing::after { transition-duration: .47s; }
+  .live-mark.is-changing { scale: .2; }
+  .live-mark.is-changing::after { scale: 5.5; }
+
+  /* ---------- 11. Composer ---------- */
+  .composer { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: var(--r-composer); background: var(--ground); box-shadow: var(--s-composer); font: var(--t-prose); }
+  .composer:focus-within { box-shadow: 0 4px 20px rgb(0 0 0 / .075), 0 0 0 1px var(--line); }                /* only the shadow deepens */
+  .composer input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; }
+  .composer input::placeholder { color: light-dark(rgb(0 0 0 / .54), rgb(255 255 255 / .455)); opacity: 1; }
+  .stop { width: 12px; height: 12px; border-radius: 2.5px; background: currentColor; }
+  .notice { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-bottom: 16px; padding: 0 10px 0 16px; border-radius: var(--r-composer); box-shadow: inset 0 0 0 1px var(--line-faint); }
+
+  /* ---------- 12. Window: the artifact on the left, its thread on the right ---------- */
+  .scrim { position: fixed; inset: 0; background: var(--scrim); }
+  .window { position: fixed; inset: 40px; display: grid; grid-template-columns: 2fr minmax(300px, 1fr); overflow: hidden; border-radius: var(--r-card); background: var(--ground); }
+  &.not-prose :is(.scrim, .window) { position: absolute; }                                                    /* inside the figure; give the figure a height */
+  .pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .pane + .pane { border-left: 1px solid var(--line-soft); }
+  .pane + .pane > .bar { padding-left: 17px; }
+  .pane-body { flex: 1; min-height: 0; overflow: auto; }
+  .pane .chat { padding: 20px 44px 56px; }                /* in a narrow pane text sits 44px in, the composer 20px */
+  .pane .composer { margin: 0 20px 20px; }
+
+  /* ---------- 13. Menu ---------- */
+  .menu { width: 220px; padding: 4px; border-radius: var(--r-card); background: var(--raised); box-shadow: var(--s-menu); }
+  .menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 8px; border-radius: var(--r-control); font: var(--t-second); }
+  .menu button:hover { background: var(--fill); }
+
+  /* ---------- 14. Stopping: a Pause button adds is-paused; reduced motion is the reader's own setting ---------- */
+  &.is-paused * { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .live-mark i { display: none; }                       /* one dot of 7px is left */
+    .live-mark::after { inset: 6.5px; scale: 1; }
+  }
+}
+
+/* Movement for sections 6 and 10. Keyframes cannot be nested, so their names carry the prefix. */
+@keyframes ws-turn { to { transform: rotate(360deg); } }
+@keyframes ws-trail { 0%, 3%, 38%, 100% { opacity: 0; } 12.5%, 18% { opacity: .5; } }
+@keyframes ws-shine { 0%, 15% { background-position: 83.333% 0; animation-timing-function: cubic-bezier(.714, .121, .211, .888); } 85%, 100% { background-position: 16.667% 0; } }
+@keyframes ws-step { 0%, 12%, 100% { translate: var(--from); scale: var(--big); } 50%, 62% { translate: var(--to); scale: var(--small); } }
+@keyframes ws-read { 0%, 100% { translate: var(--from); scale: 1; } 25%, 75% { scale: .18; } 50% { translate: var(--to); scale: 1; } }
+@keyframes ws-code { 0% { offset-distance: 0%; } 25%, 50% { offset-distance: 50%; } 75%, 100% { offset-distance: 100%; } }
