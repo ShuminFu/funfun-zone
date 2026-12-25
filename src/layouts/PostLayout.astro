@@ -24,6 +24,7 @@ import Giscus from '../components/Giscus.astro';
 import LinkPreview from '../components/LinkPreview.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import CodeCopyButton from '../components/CodeCopyButton.astro';
+import ArtifactWindow from '../components/ArtifactWindow.astro';
 import ConfidenceRating from '../components/ConfidenceRating.astro';
 import ImportanceRating from '../components/ImportanceRating.astro';
 import MemoryPoint from '../components/MemoryPoint.astro';
@@ -221,6 +222,7 @@ const breadcrumbLd = {
           <slot />
         </div>
         <CodeCopyButton />
+        {/^::artifact\b/m.test(content) && <ArtifactWindow />}
 
         <!-- Backlinks section -->
         <LinkedMentions currentSlug={post.id} />

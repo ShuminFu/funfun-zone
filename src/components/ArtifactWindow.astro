@@ -1,0 +1,290 @@
+---
+// ArtifactWindow - style and behaviour of ::artifact windows in a note.
+// The markup comes from utils/remark-artifact.ts. The look follows the
+// workspace-taste skill: a 45px bar, 28px buttons, 12px corners, see-through
+// greys, and 40px of the page in sight around the open window.
+---
+
+<script>
+  function initArtifacts() {
+    document.querySelectorAll<HTMLElement>('.artifact-window:not([data-ready])').forEach((win) => {
+      win.dataset.ready = '';
+      const frame = win.querySelector('iframe')!;
+      const openers = win.querySelectorAll<HTMLButtonElement>('[data-artifact-open]');
+      const closer = win.querySelector<HTMLButtonElement>('[data-artifact-close]')!;
+      const root = document.documentElement;
+      let opener: HTMLElement | null = null;
+      let inerted: HTMLElement[] = [];
+
+      openers.forEach((button) => (button.hidden = false));
+
+      // The page inside follows the site's light or dark mode.
+      const syncTheme = () => {
+        const inner = frame.contentDocument?.documentElement;
+        if (inner) inner.dataset.theme = root.classList.contains('dark') ? 'dark' : 'light';
+      };
+      new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['class'] });
+
+      const loaded = () => {
+        const doc = frame.contentDocument;
+        if (!doc || doc.URL === 'about:blank') return;
+        syncTheme();
+        win.classList.remove('is-loading');
+        doc.addEventListener('keydown', onKey);
+        // A link must not replace the artifact inside its own window.
+        doc.addEventListener('click', (event) => {
+          const link = (event.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
+          if (!link || link.getAttribute('href')!.startsWith('#')) return;
+          link.target = link.origin === location.origin ? '_top' : '_blank';
+          if (link.target === '_blank') link.rel = 'noopener';
+        }, true);
+      };
+
+      const open = (event: Event) => {
+        opener = event.currentTarget as HTMLElement;
+        // Everything but the window's own ancestors stops taking focus.
+        for (let el: HTMLElement = win; el.parentElement && el !== document.body; el = el.parentElement) {
+          for (const sibling of el.parentElement.children) {
+            if (sibling !== el && sibling instanceof HTMLElement && !sibling.inert) {
+              sibling.inert = true;
+              inerted.push(sibling);
+            }
+          }
+        }
+        win.classList.add('is-open');
+        win.setAttribute('role', 'dialog');
+        win.setAttribute('aria-modal', 'true');
+        root.style.overflow = 'hidden';
+        openers.forEach((button) => (button.hidden = true));
+        closer.hidden = false;
+        closer.focus();
+      };
+
+      const close = () => {
+        if (!win.classList.contains('is-open')) return;
+        win.classList.remove('is-open');
+        win.removeAttribute('role');
+        win.removeAttribute('aria-modal');
+        root.style.overflow = '';
+        inerted.forEach((el) => (el.inert = false));
+        inerted = [];
+        openers.forEach((button) => (button.hidden = false));
+        closer.hidden = true;
+        opener?.focus({ preventScroll: true });
+      };
+
+      function onKey(event: KeyboardEvent) {
+        if (event.key === 'Escape') close();
+      }
+
+      openers.forEach((button) => button.addEventListener('click', open));
+      closer.addEventListener('click', close);
+      // The scrim is the window's own ::before, so a press on it lands here.
+      win.addEventListener('click', (event) => event.target === win && close());
+      win.addEventListener('keydown', onKey);
+      frame.addEventListener('load', loaded);
+      win.classList.add('is-loading');
+      if (frame.contentDocument?.readyState === 'complete') loaded();
+    });
+  }
+
+  initArtifacts();
+  document.addEventListener('astro:page-load', initArtifacts);
+</script>
+
+<style is:global>
+  .artifact {
+    --a-line: color-mix(in srgb, var(--foreground) 12%, transparent);
+    --a-fill: color-mix(in srgb, var(--foreground) 5%, transparent);
+    --a-hover: color-mix(in srgb, var(--foreground) 10%, transparent);
+    height: calc(var(--artifact-height) + 45px);
+    margin: 2rem 0;
+  }
+
+  .artifact-window {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+    border-radius: 12px;
+    background: var(--background);
+    box-shadow: 0 0 0 1px var(--a-line);
+  }
+
+  .artifact-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    height: 45px;
+    padding: 0 8px 0 12px;
+    border-bottom: 1px solid var(--a-line);
+    color: var(--foreground);
+    font: 400 14px/20px var(--font-sans, Inter, system-ui, sans-serif);
+  }
+
+  .artifact-kind {
+    flex: none;
+    padding: 0 6px;
+    border-radius: 99px;
+    background: var(--a-fill);
+    color: var(--muted-foreground);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .artifact-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .artifact-btn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .artifact-btn[hidden],
+  .artifact-cover[hidden] {
+    display: none;
+  }
+
+  .artifact-btn + .artifact-btn {
+    margin-left: -4px;
+  }
+
+  .artifact-btn:hover {
+    background: var(--a-hover);
+  }
+
+  .artifact-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .artifact-btn:focus-visible,
+  .artifact-cover:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+  }
+
+  .artifact iframe {
+    flex: 1;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    border-radius: 0 0 12px 12px;
+    background: var(--a-fill);
+  }
+
+  .artifact .is-loading iframe {
+    opacity: 0;
+  }
+
+  /* A page that scrolls inside a page traps the thumb. By touch the window is
+     a picture of the artifact, and a press anywhere opens it. */
+  .artifact-cover {
+    display: none;
+    position: absolute;
+    inset: 45px 0 0;
+    align-items: end;
+    justify-content: center;
+    padding-bottom: 20px;
+    border-radius: 0 0 12px 12px;
+    background: linear-gradient(transparent 60%, var(--background));
+    cursor: pointer;
+  }
+
+  .artifact-cover span {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 10px;
+    background: var(--foreground);
+    color: var(--background);
+    font: 500 15px/20px var(--font-sans, Inter, system-ui, sans-serif);
+  }
+
+  @media (max-width: 720px), (pointer: coarse) {
+    .artifact {
+      height: min(var(--artifact-height), 70svh);
+    }
+
+    .artifact-window:not(.is-open) .artifact-cover:not([hidden]) {
+      display: flex;
+    }
+
+    .artifact-btn {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  /* Open: the same window over the page, so the artifact keeps its state. */
+  .artifact-window.is-open {
+    position: fixed;
+    inset: 40px;
+    z-index: 100;
+    height: auto;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  }
+
+  .artifact-window.is-open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  .artifact-window.is-open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 12px;
+    background: var(--background);
+    pointer-events: none;
+  }
+
+  .dark .artifact-window.is-open {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.32);
+  }
+
+  .dark .artifact-window.is-open::before {
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  @media (max-width: 720px) {
+    .artifact-window.is-open {
+      inset: 0;
+    }
+
+    .artifact-window.is-open,
+    .artifact-window.is-open::after,
+    .artifact-window.is-open iframe {
+      border-radius: 0;
+    }
+  }
+
+  @media print {
+    .artifact-cover {
+      display: none !important;
+    }
+  }
+</style>

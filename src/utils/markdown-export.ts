@@ -37,6 +37,9 @@ export function postToMarkdown(post: Post, site: URL | string): string {
       const alt = tag.match(/\balt="([^"]*)"/i)?.[1] ?? '';
       return `![${alt}](${new URL(src, site).href})`;
     })
+    // An artifact is a page of its own. A reader of the text gets its address.
+    .replace(/^::artifact(?:\[([^\]]*)\])?\{[^}]*\bsrc="?([a-z0-9-]+)[^}]*\}[ \t]*$/gm, (_, label, slug) =>
+      `[${label || 'Interactive artifact'}](${new URL(`/artifacts/${slug}/`, site).href})`)
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 

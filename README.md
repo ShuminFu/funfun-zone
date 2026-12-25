@@ -35,6 +35,10 @@ Optional post frontmatter `icon` is a memory-point: a public path such as `/icon
 
 `/rss.xml` redirects to `/feed.xml`.
 
+## Artifacts
+
+A whole page, such as an artifact made with Claude, goes in `public/artifacts/<name>/index.html`. In a note, `::artifact{src=<name>}` on a line of its own shows it as a live window that opens large over the page. The page is also served at `/artifacts/<name>/`. Only add pages you trust, because they run as part of the site. The `post-artifact` skill has the details.
+
 ## HTML embeds
 
 Posts that used to be `src/data/blog/<slug>.embed.md` are now `src/content/posts/<slug>.md`. The HTML body is unchanged. Markdown still allows raw HTML, so the `blog-html-post` skill can keep emitting a `<style>` block plus `<div class="html-embed">`.

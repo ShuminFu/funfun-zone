@@ -3,6 +3,7 @@ title: "a16z's 46 Bets for 2027, in Plain Words and Charts"
 description: "What a16z's Big Ideas 2027 list says in plain words: cheap hardware, products that learn, fewer agents, trust as a product and tiny companies."
 growth: seedling
 planted: 2026-12-25T12:31:42+08:00
+lastTended: 2026-12-25T14:04:31+08:00
 draft: false
 lang: en
 tags:
@@ -11,92 +12,92 @@ tags:
   - "reading-notes"
 ---
 
-<style>
-.html-embed .bi-fig{margin:1.4rem 0 1.7rem}
-.html-embed .bi-bars{display:flex;flex-direction:column;gap:12px}
-.html-embed .bi-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;line-height:1.4}
-.html-embed .bi-lab{flex:1 1 0;min-width:0}
-.html-embed .bi-val{font-weight:600;white-space:nowrap}
-.html-embed .bi-track{flex:0 0 100%;height:16px}
-.html-embed .bi-bar{display:block;height:16px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--foreground) 38%,var(--background))}
-.html-embed .bi-hi .bi-bar{background:var(--accent)}
-.html-embed .bi-fig figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted-foreground)}
-.html-embed .bi-list li{margin:.5rem 0}
-.html-embed .bi-src{margin-top:2.5rem;font-size:14px;color:var(--muted-foreground)}
+Every year the venture firm a16z asks its investors and operating partners for one big idea each. The *Big Ideas 2027* list came out on December 16 with 46 of them, in [part 1](https://www.a16z.news/p/big-ideas-2027-part-1) and [part 2](https://www.a16z.news/p/big-ideas-2027-part-2). Read together, most of them say one thing: AI stops only answering questions and starts to build, buy, defend and run experiments.
 
-.html-embed .fl{margin:28px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
-.html-embed .fl figcaption{margin-top:10px;font-size:14px;color:var(--muted-foreground);text-align:center;max-width:36em}
-.html-embed .fr{display:flex;align-items:center;justify-content:center;width:100%}
-.html-embed .fc{display:flex;flex-direction:column;align-items:center;width:100%}
-.html-embed .fn{background:var(--muted);border:1px solid transparent;border-radius:10px;padding:10px 14px;text-align:center;flex:0 1 190px;min-width:0}
-.html-embed .fn b{display:block;font-size:15px;font-weight:600;color:var(--foreground);line-height:1.35}
-.html-embed .fn small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--muted-foreground)}
-.html-embed .fn.hi{background:transparent;border:2px solid var(--accent)}
-.html-embed .fn.dash{background:transparent;border:1px dashed var(--muted-foreground)}
-.html-embed .fc>.fn{flex:none;width:min(100%,300px)}
-.html-embed .fn.wide{width:min(100%,420px)}
-.html-embed .fa{flex:1 1 70px;min-width:56px;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px;font-size:12.5px;line-height:1.3;color:var(--muted-foreground);text-align:center}
-.html-embed .fa i{position:relative;display:block;width:100%;height:2px;background:currentColor}
-.html-embed .fa i::after{content:"";position:absolute;right:-2px;top:-4px;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.html-embed .fa.v{flex:none;max-width:none;flex-direction:row-reverse;justify-content:center;gap:10px;padding:6px 0}
-.html-embed .fa.v i,.html-embed .fr .fa.v i{width:2px;height:30px}
-.html-embed .fa.v i::after{right:auto;top:auto;left:-4px;bottom:-2px;border-top:8px solid currentColor;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
-.html-embed .fa.v span{width:12em;text-align:left}
-.html-embed .fo{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:10px;font-size:13px}
-.html-embed .fo span{padding:4px 10px;border-radius:999px;border:1px dashed var(--muted-foreground);color:var(--muted-foreground)}
-.html-embed .fo .ok{border-style:solid;border-color:var(--accent);color:var(--foreground)}
-.html-embed .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;width:100%}
-.html-embed .fg .fn{flex:none}
-.html-embed .fp{width:100%;border:1px dashed var(--muted-foreground);border-radius:12px;padding:10px 10px 8px}
-.html-embed .pl{font-size:12.5px;color:var(--muted-foreground);text-align:center;margin-bottom:8px}
-.html-embed .pl.pb{margin:8px 0 0}
-@media (max-width:640px){
-.html-embed .fr{flex-direction:column}
-.html-embed .fr .fn{flex:none;width:min(100%,300px)}
-.html-embed .fr .fa{flex:none;max-width:none;flex-direction:row-reverse;justify-content:center;gap:10px;padding:6px 0}
-.html-embed .fr .fa i{width:2px;height:28px}
-.html-embed .fr .fa i::after{right:auto;top:auto;left:-4px;bottom:-2px;border-top:8px solid currentColor;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}
-.html-embed .fr .fa span{width:12em;text-align:left}
-}
+Each dot below is one idea. Pick one to read it in plain words, or open the window large to see all the charts.
 
-</style>
+::artifact{src=big-ideas-2027 height=890}
 
-<div class="html-embed" lang="en">
-<p>Every year the venture firm a16z asks its investors and operating partners for one big idea each. The <em>Big Ideas 2027</em> list came out on December 16 with 46 of them, in <a href="https://www.a16z.news/p/big-ideas-2027-part-1">part 1</a> and <a href="https://www.a16z.news/p/big-ideas-2027-part-2">part 2</a>. Read together, most of them say one thing: AI stops only answering questions and starts to build, buy, defend and run experiments.</p>
-<p>a16z sorts the ideas into six themes. This note regroups the ones that support each other into five bets and draws the numbers where the article gives any.</p>
-<figure class="bi-fig"><div class="bi-bars"><div class="bi-row"><span class="bi-lab">Intelligence gets physical</span><span class="bi-val">5</span><span class="bi-track"><span class="bi-bar" style="width:50%"></span></span></div><div class="bi-row"><span class="bi-lab">The company that learns</span><span class="bi-val">8</span><span class="bi-track"><span class="bi-bar" style="width:80%"></span></span></div><div class="bi-row"><span class="bi-lab">Life, reengineered</span><span class="bi-val">8</span><span class="bi-track"><span class="bi-bar" style="width:80%"></span></span></div><div class="bi-row"><span class="bi-lab">Trust under fire</span><span class="bi-val">7</span><span class="bi-track"><span class="bi-bar" style="width:70%"></span></span></div><div class="bi-row"><span class="bi-lab">The new founder class</span><span class="bi-val">8</span><span class="bi-track"><span class="bi-bar" style="width:80%"></span></span></div><div class="bi-row"><span class="bi-lab">What we buy, watch and play</span><span class="bi-val">10</span><span class="bi-track"><span class="bi-bar" style="width:100%"></span></span></div></div><figcaption>Number of ideas in each of a16z’s six themes, 46 in total.</figcaption></figure>
-<h2>Bet one: hardware gets cheap, then it spreads</h2>
-<p>“Cost down everything” argues that a physical product takes off when somebody cuts its cost relentlessly. The examples are the Starlink terminal and battery packs. For 2027 the author expects the same treatment for interceptors, transformers, motors, satellites, reactors and chips.</p>
-<figure class="bi-fig"><div class="bi-bars"><div class="bi-row"><span class="bi-lab">Starlink terminal: cost to build, 2020</span><span class="bi-val">$3,000</span><span class="bi-track"><span class="bi-bar" style="width:100%"></span></span></div><div class="bi-row bi-hi"><span class="bi-lab">Starlink terminal: price charged, 2023</span><span class="bi-val">$599</span><span class="bi-track"><span class="bi-bar" style="width:20%"></span></span></div></div><figcaption>The article compares a build cost with a selling price, so this is not a pure cost drop.</figcaption></figure>
-<figure class="bi-fig"><div class="bi-bars"><div class="bi-row"><span class="bi-lab">Battery pack price, 2010</span><span class="bi-val">100</span><span class="bi-track"><span class="bi-bar" style="width:100%"></span></span></div><div class="bi-row bi-hi"><span class="bi-lab">Battery pack price, now</span><span class="bi-val">7</span><span class="bi-track"><span class="bi-bar" style="width:7%"></span></span></div></div><figcaption>Indexed to 2010. The article says prices have fallen 93%.</figcaption></figure>
-<p>Air defence is the case where cost still points the wrong way: the article sets $4 million interceptors against drones that cost “in the tens of thousands”. That is a gap of at least 40 times.</p>
-<p>The neighbouring ideas follow from this one. AI helps to design the parts, factories are rearranged so that machines can work in them, and software founders start to build physical things.</p>
-<h2>Bet two: products that learn from their own mistakes</h2>
-<p>Several authors describe the same loop, for AI apps, for marketing teams, for companies with decades of private data, and for research labs.</p>
-<figure class="fl"><div class="fr"><div class="fn"><b>Do the work</b><small>an agent runs the task</small></div><div class="fa"><span>result</span><i></i></div><div class="fn"><b>Measure it</b><small>did it succeed?</small></div><div class="fa"><span>worked, or broke</span><i></i></div><div class="fn hi"><b>Keep the lesson</b><small>failure becomes a test, success becomes a method</small></div></div><div class="fo"><span>↺ the next run starts with the lesson</span></div><figcaption>What makes the product improve is the last box: each run leaves something behind.</figcaption></figure>
-<p>An earlier note covers the same mechanism: <a href="/posts/coding-agents-learn-without-weights/">how coding agents improve without training weights</a> (in Chinese). The article’s promise that teams can try “1000x more ideas” is a hope, not a measurement.</p>
-<h2>Bet three: fewer agents for most jobs, huge swarms for the hardest</h2>
-<p>This is one of the few ideas backed by a test result. On one benchmark, agents had to fix 96 planted bugs in a 92,000-line SQL library and ship three releases.</p>
-<figure class="bi-fig"><div class="bi-bars"><div class="bi-row"><span class="bi-lab">Eight Opus 4.8 agents</span><span class="bi-val">1× time</span><span class="bi-track"><span class="bi-bar" style="width:100%"></span></span></div><div class="bi-row bi-hi"><span class="bi-lab">One Opus 5.5 agent</span><span class="bi-val">about half</span><span class="bi-track"><span class="bi-bar" style="width:50%"></span></span></div></div><figcaption>Time to finish. The model changed as well as the number of agents, so this does not prove that one agent beats eight of the same kind.</figcaption></figure>
-<p>Large swarms still matter where no single agent can cope. The article’s examples:</p>
-<figure class="bi-fig"><div class="bi-bars"><div class="bi-row"><span class="bi-lab">Write a C compiler</span><span class="bi-val">16</span><span class="bi-track"><span class="bi-bar" style="width:0.6%"></span></span></div><div class="bi-row"><span class="bi-lab">Reproduce the Fermat’s Last Theorem proof</span><span class="bi-val">1,000</span><span class="bi-track"><span class="bi-bar" style="width:10%"></span></span></div><div class="bi-row"><span class="bi-lab">A security evaluation</span><span class="bi-val">1,200</span><span class="bi-track"><span class="bi-bar" style="width:12%"></span></span></div><div class="bi-row bi-hi"><span class="bi-lab">“Solve” Navier–Stokes</span><span class="bi-val">10,000</span><span class="bi-track"><span class="bi-bar" style="width:100%"></span></span></div></div><figcaption>Agents working in one swarm. The quotation marks around “solve” are the article’s own.</figcaption></figure>
-<p>The prediction is that the right number of agents for a given task falls with each model generation.</p>
-<h2>Bet four: when attacks are automatic, trust is what you sell</h2>
-<p>AI can now find and use software flaws at scale, and the article says the cost of an attack is “approaching zero”. The answers come in three layers:</p>
-<ul><li><strong>Defend at the same speed.</strong> Swarms of agents replace security tools that people operate by hand.</li><li><strong>Fix the foundations.</strong> The same models rewrite old software and prove that it is secure.</li><li><strong>Make attacks expensive again.</strong> Decoys and traps waste an attacking agent’s time and money.</li></ul>
-<p>The business conclusion is that customers will pay the vendors they trust with their data.</p>
-<h2>Bet five: tiny companies, and fundraising by software</h2>
-<p>If agents do most of the work, very small teams can build large companies. The boldest version is a $1 billion business built by a high school student. One author pushes back: agents have no skin in the game, so founders still need people who will challenge them.</p>
-<p>Fundraising is meant to change too. At the last Demo Day of a16z’s Speedrun programme, about 2,000 investors asked for more than 9,000 introductions to 80 companies within days. That is roughly 112 requests per company, and the author thinks agents could do the matching.</p>
-<figure class="bi-fig"><div class="bi-bars"><div class="bi-row bi-hi"><span class="bi-lab">By introduction</span><span class="bi-val">two thirds</span><span class="bi-track"><span class="bi-bar" style="width:66.7%"></span></span></div><div class="bi-row"><span class="bi-lab">Any other way</span><span class="bi-val">one third</span><span class="bi-track"><span class="bi-bar" style="width:33.3%"></span></span></div></div><figcaption>How seed deals reach investors today, according to the article, which gives no source for the figure.</figcaption></figure>
-<h2>Who is making the bets</h2>
-<p>These are opinions from a firm that profits if they come true, and few of them come with measured evidence. Speedrun, which backs very young startups, wrote six of the eight founder ideas. The list is most useful as a map of where this money wants to go, and less so as a forecast.</p>
-<h2>All 46 ideas in one line each</h2>
-<h3>Intelligence gets physical</h3><ul class="bi-list"><li><strong>Cost down everything</strong> (Jess Leão). Hardware spreads when its cost collapses. Do to interceptors, transformers and reactors what was done to satellite dishes and batteries.</li><li><strong>Superhuman hardware engineering</strong> (Christian Keil). AI is getting good at designing hardware. The winner will be whoever builds, tests and corrects real parts fastest.</li><li><strong>Machine ergonomics</strong> (Will Bitsky). Factories and supply chains get redesigned so that intelligent machines can work in them. It is preparation, not an overnight robot takeover.</li><li><strong>The next killer model use case is physical design</strong> (Shangda Xu). Coding was the first big use of language models. Electrical and mechanical engineering come next, helped by simulation before anything is built.</li><li><strong>Bits are the wedge, atoms are the prize</strong> (Troy Kirwin). Software founders move into physical work, using ready-made robots and remote operation. Footage from smart glasses trains the robots that follow.</li></ul>
-<h3>The company that learns</h3><ul class="bi-list"><li><strong>AI applications will become self-improving harnesses</strong> (Fabrizio Serafini). AI apps will run a workflow and improve it too. Failures become tests, and successes become methods to reuse.</li><li><strong>Every team operates like engineering</strong> (Seema Amble). Marketing, sales and other teams let agents try something, measure it and choose the next try, all day long.</li><li><strong>Enterprises will take back ownership of their intelligence</strong> (Angela Strange &amp; James da Costa). Companies train their own specialised models on private data instead of sharing that data with AI labs. Most will need a partner to do it.</li><li><strong>Human coordination becomes a model capability</strong> (Anish Acharya). Being smart is not enough. Models that can persuade and coordinate people could drive their own adoption inside companies.</li><li><strong>Unlocking multi-enterprise agents</strong> (Christian Crowley). Before agents can act across companies, each side needs proof of who authorised the action, its limits, and whether it is still valid.</li><li><strong>The agentic watercooler engineers serendipity</strong> (Maggie Hsu). Agents that only do assigned tasks miss lucky discoveries. Give them shared spaces where information can spread by chance.</li><li><strong>Agents close the gap between people who should know each other</strong> (Erik Torenberg). Your agent quietly finds people worth meeting and introduces you only when both sides agree.</li><li><strong>A swarm will be useful only at the frontier</strong> (Andrew Tretyakov). As single models improve, most jobs need fewer agents. Large swarms are saved for the hardest problems.</li></ul>
-<h3>Life, reengineered</h3><ul class="bi-list"><li><strong>Model the scientist, not just the science</strong> (Lisha Li). Train AI on how experts do research, through their notebooks and logs. That may pay off sooner than modelling nature alone.</li><li><strong>Early commercial applications of bio-computing</strong> (Guy Wuollet). Living neurons grown on chips do computing. The first paying uses are likely in discovering and testing drugs.</li><li><strong>Phase ∞: the science and services convergence</strong> (Julie Yoo). Medical research stops being a separate stage. Everyday care keeps producing evidence about what works.</li><li><strong>The physical AI revolution</strong> (Eva Steinman &amp; Daisy Wolf). Robots take on hands-on hospital tasks such as drawing blood and sterilising instruments, so doctors can see more patients.</li><li><strong>The brain’s breakout year</strong> (Zak Doric). New ways to reach the brain open up treatments, from drugs that cross into it to implants and devices that read silent speech.</li><li><strong>AI will start to see straight to the answer</strong> (Scott Duke Kominers). Models develop something like intuition and guess results before an experiment. It pays off first where a guess is quick to check.</li><li><strong>AI-assisted mathematical modeling</strong> (Tim Roughgarden). Turning a messy real problem into useful maths takes many tries. AI makes those tries much faster.</li><li><strong>Cracks in the scientific paradigm begin to show</strong> (Tom Hollands). Strange observations that science dismisses may be replicated and force new theories. This is the most speculative idea of the set.</li></ul>
-<h3>Trust under fire</h3><ul class="bi-list"><li><strong>The cyber stack (finally) gets rebuilt for efficacy</strong> (Stephenie Zhang). Security tools run by people give way to swarms of defending agents, and buyers can measure continuously whether they work.</li><li><strong>AI safety becomes AI security</strong> (Owen Colby). Containing, testing and monitoring AI agents becomes a normal part of building software, and a market for startups.</li><li><strong>Security is the new moat</strong> (Joel de la Garza). When AI can hack at scale, customers pay the vendors they trust to protect their data.</li><li><strong>The models that broke our software will rebuild it</strong> (Dan Boneh &amp; Ittai Abraham). The AI that finds flaws can also fix them, rewrite old code and prove that it is secure.</li><li><strong>Cryptography gets built for change</strong> (Ittai Abraham &amp; Justin Thaler). Assume that any encryption method may fail one day. Build in wider margins, several layers and an easy way to swap.</li><li><strong>AI-native programming changes how we design and verify software</strong> (Joachim Neu). People describe exactly what software must do, and AI writes it and proves it. That may create more programmers, as compilers did.</li><li><strong>Making agentic hacking more costly</strong> (Matt Gleason). Attacks are becoming almost free. Decoys, traps and puzzles aimed at agents make attackers waste money again.</li></ul>
-<h3>The new founder class</h3><ul class="bi-list"><li><strong>The billion &#36; lemonade stand</strong> (Jonathan Lai). A high school student will build a $1 billion business with AI agents, serving a niche once too small to bother with.</li><li><strong>Why specialists will win in AI-native startups</strong> (Tom Hammer). Agents cover a person’s weak spots, so startups can hire people who are extraordinary at one thing.</li><li><strong>Build with them, not for them</strong> (Marcus Segal). Sign up a few customers as design partners before writing much code. A prototype is cheap, but real demand still has to be proven.</li><li><strong>Your agents don’t have skin in the game</strong> (Emily Bennett). Agents let one person run a company, but they never challenge you or share the risk. Cofounders and trusted peers still matter.</li><li><strong>The fundraise becomes a function call</strong> (Andrew Lee). Agents match startups with investors using private, verified data, replacing months of emails.</li><li><strong>Revenue is the new pre-seed</strong> (Jacqueline Young). Startups earn money before raising any, and investors look at proven sales more than introductions.</li><li><strong>The year of “DMing the hiring manager”</strong> (Katie Schwartz). Hiring managers promote their openings on social media, and candidates write to them directly.</li><li><strong>The hiring signal is in the edit history</strong> (Charlie Keinath). AI can polish any finished work. Employers will look at the revisions and decisions behind it.</li></ul>
-<h3>What we buy, watch and play</h3><ul class="bi-list"><li><strong>Experiencemaxxing</strong> (Alex Immerman). After using AI to save time, people want it for fun: immersive, social experiences made on the spot.</li><li><strong>From your imagination to real products almost instantly</strong> (Josh Elman). Describe a product, and AI designs it, sends it to a factory and ships it to you.</li><li><strong>Proactive commerce: buy before you ask</strong> (Noah Levine). Wearables and home devices notice what you need and start the purchase before you search. Privacy worries remain.</li><li><strong>Mechanism design by agents becomes real</strong> (Pranav Garimidi). Marketplaces get new rules because agents, not people, will haggle with each other.</li><li><strong>The rise of the tiny social network</strong> (Josh Lu). Social apps shrink from a crowd of strangers to the five or fifteen people you trust.</li><li><strong>AI will bring the rest of the offline world online</strong> (Kenan Saleh). Agents phone, text or email local businesses for quotes, so a plumber needs no new software to be bookable.</li><li><strong>Research media as access</strong> (Steven Xiao). Making good videos about science helps a16z meet researchers early and spot companies forming in labs.</li><li><strong>New media gets old (and that’s a good thing)</strong> (Elena Burger). New formats run in cycles. 2027 will be the peak of this one, as its methods become common to everyone.</li><li><strong>We move from vibe-coding to vibe-crafting</strong> (Robert Hackett). Amateurs learn to push AI past its default style and make work that looks professional.</li><li><strong>We’re entering the fourth age of orality</strong> (Tim Sullivan). Dictating and listening to machines make speech central again, so we do more of our thinking out loud.</li></ul>
-<p class="bi-src">Source: a16z, Big Ideas 2027, published December 16, 2026. Summaries are paraphrased. The five bets are this note’s grouping.</p>
-</div>
+## The five bets in short
+
+a16z sorts the ideas into six themes. This note regroups the ones that support each other into five bets.
+
+1. **Hardware gets cheap, then it spreads.** The models are battery packs, down 93% since 2010, and the Starlink terminal, which cost \$3,000 to build in 2020 and sold for \$599 in 2023. Next in line are interceptors, transformers, satellites and chips.
+2. **Products learn from their own mistakes.** Each failure becomes a test and each success a method, so the next run starts better. An earlier note covers the same mechanism: [how coding agents improve without training weights](/posts/coding-agents-learn-without-weights/) (in Chinese).
+3. **Most jobs need fewer agents, and the hardest need huge swarms.** One Opus 5.5 agent fixed 96 planted bugs in about half the time of eight Opus 4.8 agents. The model changed too, so this does not prove that one agent beats eight of the same kind.
+4. **When attacks are automatic, trust is what you sell.** Agents defend at machine speed, old software is rewritten and proven safe, and decoys make attacks expensive again.
+5. **Companies get tiny, and software raises their money.** The boldest version is a \$1 billion business built by a high school student. One author pushes back: agents have no skin in the game, so founders still need people who will challenge them.
+
+## Who is making the bets
+
+These are opinions from a firm that profits if they come true, and few of them come with measured evidence. Speedrun, which backs very young startups, wrote six of the eight founder ideas. The list is most useful as a map of where this money wants to go, and less so as a forecast.
+
+## All 46 ideas as text
+
+:::collapsible[Show the list]
+**Intelligence gets physical**
+
+- **Cost down everything** (Jess Leão). Hardware spreads when its cost collapses. Do to interceptors, transformers and reactors what was done to satellite dishes and batteries.
+- **Superhuman hardware engineering** (Christian Keil). AI is getting good at designing hardware. The winner will be whoever builds, tests and corrects real parts fastest.
+- **Machine ergonomics** (Will Bitsky). Factories and supply chains get redesigned so that intelligent machines can work in them. It is preparation, not an overnight robot takeover.
+- **The next killer model use case is physical design** (Shangda Xu). Coding was the first big use of language models. Electrical and mechanical engineering come next, helped by simulation before anything is built.
+- **Bits are the wedge, atoms are the prize** (Troy Kirwin). Software founders move into physical work, using ready-made robots and remote operation. Footage from smart glasses trains the robots that follow.
+
+**The company that learns**
+
+- **AI applications will become self-improving harnesses** (Fabrizio Serafini). AI apps will run a workflow and improve it too. Failures become tests, and successes become methods to reuse.
+- **Every team operates like engineering** (Seema Amble). Marketing, sales and other teams let agents try something, measure it and choose the next try, all day long.
+- **Enterprises will take back ownership of their intelligence** (Angela Strange & James da Costa). Companies train their own specialised models on private data instead of sharing that data with AI labs. Most will need a partner to do it.
+- **Human coordination becomes a model capability** (Anish Acharya). Being smart is not enough. Models that can persuade and coordinate people could drive their own adoption inside companies.
+- **Unlocking multi-enterprise agents** (Christian Crowley). Before agents can act across companies, each side needs proof of who authorised the action, its limits, and whether it is still valid.
+- **The agentic watercooler engineers serendipity** (Maggie Hsu). Agents that only do assigned tasks miss lucky discoveries. Give them shared spaces where information can spread by chance.
+- **Agents close the gap between people who should know each other** (Erik Torenberg). Your agent quietly finds people worth meeting and introduces you only when both sides agree.
+- **A swarm will be useful only at the frontier** (Andrew Tretyakov). As single models improve, most jobs need fewer agents. Large swarms are saved for the hardest problems.
+
+**Life, reengineered**
+
+- **Model the scientist, not just the science** (Lisha Li). Train AI on how experts do research, through their notebooks and logs. That may pay off sooner than modelling nature alone.
+- **Early commercial applications of bio-computing** (Guy Wuollet). Living neurons grown on chips do computing. The first paying uses are likely in discovering and testing drugs.
+- **Phase ∞: the science and services convergence** (Julie Yoo). Medical research stops being a separate stage. Everyday care keeps producing evidence about what works.
+- **The physical AI revolution** (Eva Steinman & Daisy Wolf). Robots take on hands-on hospital tasks such as drawing blood and sterilising instruments, so doctors can see more patients.
+- **The brain’s breakout year** (Zak Doric). New ways to reach the brain open up treatments, from drugs that cross into it to implants and devices that read silent speech.
+- **AI will start to see straight to the answer** (Scott Duke Kominers). Models develop something like intuition and guess results before an experiment. It pays off first where a guess is quick to check.
+- **AI-assisted mathematical modeling** (Tim Roughgarden). Turning a messy real problem into useful maths takes many tries. AI makes those tries much faster.
+- **Cracks in the scientific paradigm begin to show** (Tom Hollands). Strange observations that science dismisses may be replicated and force new theories. This is the most speculative idea of the set.
+
+**Trust under fire**
+
+- **The cyber stack (finally) gets rebuilt for efficacy** (Stephenie Zhang). Security tools run by people give way to swarms of defending agents, and buyers can measure continuously whether they work.
+- **AI safety becomes AI security** (Owen Colby). Containing, testing and monitoring AI agents becomes a normal part of building software, and a market for startups.
+- **Security is the new moat** (Joel de la Garza). When AI can hack at scale, customers pay the vendors they trust to protect their data.
+- **The models that broke our software will rebuild it** (Dan Boneh & Ittai Abraham). The AI that finds flaws can also fix them, rewrite old code and prove that it is secure.
+- **Cryptography gets built for change** (Ittai Abraham & Justin Thaler). Assume that any encryption method may fail one day. Build in wider margins, several layers and an easy way to swap.
+- **AI-native programming changes how we design and verify software** (Joachim Neu). People describe exactly what software must do, and AI writes it and proves it. That may create more programmers, as compilers did.
+- **Making agentic hacking more costly** (Matt Gleason). Attacks are becoming almost free. Decoys, traps and puzzles aimed at agents make attackers waste money again.
+
+**The new founder class**
+
+- **The billion \$ lemonade stand** (Jonathan Lai). A high school student will build a \$1 billion business with AI agents, serving a niche once too small to bother with.
+- **Why specialists will win in AI-native startups** (Tom Hammer). Agents cover a person’s weak spots, so startups can hire people who are extraordinary at one thing.
+- **Build with them, not for them** (Marcus Segal). Sign up a few customers as design partners before writing much code. A prototype is cheap, but real demand still has to be proven.
+- **Your agents don’t have skin in the game** (Emily Bennett). Agents let one person run a company, but they never challenge you or share the risk. Cofounders and trusted peers still matter.
+- **The fundraise becomes a function call** (Andrew Lee). Agents match startups with investors using private, verified data, replacing months of emails.
+- **Revenue is the new pre-seed** (Jacqueline Young). Startups earn money before raising any, and investors look at proven sales more than introductions.
+- **The year of “DMing the hiring manager”** (Katie Schwartz). Hiring managers promote their openings on social media, and candidates write to them directly.
+- **The hiring signal is in the edit history** (Charlie Keinath). AI can polish any finished work. Employers will look at the revisions and decisions behind it.
+
+**What we buy, watch and play**
+
+- **Experiencemaxxing** (Alex Immerman). After using AI to save time, people want it for fun: immersive, social experiences made on the spot.
+- **From your imagination to real products almost instantly** (Josh Elman). Describe a product, and AI designs it, sends it to a factory and ships it to you.
+- **Proactive commerce: buy before you ask** (Noah Levine). Wearables and home devices notice what you need and start the purchase before you search. Privacy worries remain.
+- **Mechanism design by agents becomes real** (Pranav Garimidi). Marketplaces get new rules because agents, not people, will haggle with each other.
+- **The rise of the tiny social network** (Josh Lu). Social apps shrink from a crowd of strangers to the five or fifteen people you trust.
+- **AI will bring the rest of the offline world online** (Kenan Saleh). Agents phone, text or email local businesses for quotes, so a plumber needs no new software to be bookable.
+- **Research media as access** (Steven Xiao). Making good videos about science helps a16z meet researchers early and spot companies forming in labs.
+- **New media gets old (and that’s a good thing)** (Elena Burger). New formats run in cycles. 2027 will be the peak of this one, as its methods become common to everyone.
+- **We move from vibe-coding to vibe-crafting** (Robert Hackett). Amateurs learn to push AI past its default style and make work that looks professional.
+- **We’re entering the fourth age of orality** (Tim Sullivan). Dictating and listening to machines make speech central again, so we do more of our thinking out loud.
+:::
+
+Source: a16z, Big Ideas 2027, published December 16, 2026. Summaries are paraphrased.

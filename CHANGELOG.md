@@ -19,6 +19,9 @@
   they stack in one column. The page carries its own fonts. The skill
   `workspace-taste` holds the same values as a stylesheet with examples, for
   mock interfaces in notes. Its `why.md` gives the reasons behind the style.
+- Artifacts in notes: `::artifact{src=<name>}` shows a page from
+  `public/artifacts/` as a live window that opens large over the note, follows
+  light and dark, and keeps its state. The skill `post-artifact` explains it.
 
 ### Performance
 
