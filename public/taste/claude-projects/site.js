@@ -5,9 +5,9 @@
 
   const SITE = 'https://funfun.zone/';
   const SKILL = 'https://github.com/ShuminFu/funfun-zone/tree/main/.claude/skills/workspace-taste';
-  const ABOUT = 'A study of Claude’s project page with invented content, not made by Anthropic.';
+  const ABOUT = 'A study of Claude’s project pages with invented content, not made by Anthropic.';
 
-  // At phone width fourteen pieces on one canvas are too small to read, so they stack in a column instead.
+  // At phone width the pieces on a canvas are too small to read, so they stack in a column instead.
   const narrow = matchMedia('(max-width: 899px)');
   narrow.addEventListener('change', () => location.reload());
   if (narrow.matches) stack();

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taste from Claude screenshots</title>
-<meta name="description" content="A style study of Claude’s project page: colours, type, spacing, lines, icons and motion, measured and then redrawn as 14 pieces on a canvas you can pan and zoom.">
+<meta name="description" content="A style study of Claude’s project pages: colour, type, spacing, icons, forms, settings and motion, measured and redrawn as 23 pieces you can pan and zoom.">
 <link rel="canonical" href="https://funfun.zone/taste/claude-projects/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FunFun Zone">
 <meta property="og:title" content="Taste from Claude screenshots">
-<meta property="og:description" content="A style study of Claude’s project page, measured and then redrawn as 14 pieces.">
+<meta property="og:description" content="A style study of Claude’s project pages, measured and then redrawn as 23 pieces.">
 <meta property="og:url" content="https://funfun.zone/taste/claude-projects/">
 <meta property="og:image" content="https://funfun.zone/taste/claude-projects/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,24 +45,28 @@
 </head>
 <body>
 <!--
-TASTE · Claude project screens
-Source:   11 screenshots of Claude projects, the live page's computed styles, ten minutes of its live line · 24 and 25 December 2026
-Feels:    a calm white page where small marks carry the state; near-black ink, one project tint, type that never shouts
-Rules:    - Ink is black at 90 and 60% on white; colour is a state: #257de0 new, #895902 waits, #006c10 ready; bubbles, project hue at 10%
-          - Nothing is larger than 20px: prose 15/21 at 400, controls 14/20 at 435, meta 13/17; ink ranks text, not size
-          - Lines are 1px, black at 8 to 20%; icon lines 1.25px at 20 and 16, 1.1 at 14, 1 at 12; radius 8 controls, 12 cards, 14 composer
+TASTE · Claude's project pages
+Source:   20 screenshots and the live pages' computed styles, by day, by night and at phone width; ten minutes of the live line · 24 and 25 December 2026
+Feels:    a calm white page where small marks carry the state; near-black ink, one hue a project, type that rarely shouts
+Rules:    - Ink is black at 90 and 60%; greys are see-through black: 3% lies on the page, 5% is pressed or filled in, 10% is chosen
+          - Colour is a state: #257de0 unread or on, #895902 waits, #006c10 ready, red deletes; a project has one hue, a chart four in a fixed order
+          - One large line to a page: 24px serif on a page, 20px on a form; only counts on a usage page are larger, 36px. Chat is 15/21, controls 14/20
+          - Lines are 1px, black at 5 to 20%; icon lines 1.25px at 20 and 16, 1.1 at 14, 1 at 12
+          - Corners grow with the thing: 6 tooltip, 8 controls, 12 cards and windows, 14 reply box and menus, 16 forms and settings
           - Lists have no boxes: a 16px mark, 14px text, 10px padding, 2px between rows, a 1px elbow line; hover is black at 3%
+          - Fields are grey with no border and a blue ring in use; a page or a form has one black button, the last one
+          - Only what floats has a shadow; menus open at once, forms in 200ms, settings in 120ms; shapes that load breathe in 2s
           - At work, one soft 15px line names the newest step, its own or a subagent's; it changes in 180ms, a light runs over it every 3s
-          - Rail 11%, chat 53%, side panel 36%; an artifact's window is inset 40px, split 2/3 and 1/3, its chat text 44px in
 Swaps:    Anthropic Sans → Public Sans (line widths within 1%); Anthropic Serif → Source Serif 4;
           Anthropic Mono → JetBrains Mono (same 0.6em advance); all icons and marks redrawn at the measured sizes and weights
-Avoid:    headings above 20px, weights above 600, boxed or ruled list rows, warm greys, gradients, colour as decoration
-By eye:   the floating button under a pointer, and the send arrow while typing. Chinese, Japanese and Korean prose is 15/24, the source's own rule;
-          the Chinese sentences in the live line are written for this canvas (every screenshot is in English)
+Avoid:    a second large line or black button, weights above 600, boxed list rows, warm greys, gradients, colour as decoration
+By eye:   a question before its answer is picked, the floating button under a pointer, the ground of the message in the corner, the send arrow while typing.
+          Headings, quotes and code in a reply come from the style rules, not from a reply on screen. Chinese, Japanese and Korean prose is 15/24,
+          the source's own rule; the Chinese sentences in the live line are written for this canvas
 -->
 
 <!-- 1 -->
-<template id="palette" data-name="Palette · black at five strengths, one tint, four states" data-w="720">
+<template id="palette" data-name="Palette · black at a few strengths, and colour only where it says something" data-w="720" data-x="0" data-y="0">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/17px var(--taste-sans); }
     .wrap { padding: 28px; }
@@ -89,20 +93,28 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
       <div><i style="background:rgb(0 0 0 / .9)"></i><b>#000 at 90%</b><span>text and icons · 5%</span></div>
       <div><i style="background:rgb(0 0 0 / .6)"></i><b>#000 at 60%</b><span>second line, times, labels</span></div>
       <div><i style="background:rgb(0 0 0 / .1)"></i><b>#000 at 10%</b><span>selected row, toggles</span></div>
-      <div><i style="background:rgb(0 0 0 / .05)"></i><b>#000 at 5%</b><span>soft buttons, code</span></div>
-      <div><i style="background:rgb(0 0 0 / .03)"></i><b>#000 at 3%</b><span>checklist card, row hover</span></div>
+      <div><i style="background:rgb(0 0 0 / .05)"></i><b>#000 at 5%</b><span>soft buttons, fields, code</span></div>
+      <div><i style="background:rgb(0 0 0 / .03)"></i><b>#000 at 3%</b><span>cards, row hover</span></div>
       <div><i style="background:#fff;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12)"></i><b>#000 at 8 to 12%</b><span>hairlines, 1px</span></div>
+      <div><i style="background:#191919"></i><b>#191919</b><span>the one main button</span></div>
+      <div><i style="background:rgb(0 0 0 / .54)"></i><b>#000 at 54%</b><span>hint in an empty field</span></div>
+      <div><i style="background:rgb(0 0 0 / .4)"></i><b>#000 at 40%</b><span>dim behind a window</span></div>
+      <div><i style="background:rgb(0 0 0 / .2)"></i><b>#000 at 20%</b><span>elbow lines, a switch off</span></div>
     </div>
     <h3>Colour that means something</h3>
     <div class="keys">
       <div><i style="background:rgb(1 156 127 / .1)"></i><b>#019c7f at 10%</b><span>your messages</span></div>
       <div><i style="background:#dfecfd"></i><b>#dfecfd</b><span>behind document cards</span></div>
-      <div><i style="background:#257de0"></i><b>#257de0</b><span>new, unread, focus ring</span></div>
+      <div><i style="background:#257de0"></i><b>#257de0</b><span>unread, on, in use</span></div>
       <div><i style="background:#1757ac"></i><b>#1757ac</b><span>links in text</span></div>
       <div><i style="background:#895902"></i><b>#895902</b><span>waiting on you</span></div>
       <div><i style="background:#006c10"></i><b>#006c10</b><span>ready for review</span></div>
       <div><i style="background:#ba5b3c"></i><b>#ba5b3c</b><span>“New”; dots #d97757</span></div>
-      <div><i style="background:rgb(0 0 0 / .4)"></i><b>#000 at 40%</b><span>dim behind the window</span></div>
+      <div><i style="background:linear-gradient(#a42528 0 0) center/36px 2px no-repeat rgb(220 60 61 / .12)"></i><b>#a42528</b><span>delete, on red at 12%</span></div>
+      <div><i style="background:rgb(0 0 0 / .05);box-shadow:inset 0 0 0 1px #c83839"></i><b>#c83839</b><span>field with a mistake</span></div>
+      <div><i style="background:linear-gradient(90deg, #019c7f 33.3%, #dc3c3d 0 66.6%, #257de0 0)"></i><b>one per project</b><span>icon, and tile at 10%</span></div>
+      <div><i style="background:linear-gradient(90deg, #257de0 25%, #f47230 0 50%, #00b894 0 75%, #f2a600 0)"></i><b>four in a chart</b><span>always in this order</span></div>
+      <div><i style="background:linear-gradient(90deg, #1e9e3c 33.3%, #8e6bd9 0 66.6%, #ff3a30 0)"></i><b>pull request</b><span>open, merged, closed</span></div>
     </div>
     <div class="night">
       <h3>The same roles at night</h3>
@@ -111,17 +123,21 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
         <div><i style="background:#1f1f1f"></i><b>#1f1f1f</b><span>side rail</span></div>
         <div><i style="background:rgb(255 255 255 / .93)"></i><b>#fff at 93%</b><span>text and icons</span></div>
         <div><i style="background:rgb(255 255 255 / .57)"></i><b>#fff at 57%</b><span>second line</span></div>
-        <div><i style="background:rgb(255 255 255 / .15)"></i><b>#fff at 15%</b><span>selected row</span></div>
+        <div><i style="background:rgb(255 255 255 / .15)"></i><b>#fff at 15%</b><span>selected row, buttons</span></div>
         <div><i style="background:#6aabf1"></i><b>#6aabf1</b><span>links</span></div>
         <div><i style="background:#e49c06"></i><b>#e49c06</b><span>waiting on you</span></div>
         <div><i style="background:#53c556"></i><b>#53c556</b><span>ready for review</span></div>
+        <div><i style="background:#303030"></i><b>#303030</b><span>menus and forms</span></div>
+        <div><i style="background:rgb(255 255 255 / .05)"></i><b>#fff at 5%</b><span>fields</span></div>
+        <div><i style="background:linear-gradient(#f49090 0 0) center/36px 2px no-repeat rgb(220 60 61 / .2)"></i><b>#f49090</b><span>delete, on red at 20%</span></div>
+        <div><i style="background:linear-gradient(90deg, #338ced 25%, #e76624 0 50%, #00a888 0 75%, #d28e05 0)"></i><b>four in a chart</b><span>a little darker or lighter</span></div>
       </div>
     </div>
   </div>
 </template>
 
 <!-- 2 -->
-<template id="fonts" data-name="Fonts · one plain sans, a serif for the name, a mono for code" data-w="600">
+<template id="fonts" data-name="Fonts · one plain sans, a serif for names and page titles, a mono for code" data-w="600" data-x="816" data-y="0">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
     .card { padding: 28px 28px 24px; }
@@ -139,12 +155,13 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     <div class="w" style="font-weight:400">Leave the lamps on till nine <span>400 · prose, second lines, times</span></div>
     <div class="w" style="font-weight:435">Leave the lamps on till nine <span>435 · titles, buttons, rail rows</span></div>
     <div class="w" style="font-weight:520">Leave the lamps on till nine <span>520 · small section labels, at 12px</span></div>
+    <div class="w" style="font-weight:580">Leave the lamps on till nine <span>580 · titles of forms and settings</span></div>
     <div class="w" style="font-weight:600">Leave the lamps on till nine <span>600 · bold inside prose only</span></div>
     <div class="name">Public Sans, standing in for Anthropic Sans, which is not free to use</div>
   </div>
   <div class="card">
     <div class="top"><div class="aa" style="font-family:var(--taste-serif);font-weight:500">Aa</div><div class="set" style="font-family:var(--taste-serif)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</div></div>
-    <div class="w" style="font-family:var(--taste-serif);font-weight:500">Leave the lamps on till nine <span>500 · product name, document titles</span></div>
+    <div class="w" style="font-family:var(--taste-serif);font-weight:500">Leave the lamps on till nine <span>500 · product name, title of a page</span></div>
     <div class="name">Source Serif 4, standing in for Anthropic Serif</div>
   </div>
   <div class="card">
@@ -155,7 +172,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 3 -->
-<template id="type-scale" data-name="Type scale · from 20 down to 11, ranked by ink" data-w="720">
+<template id="type-scale" data-name="Type scale · one large line to a page, the rest ranked by ink" data-w="720" data-x="0" data-y="1352">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
     .in { padding: 14px 28px; }
@@ -166,9 +183,14 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     .badge { display: inline-block; font: 500 11px/18px var(--taste-sans); color: #fff; background: var(--taste-accent); border-radius: 4.5px; padding: 0 6px; }
   </style>
   <div class="in">
+    <div class="row"><span style="font:435 36px/45px var(--taste-sans)">84.2M</span><span class="label">count on a usage page · 435 · 36/45</span></div>
+    <div class="row"><span style="font:500 24px/32px var(--taste-serif)">Projects</span><span class="label">title of a page · serif 500 · 24/32 · 0</span></div>
+    <div class="row"><span style="font:580 20px/28px var(--taste-sans)">New project</span><span class="label">title of a form · 580 · 20/28 · 0</span></div>
     <div class="row"><span style="font:500 20px/20px var(--taste-serif)">Fernhill</span><span class="label">product name · serif 500 · 20/20 · 0</span></div>
+    <div class="row"><span style="font:600 17px/24px var(--taste-sans)">Before you order</span><span class="label">heading in a long reply · 600 · 17/24 · 0</span></div>
     <div class="row"><span style="font-size:15px;line-height:21px">The north wall is 40 cm shorter than the plan says, so the last bay needs a narrower shelf.</span><span class="label">prose · 400 · 15/21 · 0</span></div>
-    <div class="row"><span style="font-size:15px;line-height:21px;font-weight:600">What changed on the plan</span><span class="label">heading in prose · 600 · 15/21 · 0</span></div>
+    <div class="row"><span style="font-size:15px;line-height:21px;font-weight:600">What changed on the plan</span><span class="label">smaller heading · 600 · 15/21 · 0</span></div>
+    <div class="row"><span style="font:580 15px/20px var(--taste-sans)">Storage</span><span class="label">part of the settings · 580 · 15/20 · 0</span></div>
     <div class="row"><span style="font-size:14px;line-height:20px;font-weight:435">Choose the reading-room lamps</span><span class="label">title, button, rail row · 435 · 14/20 · 0</span></div>
     <div class="row"><span class="soft" style="font-size:14px;line-height:20px">Pick one of three quotes before Friday</span><span class="label">second line · 400 at 60% · 14/20 · 0</span></div>
     <div class="row"><span><code>plans/north-wall.svg</code></span><span class="label">code · mono 400 · 13.5/18 · 0</span></div>
@@ -179,7 +201,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 4 -->
-<template id="signature" data-name="Signature · the thread and its artifact, floating over the dimmed project" data-w="960" data-h="700">
+<template id="signature" data-name="Signature · the thread and its artifact, floating over the dimmed project" data-w="960" data-h="700" data-x="2336" data-y="0">
   <style>
     :host { display: block; position: relative; height: 100%; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); overflow: hidden; }
     svg { display: block; flex: none; }
@@ -266,18 +288,18 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 5 -->
-<template id="rail" data-name="Side rail · rest, hover, selected, by day and by night" data-w="576">
+<template id="rail" data-name="Side rail · rest, hover, selected, by day and by night" data-w="576" data-x="1580" data-y="0">
   <style>
     :host { display: grid; grid-template-columns: 1fr 1fr; background: var(--taste-ground); font: 435 14px/21px var(--taste-sans); }
-    .rail { --ink: var(--taste-ink); --soft: var(--taste-ink-soft); --hov: rgb(0 0 0 / .05); --sel: rgb(0 0 0 / .1); --on: #fff; --line: rgb(0 0 0 / .12);
+    .rail { --ink: var(--taste-ink); --soft: var(--taste-ink-soft); --hov: rgb(0 0 0 / .05); --sel: rgb(0 0 0 / .1); --on: #fff; --line: rgb(0 0 0 / .12); --seg: rgb(0 0 0 / .1); --edge: rgb(0 0 0 / .05);
             background: var(--taste-rail); color: var(--ink); border-right: 1px solid rgb(0 0 0 / .1); height: 544px; display: flex; flex-direction: column; }
-    .night { --ink: rgb(255 255 255 / .93); --soft: rgb(255 255 255 / .57); --hov: rgb(255 255 255 / .075); --sel: rgb(255 255 255 / .15); --on: rgb(255 255 255 / .18); --line: rgb(255 255 255 / .12); background: #1f1f1f; border-right-color: rgb(255 255 255 / .1); }
+    .night { --ink: rgb(255 255 255 / .93); --soft: rgb(255 255 255 / .57); --hov: rgb(255 255 255 / .075); --sel: rgb(255 255 255 / .15); --on: rgb(255 255 255 / .2); --line: rgb(255 255 255 / .12); --seg: rgb(255 255 255 / .05); --edge: rgb(255 255 255 / .2); background: #1f1f1f; border-right-color: rgb(255 255 255 / .1); }
     svg { display: block; flex: none; }
     header { height: 45px; padding: 0 8px 1px 16px; display: flex; align-items: center; gap: 6px; }
     .name { font: 500 20px/20px var(--taste-serif); }
-    .seg { margin-left: auto; display: flex; padding: 1px; border-radius: 8px; background: var(--sel); }
+    .seg { margin-left: auto; display: flex; padding: 1px; border-radius: 8px; background: var(--seg); }
     .seg button { all: unset; cursor: pointer; width: 34px; height: 26px; border-radius: 7px; display: grid; place-items: center; }
-    .seg [aria-pressed=true] { background: var(--on); box-shadow: 0 0 0 1px rgb(0 0 0 / .05); }
+    .seg [aria-pressed=true] { background: var(--on); box-shadow: 0 0 0 1px var(--edge); }
     a { display: flex; align-items: center; gap: 8px; flex: none; height: 32px; margin: 0 11px 2px 8px; padding: 0 6px 0 8px; border-radius: 8px; color: inherit; text-decoration: none; }
     a svg:last-child:not(:first-child) { margin-left: auto; opacity: 0; transition: opacity 120ms var(--taste-ease); }
     a:hover, a.hov, a:focus-visible { background-color: var(--hov); } a[aria-current] { background-color: var(--sel); } a[aria-current]:hover { background-image: linear-gradient(var(--hov) 0 0); }
@@ -324,7 +346,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 6 -->
-<template id="buttons" data-name="Button · soft, plain, icon, floating and tab, every state" data-w="640">
+<template id="buttons" data-name="Button · every kind in every state; the ground changes at once" data-w="640" data-x="816" data-y="1944">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 435 14px/20px var(--taste-sans); }
     .g { display: grid; grid-template-columns: 84px repeat(4, 1fr); gap: 22px 12px; padding: 24px 28px 28px; align-items: center; justify-items: start; }
@@ -339,6 +361,10 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     .icon { width: 28px; padding: 0; justify-content: center; }
     .pill { height: 34px; border-radius: 99px; padding: 0 10px; font-weight: 400; border: 1px solid rgb(0 0 0 / .08); box-shadow: 0 1px 2px rgb(11 11 11 / .06), 0 2px 8px rgb(11 11 11 / .08); }
     .pill svg { color: var(--taste-ink-soft); }
+    .main { min-width: 64px; justify-content: center; background-color: #191919; color: #fff; } .main:is(:hover, :active, .hov, .act) { background-color: #3c3c3c; } .main:is(:active, .act) { background-image: linear-gradient(rgb(255 255 255 / .15) 0 0); } .main:focus-visible, .main.foc { box-shadow: inset 0 0 0 1px #fff; }
+    .red { --layer: linear-gradient(rgb(220 60 61 / .06) 0 0); background-color: rgb(220 60 61 / .12); color: #a42528; } .red:is(:hover, .hov) { background-image: var(--layer); } .red:is(:active, .act) { background-image: var(--layer), var(--layer); } .red svg { margin-left: -4px; } .red { gap: 4px; }
+    .s24 { height: 24px; padding: 0 8px; border-radius: 6px; font-size: 13px; line-height: 19px; } .s40 { height: 40px; padding: 0 16px; border-radius: 10px; font-size: 15px; }
+    .word { position: relative; padding: 0 12px; margin-left: -12px; } .word::after { content: ""; position: absolute; inset: auto 12px 0; height: 1.5px; } .word:is(:hover, .hov)::after { background: rgb(0 0 0 / .2); } .word.on::after { background: var(--taste-ink) !important; }
     .tab { height: 32px; padding: 0 10px 0 9px; font-weight: 400; color: var(--taste-ink-soft); }
     .tab:hover, .tab.hov { background: rgb(0 0 0 / .05); }
     .tab.on { color: var(--taste-ink); background: #fff; box-shadow: 0 0 1px rgb(11 11 11 / .28), 0 1px 3px rgb(11 11 11 / .12); }
@@ -348,20 +374,27 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     <span></span><span class="l">rest</span><span class="l">hover</span><span class="l">press</span><span class="l">focus</span>
     <span class="l">Soft<br>5, 10, 14%</span><button class="soft">Reopen</button><button class="soft hov">Reopen</button><button class="soft act">Reopen</button><button class="soft foc">Reopen</button>
     <span class="l">Plain<br>0, 10, 14%</span><button class="plain">Quotes <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="plain hov">Quotes <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="plain act">Quotes <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="plain foc">Quotes <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button>
+    <span class="l">Main<br>one a page</span><button class="main">New project</button><button class="main hov">New project</button><button class="main act">New project</button><button class="main foc">New project</button>
+    <span class="l">Delete<br>12, 18, 24%</span><button class="red"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></svg>Delete</button><button class="red hov"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></svg>Delete</button><button class="red act"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></svg>Delete</button><button class="red foc"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></svg>Delete</button>
     <span class="l">Icon<br>0, 10, 14%</span><button class="plain icon" aria-label="Add"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.15v11.7M4.15 10h11.7"/></svg></button><button class="plain icon hov" aria-label="Add"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.15v11.7M4.15 10h11.7"/></svg></button><button class="plain icon act" aria-label="Add"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.15v11.7M4.15 10h11.7"/></svg></button><button class="plain icon foc" aria-label="Add"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.15v11.7M4.15 10h11.7"/></svg></button>
     <span class="l">Floating<br>0, 5, 10%</span><button class="pill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg>3 files</button><button class="pill hov"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg>3 files</button><button class="pill act"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg>3 files</button><button class="pill foc"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg>3 files</button>
     <span></span><span class="l">selected</span><span class="l">rest</span><span class="l">hover</span><span class="l">focus</span>
     <span class="l">Tab<br>hover 5%</span><button class="tab on"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.13" y="3.13" width="13.74" height="13.74" rx="2"/><path d="M9.6 8h4.3M9.6 12h4.3"/><circle cx="6.5" cy="8" r="0.97" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12" r="0.97" fill="currentColor" stroke="none"/></svg>Threads</button><button class="tab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C8.4 4.1 5.9 3.6 2.63 3.63v11.1c3.27-.03 5.77.5 7.37 1.64 1.6-1.14 4.1-1.67 7.37-1.64V3.63C14.1 3.6 11.6 4.1 10 5.2zM10 5.2v11.17"/></svg>Context</button><button class="tab hov"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C8.4 4.1 5.9 3.6 2.63 3.63v11.1c3.27-.03 5.77.5 7.37 1.64 1.6-1.14 4.1-1.67 7.37-1.64V3.63C14.1 3.6 11.6 4.1 10 5.2zM10 5.2v11.17"/></svg>Context</button><button class="tab foc"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C8.4 4.1 5.9 3.6 2.63 3.63v11.1c3.27-.03 5.77.5 7.37 1.64 1.6-1.14 4.1-1.67 7.37-1.64V3.63C14.1 3.6 11.6 4.1 10 5.2zM10 5.2v11.17"/></svg>Context</button>
+    <span class="l">Under a title<br>line 1.5px</span><button class="word on">Chats</button><button class="word">Recents</button><button class="word hov">Recents</button><button class="word foc">Recents</button>
+    <span></span><span class="l">24, corner 6</span><span class="l">28, corner 8</span><span class="l">40, corner 10</span><span></span>
+    <span class="l">Size</span><button class="soft s24">Undo</button><button class="soft">Reopen</button><button class="soft s40">Start 2</button><span></span>
   </div>
 </template>
 
 <!-- 7 -->
-<template id="threads" data-name="Thread list · marks, elbow lines and results, no boxes" data-w="660">
+<template id="threads" data-name="Thread list · marks, elbow lines and results, no boxes" data-w="660" data-x="1580" data-y="672">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
     .in { padding: 14px 16px 18px; }
     svg { display: block; flex: none; }
     h4 { margin: 0; display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 12px; font: 435 14px/20px var(--taste-sans); color: var(--taste-ink-soft); }
+    .top { display: flex; gap: 8px; margin-bottom: 23px; } .top label { flex: 1; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border-radius: 8px; background: rgb(0 0 0 / .05); color: var(--taste-ink-soft); } .top label:hover { background: rgb(0 0 0 / .075); } .top label:focus-within { box-shadow: 0 0 0 1px var(--taste-accent), 0 0 6px rgb(37 125 224 / .2); }
+    .top :is(input, button) { all: unset; } .top input { flex: 1; min-width: 0; color: var(--taste-ink); } .top input::placeholder { color: rgb(0 0 0 / .54); opacity: 1; } .top button { cursor: pointer; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; } .top button:hover { background: rgb(0 0 0 / .1); } .top button:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
     .row + h4 { margin-top: 15px; } h4 + .row { margin-top: 6px; }
     .row { position: relative; display: grid; grid-template-columns: 16px 1fr auto; gap: 0 14px; padding: 10px 12px; border-radius: 8px; cursor: pointer; }
     .row + .row { margin-top: 2px; }
@@ -374,7 +407,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     .out { grid-column: 2; position: relative; margin-top: 10px; }
     .out::before { content: ""; position: absolute; right: calc(100% + 6px); top: -27px; bottom: 50%; width: 16px; box-sizing: border-box; border: solid rgb(11 11 11 / .2); border-width: 0 0 1px 1px; border-radius: 0 0 0 8px; }
     .pr { display: flex; align-items: center; gap: 4px; height: 20px; }
-    .thumb { width: 144px; height: 92px; box-sizing: border-box; border: 1px solid rgb(11 11 11 / .2); border-radius: 12px; overflow: hidden; background: #ececec; display: inline-block; vertical-align: top; box-shadow: 0 1px 2px rgb(11 11 11 / .06), 0 2px 8px rgb(11 11 11 / .08); }
+    .thumb { width: 144px; height: 92px; box-sizing: border-box; border: 1px solid rgb(11 11 11 / .2); border-radius: 12px; overflow: hidden; background: #f1f1f1; display: inline-block; vertical-align: top; box-shadow: 0 1px 2px rgb(11 11 11 / .06), 0 2px 8px rgb(11 11 11 / .08); }
     .tile { width: 92px; height: 92px; box-sizing: border-box; padding: 9px 9px; border-radius: 12px; border: 1px solid rgb(11 11 11 / .2); background: #fff; color: var(--taste-ink-soft); display: inline-block; vertical-align: top; margin-left: 12px; line-height: 18px; box-shadow: 0 1px 2px rgb(11 11 11 / .06), 0 2px 8px rgb(11 11 11 / .08); }
     .tile svg { margin-bottom: 5px; }
     .mark-arc { transform-origin: 8px 8px; animation: turn 2s steps(60) infinite; }
@@ -385,6 +418,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     @media (prefers-reduced-motion: reduce) { .mark-arc, .mark-trail circle { animation: none; } }
   </style>
   <div class="in">
+    <div class="top"><label><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></svg><input type="search" aria-label="Search threads" placeholder="Search threads"></label><button aria-label="Filter"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 5.4h13.2M6 10h8M8.6 14.6h2.8"/></svg></button></div>
     <h4>Waiting on you · 1 <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.08" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></h4>
     <div class="row" tabindex="0"><span class="mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="#895902" stroke-width="1.5"/><path d="M8 4.75a3.25 3.25 0 0 1 0 6.5z" fill="#895902"/></svg></span><div><div class="title">Choose the reading-room lamps</div><div class="soft">Pick one of three quotes before Friday</div></div><span class="time">4m</span>
       <div class="out"><span class="thumb"><svg viewBox="0 0 144 92" width="142" height="90" aria-label="Small picture of the lamp plan" role="img"><rect x="24" y="13" width="96" height="66" rx="3" fill="#1b3442"/><defs><radialGradient id="t"><stop offset="0" stop-color="#ffdf9a"/><stop offset="1" stop-color="#f0b24a" stop-opacity="0"/></radialGradient></defs><g fill="url(#t)"><circle cx="54" cy="33" r="19"/><circle cx="92" cy="33" r="19"/><circle cx="54" cy="60" r="19"/><circle cx="92" cy="60" r="19"/></g><g fill="#a87143"><path d="M44 31h20v6H44zM82 31h20v6H82zM44 57h20v6H44zM82 57h20v6H82z"/></g></svg></span><span class="tile"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg>Lamp quotes, side by…</span></div></div>
@@ -400,7 +434,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 8 -->
-<template id="marks" data-name="Marks and icons · six states told apart by shape, and one line weight at every size" data-w="560">
+<template id="marks" data-name="Marks and icons · six states told apart by shape, sixty icons in one line weight" data-w="560" data-x="816" data-y="968">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 435 14px/20px var(--taste-sans); }
     .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 12px; padding: 30px 28px 32px; }
@@ -413,6 +447,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     .draw, .sizes { margin: 0 28px; padding: 28px 0; border-top: 1px solid rgb(0 0 0 / .1); }
     .draw { display: flex; justify-content: space-between; }
     .draw svg { --l: rgb(0 0 0 / .07) 1px, transparent 1px; background: linear-gradient(var(--l)) 0 0 / 15px 15px, linear-gradient(90deg, var(--l)) 0 0 / 15px 15px; box-shadow: inset -1px -1px rgb(0 0 0 / .07); }
+    .set { display: grid; grid-template-columns: repeat(12, 1fr); justify-items: center; gap: 20px 0; margin: 0 28px; padding: 28px 0; border-top: 1px solid rgb(0 0 0 / .1); }
     .sizes { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; justify-items: center; gap: 16px 0; }
     .sizes .n { gap: 9px; font: 400 13px/17px var(--taste-sans); color: var(--taste-ink-soft); } .sizes .n svg { color: var(--taste-ink); }
     .mark-arc { transform-origin: 8px 8px; animation: turn 2s steps(60) infinite; }
@@ -431,6 +466,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     <div class="c"><span class="big"><i></i></span><span class="n"><i></i>Unread</span></div>
   </div>
   <div class="draw"><svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.15v11.7M4.15 10h11.7"/></svg><svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></svg><svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></svg><svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.63" y="3.63" width="14.74" height="12.74" rx="2"/><path d="M6.13 7.65v4.7"/></svg><svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.36V4M5 9l5-5 5 5"/></svg><svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></div>
+  <div class="set" role="img" aria-label="Sixty icons"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.15v11.7M4.15 10h11.7"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 2.63h6.8M4.6 5.63h10.8"/><rect x="3.63" y="8.63" width="12.74" height="8.74" rx="2"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C8.4 4.1 5.9 3.6 2.63 3.63v11.1c3.27-.03 5.77.5 7.37 1.64 1.6-1.14 4.1-1.67 7.37-1.64V3.63C14.1 3.6 11.6 4.1 10 5.2zM10 5.2v11.17"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.63 12.3h12.74l-1.8 4.07H5.43zM9.4 3.63v8.67M9.4 4.3l4.9 5.6H9.4"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 9.2 10 3.9l5.9 5.3v5.17a2 2 0 0 1-2 2H6.1a2 2 0 0 1-2-2zM8.1 16.37v-3.9h3.8v3.9"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.63" y="3.63" width="14.74" height="12.74" rx="2"/><path d="M6.13 7.65v4.7"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.63" y="3.63" width="14.74" height="12.74" rx="2"/><path d="M13.87 7.65v4.7"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.13" y="3.13" width="13.74" height="13.74" rx="2"/><path d="M9.6 8h4.3M9.6 12h4.3"/><circle cx="6.5" cy="8" r="0.97" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12" r="0.97" fill="currentColor" stroke="none"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.63 16.72A7.34 7.34 0 1 0 3.29 9.38a5.14 5.14 0 0 0 2.21 4.32l-2.17 3.02z"/><circle cx="6.88" cy="9.38" r="1.25" fill="currentColor" stroke="none"/><circle cx="10.63" cy="9.38" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.38" cy="9.38" r="1.25" fill="currentColor" stroke="none"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.72 6A5.8 5.8 0 0 0 2.65 8.46c0 1.55.5 2.75 1.3 3.8l-1.3 2.11H7M13.5 16.37a3.86 3.86 0 1 1 3.35-1.95l.52 1.95z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.49 6.53 3.02 10l3.47 3.47M13.51 6.53 16.98 10l-3.47 3.47M11.02 3.62 8.98 16.38"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.65" y="2.65" width="6.7" height="9.2" rx="3.35"/><path d="M3.63 9a6.37 6 0 0 0 12.74 0M10 15v2.36"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.36V4M5 9l5-5 5 5"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.31 10h.01M10 10h.01M14.69 10h.01" stroke-width="2.5"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.55 2.05A7.97 7.97 0 1 0 17.98 9.5M15.63 2.03v4.69M13.28 4.38h4.69M7.6 12.7a3 3 0 0 0 4.8 0"/><path d="M7.5 7.55v2.4M12.5 7.55v2.4" stroke-width="1.4"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 7.52V5.5a1.05 1.05 0 0 0-1.78-.76L2.42 9.3a.95.95 0 0 0 0 1.4l5 4.56A1.05 1.05 0 0 0 9.2 14.5v-1.98c4.2 0 6.9 1.3 8.78 4.2C18.05 10.8 14.9 7.52 9.2 7.52z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.53 3.28h7.2a1.25 1.25 0 0 1 1.25 1.25v7.2a1.25 1.25 0 0 1 -1.25 1.25h-7.2a1.25 1.25 0 0 1 -1.25-1.25v-7.2a1.25 1.25 0 0 1 1.25-1.25zM12.98 7.03h2.5a1.25 1.25 0 0 1 1.25 1.25v7.2a1.25 1.25 0 0 1-1.25 1.25h-7.2a1.25 1.25 0 0 1-1.25-1.25v-2.5"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.64 3.83 4.88 11.59a1.9 1.9 0 0 0-.5.87l-1.06 3.75a.4.4 0 0 0 .49.49l3.75-1.06a1.9 1.9 0 0 0 .87-.5l7.76-7.76a1.88 1.88 0 0 0 0-2.65l-.9-.9a1.88 1.88 0 0 0-2.65 0z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.31 5.31a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM3.31 14.69a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM12.69 14.69a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM5.31 7.31v5.38M14.67 12.69V7.31a2 2 0 0 0-2-2h-2.48M11.56 3.94l-1.37 1.37 1.37 1.37"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.37"/><path d="m6.75 10.36 2.62 2.62 3.93-5.67"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.53 4.44L8.85 2.72L11.15 2.72L11.47 4.44L12.89 5.03L14.33 4.04L15.96 5.67L14.97 7.11L15.56 8.53L17.28 8.85L17.28 11.15L15.56 11.47L14.97 12.89L15.96 14.33L14.33 15.96L12.89 14.97L11.47 15.56L11.15 17.28L8.85 17.28L8.53 15.56L7.11 14.97L5.67 15.96L4.04 14.33L5.03 12.89L4.44 11.47L2.72 11.15L2.72 8.85L4.44 8.53L5.03 7.11L4.04 5.67L5.67 4.04L7.11 5.03z"/><circle cx="10" cy="10" r="2.45"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 13.75c1.25-1.35 1.65-2.75 1.65-5.1a4.25 4.25 0 0 1 8.5 0c0 2.35.4 3.75 1.65 5.1zM8.1 16.35a2 2 0 0 0 3.8 0"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM10 5.7V10l2.8 1.9"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.13 3.4v11.47a2 2 0 0 0 2 2H16.6M6.4 12.6l3-3.7 2.7 2.3 4-5.3"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.65 5.75 13.95 8.4l-2.2-.15-.15-2.2 2.65-2.7a4.35 4.35 0 0 0-5.65 5.65l-5.2 5.25a1.55 1.55 0 0 0 2.2 2.2l5.25-5.2a4.35 4.35 0 0 0 5.8-5.5z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.03 3.5h11.94a.9 .9 0 0 1 .9 .9v1.9a.9 .9 0 0 1 -.9 .9h-11.94a.9 .9 0 0 1 -.9-.9v-1.9a.9 .9 0 0 1 .9-.9zM4.3 7.2v7.55a1.75 1.75 0 0 0 1.75 1.75h7.9a1.75 1.75 0 0 0 1.75-1.75V7.2M8.1 10.4h3.8"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 16.1V4.15M3.3 7.15l3-3 3 3M13.7 3.9v11.95M10.7 12.85l3 3 3-3"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 5.4h13.2M6 10h8M8.6 14.6h2.8"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 5v4.4a2 2 0 0 1-2 2H3.9M7.2 8.1l-3.3 3.3 3.3 3.3"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM7.85 8.05a2.15 2.15 0 1 1 3.3 1.8c-.75.48-1.15.95-1.15 1.75"/><circle cx="10" cy="13.75" r="0.85" fill="currentColor" stroke="none"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.3 10.6 3.7 3.95 7.7-9.1"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.99 12.5 10l-5 5.01"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM4.8 4.8l10.4 10.4"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.05 3.05 16.95 7.95 15.8 9.1l-.85-.1-3.1 3.1.1 2.65-1.2 1.2-6.7-6.7 1.2-1.2 2.65.1L11 5.05l-.1-.85zM7.4 12.6l-3.95 3.95"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM2.63 10h14.74M10 2.63c2.1 2 3.15 4.45 3.15 7.37S12.1 15.37 10 17.37c-2.1-2-3.15-4.45-3.15-7.37S7.9 4.63 10 2.63z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 12.47A4.97 4.97 0 1 1 12.47 8.6M10.6 8.6h4.77a2 2 0 0 1 2 2v4.77a2 2 0 0 1 -2 2h-4.77a2 2 0 0 1 -2-2v-4.77a2 2 0 0 1 2-2z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.65L12.2 7.52L17.51 8.11L13.57 11.71L14.64 16.94L10 14.3L5.36 16.94L6.43 11.71L2.49 8.11L7.8 7.52z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.13 4.13h9.74a2 2 0 0 1 2 2v8.74a2 2 0 0 1 -2 2h-9.74a2 2 0 0 1 -2-2v-8.74a2 2 0 0 1 2-2zM3.13 8.2h13.74M6.85 2.5v3.1M13.15 2.5v3.1"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.75 17.2V3.6M4.75 4.2c3.1-1.7 5.7 1.6 10.9 0v7.7c-5.2 1.6-7.8-1.7-10.9 0"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.6C6 13.75 2.75 11.1 2.75 7.65A3.8 3.8 0 0 1 10 5.95a3.8 3.8 0 0 1 7.25 1.7c0 3.45-3.25 6.1-7.25 8.95z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.63v1.6M10 15.77v1.6M2.63 10h1.6M15.77 10h1.6M4.79 4.79l1.13 1.13M14.08 14.08l1.13 1.13M4.79 15.21l1.13-1.13M14.08 5.92l1.13-1.13"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.75 12A7.1 7.1 0 1 1 8 3.25 5.75 5.75 0 0 0 16.75 12z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.13 13.25a3.62 3.62 0 1 0 7.24 0a3.62 3.62 0 1 0 -7.24 0zM9.31 10.69l7.06-7.06M13.3 6.7l2.3 2.3"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.95 15.7a3.65 3.65 0 0 1-.45-7.27 4.95 4.95 0 0 1 9.45 1.05 3.15 3.15 0 0 1-.4 6.22z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 7h11.6a.8 .8 0 0 1 .8 .8v1.7a.8 .8 0 0 1 -.8 .8h-11.6a.8 .8 0 0 1 -.8-.8v-1.7a.8 .8 0 0 1 .8-.8zM4.65 10.3v4.8a1.75 1.75 0 0 0 1.75 1.75h7.2a1.75 1.75 0 0 0 1.75-1.75v-4.8M10 7v9.85M10 7C8.1 7 6.1 6.45 6.1 4.75A1.7 1.7 0 0 1 7.8 3.05C9.4 3.05 10 5 10 7zc1.9 0 3.9-.55 3.9-2.25a1.7 1.7 0 0 0-1.7-1.7C10.6 3.05 10 5 10 7z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 7.9h10.2v5a3.6 3.6 0 0 1-3.6 3.6h-3a3.6 3.6 0 0 1-3.6-3.6zM13.8 9.1h1.1a1.95 1.95 0 0 1 0 3.9h-1.1M7 5.4V3.6M10.4 5.4V3.6"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.35 3.13H4.63a1.5 1.5 0 0 0-1.5 1.5v5.72a1.5 1.5 0 0 0 .44 1.06l5.4 5.4a1.5 1.5 0 0 0 2.12 0l5.72-5.72a1.5 1.5 0 0 0 0-2.12l-5.4-5.4a1.5 1.5 0 0 0-1.06-.44z"/><circle cx="6.85" cy="6.85" r="0.95" fill="currentColor" stroke="none"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.3 2.7 4.35 11.45h4.8L8.3 17.3l7.35-9.05h-4.9z"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 7.45a1.65 1.65 0 0 1 1.65-1.65h1.95l1.25-1.75h5.04l1.25 1.75h1.95a1.65 1.65 0 0 1 1.65 1.65v7.1a1.65 1.65 0 0 1-1.65 1.65H4.28a1.65 1.65 0 0 1-1.65-1.65z"/><circle cx="10" cy="10.75" r="2.85"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.4c3.6-3.4 5.6-6 5.6-8.95a5.6 5.6 0 0 0-11.2 0c0 2.95 2 5.55 5.6 8.95z"/><circle cx="10" cy="8.4" r="2"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.55" cy="6.85" r="2.95"/><path d="M2.63 16.3a4.95 4.95 0 0 1 9.84 0M12.5 4.05a2.95 2.95 0 0 1 0 5.6M14.3 11.75a4.95 4.95 0 0 1 3.07 4.55"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.13" y="9.4" width="3.9" height="7.47" rx="1"/><rect x="8.05" y="3.13" width="3.9" height="13.74" rx="1"/><rect x="12.97" y="6.4" width="3.9" height="10.47" rx="1"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.3 10C4 6.5 6.7 4.65 10 4.65S16 6.5 17.7 10C16 13.5 13.3 15.35 10 15.35S4 13.5 2.3 10z"/><circle cx="10" cy="10" r="2.5"/></svg></div>
   <div class="sizes">
     <svg width="80" height="80" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><svg width="64" height="64" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><svg width="56" height="56" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><svg width="48" height="48" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg>
     <span class="n"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><span>20px<br>line 1.25px</span></span><span class="n"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><span>16px<br>line 1.25px</span></span><span class="n"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><span>14px<br>line 1.1px</span></span><span class="n"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></svg><span>12px<br>line 1px</span></span>
@@ -438,7 +474,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 9 -->
-<template id="cards" data-name="Card · an artifact as a sheet of paper in a tinted tray" data-w="668">
+<template id="cards" data-name="Card · an artifact as a sheet of paper in a tinted tray" data-w="668" data-x="816" data-y="2736">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/17px var(--taste-sans); }
     .in { display: flex; gap: 12px; padding: 28px; }
@@ -446,7 +482,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     .card { position: relative; width: 144px; height: 104px; border-radius: 12px; overflow: hidden; background: #dfecfd; color: inherit; text-decoration: none; flex: none; }
     .card::after { content: ""; position: absolute; inset: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--taste-line); pointer-events: none; }
     .card:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
-    .grey { background: #ececec; }
+    .grey { background: #f1f1f1; }
     .sheet, .under { position: absolute; left: 17px; top: 14px; width: 110px; height: 78px; box-sizing: border-box; border-radius: 8px; border: 1px solid var(--taste-line); background: #fff; }
     .under { transform: rotate(2.2deg); top: 10px; left: 18px; transition: transform 120ms cubic-bezier(.34, 1.3, .64, 1); }
     .card:hover .under, .card.hov .under { transform: rotate(4deg) translateY(-1px); }
@@ -470,7 +506,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 10 -->
-<template id="messages" data-name="Message · your tinted bubble, plain replies, and the curve to a thread" data-w="640">
+<template id="messages" data-name="Message · your tinted bubble, plain replies, and the curve to a thread" data-w="640" data-x="3456" data-y="0">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 15px/21px var(--taste-sans); }
     .in { padding: 22px 28px 26px; display: flex; flex-direction: column; }
@@ -520,7 +556,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 11 -->
-<template id="composer" data-name="Composer · rest, typing, working and resolved" data-w="600">
+<template id="composer" data-name="Composer · rest, typing, working and resolved" data-w="600" data-x="3456" data-y="2304">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 15px/21px var(--taste-sans); }
     .in { padding: 28px; display: grid; gap: 26px; }
@@ -548,7 +584,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 12 -->
-<template id="motion" data-name="Motion · one line says what it does now, its own step and its subagent’s in turn" data-w="560">
+<template id="motion" data-name="Motion · one line says what it does now, its own step and its subagent’s in turn" data-w="560" data-x="1580" data-y="1464">
   <style>
     :host { display: block; position: relative; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
     .in { padding: 28px 28px 24px; }
@@ -626,7 +662,7 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
 </template>
 
 <!-- 13 -->
-<template id="depth" data-name="Corners, depth and lines · six surfaces, and a 1px line that runs from 8% to 60%" data-w="640">
+<template id="depth" data-name="Corners, depth and lines · what floats has a shadow, and a 1px line runs from 5% to 60%" data-w="640" data-x="0" data-y="2192">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 435 14px/20px var(--taste-sans); }
     .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 32px; }
@@ -636,7 +672,11 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     .tab { border-radius: 8px; box-shadow: 0 0 1px rgb(11 11 11 / .28), 0 1px 3px rgb(11 11 11 / .12); }
     .tool { border-radius: 8px; box-shadow: 0 0 0 1px rgb(11 11 11 / .1), 0 1px 2px rgb(11 11 11 / .06), 0 2px 8px rgb(11 11 11 / .08); }
     .comp { border-radius: 14px; box-shadow: 0 4px 20px rgb(0 0 0 / .035), 0 0 0 1px rgb(0 0 0 / .12); }
-    .menu { border-radius: 12px; box-shadow: 0 0 0 1px rgb(0 0 0 / .12), 0 8px 24px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .08); }
+    .menu { border-radius: 14px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 8px 24px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .08); }
+    .field { border-radius: 8px; background: rgb(0 0 0 / .05) !important; } .tip { border-radius: 6px; background: #0b0b0b !important; color: #fff; } .tip span { color: rgb(255 255 255 / .7) !important; }
+    .form { border-radius: 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 4px 8px rgb(0 0 0 / .08), 0 12px 28px -2px rgb(0 0 0 / .08); }
+    .g span { display: block; font: 400 13px/17px var(--taste-sans); color: var(--taste-ink-soft); text-align: center; }
+    .g b { font-weight: 435; }
     .lines { display: grid; grid-template-columns: 92px 1fr 92px 1fr; gap: 16px 16px; align-items: center; margin: 0 32px; padding: 26px 0 30px; border-top: 1px solid rgb(0 0 0 / .1); font-weight: 400; color: var(--taste-ink-soft); }
     .lines i { height: 1px; background: rgb(0 0 0 / var(--a)); }
     .lines .w { height: 5px; background: var(--c); --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5'%3E%3Cpath d='M0 2.5Q3 .5 6 2.5T12 2.5' fill='none' stroke='%23000'/%3E%3C/svg%3E"); -webkit-mask: var(--wave) 0 0 / 12px 5px repeat-x; mask: var(--wave) 0 0 / 12px 5px repeat-x; }
@@ -644,17 +684,387 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     .lines u { color: #1757ac; text-decoration: underline 1px rgb(23 87 172 / .4); text-underline-offset: 3px; } .lines s { text-decoration: line-through color-mix(in srgb, currentColor 60%, transparent); }
     .lines b { font-weight: 435; color: var(--taste-ink); }
   </style>
-  <div class="g"><div class="flat">Checklist</div><div class="card">Card</div><div class="tab">Selected tab</div><div class="tool">Toolbar</div><div class="comp">Composer</div><div class="menu">Menu</div></div>
+  <div class="g"><div class="tip"><b>Tooltip<span>6</span></b></div><div class="field"><b>Field, button<span>8</span></b></div><div class="tab"><b>Selected tab<span>8</span></b></div><div class="tool"><b>Toolbar<span>8</span></b></div><div class="flat"><b>Card on the page<span>12</span></b></div><div class="card"><b>Artifact, window<span>12</span></b></div><div class="comp"><b>Composer<span>14</span></b></div><div class="menu"><b>Menu<span>14</span></b></div><div class="form"><b>Form, settings<span>16</span></b></div></div>
   <div class="lines">
-    <i style="--a: .08"></i><span><b>8%</b> pill, picture in chat</span><i class="e"></i><span><b>20%</b> elbow, and its result</span>
-    <i style="--a: .1"></i><span><b>10%</b> rail, panes, toolbar</span><i class="w" style="--c: rgb(0 0 0 / .1)"></i><span><b>10%</b> wave beside a time</span>
+    <i style="--a: .05"></i><span><b>5%</b> between names</span><i style="height: 22px; width: 4px; background: rgb(0 0 0 / .1)"></i><span><b>10%, 4px</b> beside a quote</span>
+    <i style="--a: .08"></i><span><b>8%</b> menu, form, table row</span><i class="e"></i><span><b>20%</b> elbow, and its result</span>
+    <i style="--a: .1"></i><span><b>10%</b> rail, panes, settings</span><i class="w" style="--c: rgb(0 0 0 / .1)"></i><span><b>10%</b> wave beside a time</span>
     <i style="--a: .12"></i><span><b>12%</b> bar, card, composer</span><i class="w" style="--c: rgb(186 91 60 / .6)"></i><span><b>60%</b> wave beside “New”</span>
     <u>repairs.csv</u><span><b>40%</b> link, 3px below</span><s>Old shelf plan</s><span><b>60%</b> step that is done</span>
   </div>
 </template>
 
 <!-- 14 -->
-<template id="application" data-name="Application · a day schedule, which the screenshots never show" data-w="480">
+<template id="fields" data-name="Field · a grey ground, no border, and a blue ring while you type" data-w="640" data-x="4304" data-y="0">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    svg { display: block; flex: none; }
+    input, textarea, button { all: unset; box-sizing: border-box; font: inherit; }
+    .l { font-size: 13px; line-height: 17px; color: var(--taste-ink-soft); }
+    .g { display: grid; grid-template-columns: 76px repeat(4, 1fr); gap: 14px 12px; align-items: center; padding: 24px 28px 28px; }
+    .g .gap { grid-column: 1 / -1; height: 0; }
+    .in { display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; min-width: 0; height: 28px; padding: 0 10px; border-radius: 8px; background: rgb(0 0 0 / .05); transition: background-color 60ms var(--taste-ease), box-shadow 60ms var(--taste-ease); cursor: text; white-space: nowrap; }
+    .in:hover, .in.hov { background: rgb(0 0 0 / .075); }
+    .in:is(:focus-visible, :focus-within, .use) { background: rgb(0 0 0 / .05); box-shadow: 0 0 0 1px var(--taste-accent), 0 0 6px rgb(37 125 224 / .2); }
+    .in.bad { box-shadow: inset 0 0 0 1px #c83839; }
+    .in.off { opacity: .4; pointer-events: none; }
+    .in input { flex: 1; min-width: 0; }
+    .in > svg { color: var(--taste-ink-soft); }
+    ::placeholder, .eg { color: rgb(0 0 0 / .54); opacity: 1; }
+    .use i { width: 1px; height: 16px; margin-left: -7px; background: var(--taste-ink); }
+    .sel { padding: 0 8px; font: 435 14px/20px var(--taste-sans); cursor: pointer; } .sel svg { margin-left: auto; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0 28px; padding: 28px 0; border: solid rgb(0 0 0 / .1); border-width: 1px 0; }
+    .two label { display: block; margin-bottom: 12px; font: 500 14px/14px var(--taste-sans); } .two label .l { margin-left: 6px; font-weight: 400; line-height: 14px; }
+    .big { gap: 12px; height: 40px; padding: 0 12px 0 6px; border-radius: 10px; font-size: 15px; line-height: 21px; }
+    .tile { width: 28px; height: 28px; border-radius: 4px; display: grid; place-items: center; background: rgb(0 0 0 / .05); color: var(--taste-ink-soft); }
+    textarea.in { display: block; height: 80px; padding: 8px 12px; white-space: normal; }
+    .more { display: grid; grid-template-columns: 200px 88px 48px 1fr; gap: 12px 28px; padding: 28px; align-items: center; }
+    .more div { display: flex; gap: 12px; }
+    kbd { min-width: 18px; box-sizing: border-box; padding: 0 3px; border: 1px solid rgb(107 107 107 / .18); border-radius: 4px; color: #6b6b6b; font: 400 12px/16px var(--taste-sans); text-align: center; } kbd + kbd { margin-left: -4px; }
+    .switch { width: 36px; height: 20px; padding: 2px; border-radius: 99px; background: rgb(0 0 0 / .2); cursor: pointer; transition: background-color 120ms var(--taste-ease); }
+    .switch::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: translate 120ms var(--taste-ease); }
+    .switch:checked { background: var(--taste-accent); } .switch:checked::before { translate: 16px; }
+    .check { width: 16px; height: 16px; border: 1px solid rgb(0 0 0 / .2); border-radius: 4px; cursor: pointer; }
+    .check:checked { border-color: transparent; background: var(--taste-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.3 10.6 3.7 3.95 7.7-9.1'/%3E%3C/svg%3E") center / 12px no-repeat; }
+    .soft { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 9px; border-radius: 8px; background-color: var(--taste-fill); font: 435 14px/20px var(--taste-sans); cursor: pointer; white-space: nowrap; }
+    .soft:hover { background-image: linear-gradient(var(--taste-fill) 0 0); } .v { margin-right: -3px; opacity: .6; }
+    :is(.switch, .check, .soft):focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
+    @media (prefers-reduced-motion: reduce) { .in, .switch, .switch::before { transition: none; } }
+  </style>
+  <div class="g">
+    <span></span><span class="l">rest</span><span class="l">hover</span><span class="l">in use</span><span class="l">mistake</span>
+    <span class="l">Text<br>5, 7.5%</span><input class="in" aria-label="Name" placeholder="Reading room"><span class="in hov"><span class="eg">Reading room</span></span><span class="in use">Reading ro<i></i></span><span class="in bad">Reading/room</span>
+    <span class="gap"></span>
+    <span></span><span class="l">rest</span><span class="l">hover</span><span class="l">in use</span><span class="l">off, 40%</span>
+    <span class="l">Select<br>5, 7.5%</span><button class="in sel">Careful<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="in sel hov">Careful<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="in sel use">Careful<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="in sel off" disabled>Careful<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button>
+  </div>
+  <div class="two">
+    <div><label for="f-name">Name</label><div class="in big"><span class="tile"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 2.63h6.8M4.6 5.63h10.8"/><rect x="3.63" y="8.63" width="12.74" height="8.74" rx="2"/></svg></span><input id="f-name" placeholder="Harbour Library"></div></div>
+    <div><label for="f-goal">What is it for?<span class="l">(optional)</span></label><textarea class="in" id="f-goal" placeholder="Open the reading room before the storm season"></textarea></div>
+  </div>
+  <div class="more">
+    <div><label class="in"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></svg><input type="search" aria-label="Search" placeholder="Search"><kbd>Ctrl</kbd><kbd>F</kbd></label></div>
+    <div><input class="switch" type="checkbox" role="switch" aria-label="On" checked><input class="switch" type="checkbox" role="switch" aria-label="Off"></div>
+    <div><input class="check" type="checkbox" aria-label="Ticked" checked><input class="check" type="checkbox" aria-label="Empty"></div>
+    <div><button class="soft">When they need me <svg class="v" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button></div>
+    <span class="l">the keys that lead there</span><span class="l">on is blue</span><span class="l">16px</span><span class="l">a short choice, as wide as its words</span>
+  </div>
+</template>
+
+<!-- 15 -->
+<template id="menus" data-name="Menu, icon picker, tooltip · open at once, 6px from the button, by day and by night" data-w="688" data-x="4304" data-y="640">
+  <style>
+    :host { display: grid; grid-template-columns: 1fr 1fr; font: 435 14px/20px var(--taste-sans); }
+    .half { --ink: var(--taste-ink); --soft: var(--taste-ink-soft); --hint: rgb(0 0 0 / .54); --up: #fff; --over: rgb(0 0 0 / .1); --fill: rgb(0 0 0 / .05); --line: rgb(0 0 0 / .1); --tip: #0b0b0b; --hue: #dc3c3d;
+            --s: 0 0 0 1px rgb(0 0 0 / .08), 0 8px 24px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .08); padding: 24px 28px 28px; background: var(--taste-ground); color: var(--ink); }
+    .night { --ink: rgb(255 255 255 / .93); --soft: rgb(255 255 255 / .57); --hint: rgb(255 255 255 / .455); --up: #303030; --over: rgb(255 255 255 / .15); --line: rgb(255 255 255 / .1); --tip: #303030; --hue: #f0605c;
+             --s: 0 0 0 1px rgb(255 255 255 / .04), 0 8px 24px rgb(0 0 0 / .32), 0 2px 6px rgb(0 0 0 / .2); --fill: rgb(255 255 255 / .05); background: #191919; }
+    svg { display: block; flex: none; }
+    button { all: unset; box-sizing: border-box; cursor: pointer; }
+    button:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
+    .btn { display: flex; align-items: center; gap: 4px; width: max-content; height: 28px; padding: 0 9px; border-radius: 8px; }
+    .btn:hover, .open { background: var(--over); } .night .btn:hover, .night .open { background: rgb(255 255 255 / .075); } .v { margin-right: -3px; opacity: .6; }
+    .menu { width: max-content; min-width: 208px; margin: 6px 0 24px; padding: 6px; box-sizing: border-box; border-radius: 14px; background: var(--up); box-shadow: var(--s); }
+    .menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 10px; border-radius: 8px; }
+    .menu button:is(:hover, :focus-visible, .hov) { outline: none; background: var(--over); } .menu button[disabled] { opacity: .4; pointer-events: none; }
+    .menu button > svg { margin-left: -2px; }
+    .menu span { margin-left: auto; padding-left: 16px; color: var(--soft); font-size: 13px; line-height: 17px; } .menu .tick { color: var(--taste-accent); }
+    hr { height: 1px; margin: 4px 10px; border: 0; background: var(--line); }
+    .pick { display: flow-root; width: 288px; border-radius: 12px; background: var(--up); box-shadow: var(--s); }
+    .find { display: flex; align-items: center; gap: 8px; height: 28px; margin: 12px 12px 0; padding: 0 10px; border-radius: 8px; background: var(--fill); font-weight: 400; color: var(--soft); } 
+    .find input { all: unset; flex: 1; min-width: 0; color: var(--ink); } .find input::placeholder { color: var(--hint); opacity: 1; } .find:focus-within { box-shadow: 0 0 0 1px var(--taste-accent), 0 0 6px rgb(37 125 224 / .2); }
+    .icons { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 12px; color: var(--hue); }
+    .icons button { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; } .icons button:hover { background: var(--fill); } .icons [aria-pressed=true] { background: color-mix(in srgb, currentColor 10%, transparent); }
+    .icons [hidden] { display: none; }
+    .hues { display: flex; justify-content: space-between; padding: 12px 15px; border: solid var(--line); border-width: 1px 0; }
+    .hues button { width: 16px; height: 16px; border-radius: 50%; background: currentColor; } .hues [aria-pressed=true] { outline: 1px solid var(--ink); outline-offset: 2px; }
+    .none { background: linear-gradient(-45deg, transparent 46%, var(--soft) 46% 54%, transparent 54%) var(--fill) !important; }
+    .pick .btn { width: calc(100% - 12px); margin: 6px; justify-content: center; }
+    .tip { display: grid; grid-template-columns: 28px 1fr; gap: 4px 8px; align-items: center; margin-top: 24px; }
+    .tip .btn { width: 28px; padding: 0; justify-content: center; }
+    .tip span { grid-column: 1 / -1; justify-self: start; padding: 3px 8px; border-radius: 6px; background: var(--tip); color: #fff; font: 400 13px/18px var(--taste-sans); }
+    .tip p { margin: 0; font: 400 13px/17px var(--taste-sans); color: var(--soft); }
+  </style>
+  <div class="half" role="group" aria-label="Day">
+    <button class="btn open" aria-haspopup="menu" aria-expanded="true">Harbour Library <svg class="v" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button>
+    <div class="menu" role="menu"><button role="menuitem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.05 3.05 16.95 7.95 15.8 9.1l-.85-.1-3.1 3.1.1 2.65-1.2 1.2-6.7-6.7 1.2-1.2 2.65.1L11 5.05l-.1-.85zM7.4 12.6l-3.95 3.95"/></svg>Pin<span>P</span></button><button role="menuitem" class="hov"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.64 3.83 4.88 11.59a1.9 1.9 0 0 0-.5.87l-1.06 3.75a.4.4 0 0 0 .49.49l3.75-1.06a1.9 1.9 0 0 0 .87-.5l7.76-7.76a1.88 1.88 0 0 0 0-2.65l-.9-.9a1.88 1.88 0 0 0-2.65 0z"/></svg>Rename<span>R</span></button><button role="menuitem" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></svg>Move to<span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.99 12.5 10l-5 5.01"/></svg></span></button><button role="menuitem" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM2.63 10h14.74M10 2.63c2.1 2 3.15 4.45 3.15 7.37S12.1 15.37 10 17.37c-2.1-2-3.15-4.45-3.15-7.37S7.9 4.63 10 2.63z"/></svg>Publish</button><hr><button role="menuitemradio" aria-checked="true">Newest first<span class="tick"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.3 10.6 3.7 3.95 7.7-9.1"/></svg></span></button><button role="menuitemradio" aria-checked="false">By name</button><hr><button role="menuitem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></svg>Delete</button></div>
+    <div class="pick" role="dialog" aria-label="Icon and colour">
+      <label class="find"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></svg><input type="search" aria-label="Search icons" placeholder="Search icons"></label>
+      <div class="icons"><button aria-label="stack" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 2.63h6.8M4.6 5.63h10.8"/><rect x="3.63" y="8.63" width="12.74" height="8.74" rx="2"/></svg></button><button aria-label="folder" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></svg></button><button aria-label="code" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.49 6.53 3.02 10l3.47 3.47M13.51 6.53 16.98 10l-3.47 3.47M11.02 3.62 8.98 16.38"/></svg></button><button aria-label="book" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C8.4 4.1 5.9 3.6 2.63 3.63v11.1c3.27-.03 5.77.5 7.37 1.64 1.6-1.14 4.1-1.67 7.37-1.64V3.63C14.1 3.6 11.6 4.1 10 5.2zM10 5.2v11.17"/></svg></button><button aria-label="home" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 9.2 10 3.9l5.9 5.3v5.17a2 2 0 0 1-2 2H6.1a2 2 0 0 1-2-2zM8.1 16.37v-3.9h3.8v3.9"/></svg></button><button aria-label="boat" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.63 12.3h12.74l-1.8 4.07H5.43zM9.4 3.63v8.67M9.4 4.3l4.9 5.6H9.4"/></svg></button><button aria-label="lamp" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></svg></button><button aria-label="people" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.55" cy="6.85" r="2.95"/><path d="M2.63 16.3a4.95 4.95 0 0 1 9.84 0M12.5 4.05a2.95 2.95 0 0 1 0 5.6M14.3 11.75a4.95 4.95 0 0 1 3.07 4.55"/></svg></button><button aria-label="calendar" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.13 4.13h9.74a2 2 0 0 1 2 2v8.74a2 2 0 0 1 -2 2h-9.74a2 2 0 0 1 -2-2v-8.74a2 2 0 0 1 2-2zM3.13 8.2h13.74M6.85 2.5v3.1M13.15 2.5v3.1"/></svg></button><button aria-label="clock" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM10 5.7V10l2.8 1.9"/></svg></button><button aria-label="flag" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.75 17.2V3.6M4.75 4.2c3.1-1.7 5.7 1.6 10.9 0v7.7c-5.2 1.6-7.8-1.7-10.9 0"/></svg></button><button aria-label="star" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.65L12.2 7.52L17.51 8.11L13.57 11.71L14.64 16.94L10 14.3L5.36 16.94L6.43 11.71L2.49 8.11L7.8 7.52z"/></svg></button><button aria-label="heart" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.6C6 13.75 2.75 11.1 2.75 7.65A3.8 3.8 0 0 1 10 5.95a3.8 3.8 0 0 1 7.25 1.7c0 3.45-3.25 6.1-7.25 8.95z"/></svg></button><button aria-label="sun" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.63v1.6M10 15.77v1.6M2.63 10h1.6M15.77 10h1.6M4.79 4.79l1.13 1.13M14.08 14.08l1.13 1.13M4.79 15.21l1.13-1.13M14.08 5.92l1.13-1.13"/></svg></button><button aria-label="moon" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.75 12A7.1 7.1 0 1 1 8 3.25 5.75 5.75 0 0 0 16.75 12z"/></svg></button><button aria-label="cloud" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.95 15.7a3.65 3.65 0 0 1-.45-7.27 4.95 4.95 0 0 1 9.45 1.05 3.15 3.15 0 0 1-.4 6.22z"/></svg></button><button aria-label="key" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.13 13.25a3.62 3.62 0 1 0 7.24 0a3.62 3.62 0 1 0 -7.24 0zM9.31 10.69l7.06-7.06M13.3 6.7l2.3 2.3"/></svg></button><button aria-label="bell" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 13.75c1.25-1.35 1.65-2.75 1.65-5.1a4.25 4.25 0 0 1 8.5 0c0 2.35.4 3.75 1.65 5.1zM8.1 16.35a2 2 0 0 0 3.8 0"/></svg></button><button aria-label="tag" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.35 3.13H4.63a1.5 1.5 0 0 0-1.5 1.5v5.72a1.5 1.5 0 0 0 .44 1.06l5.4 5.4a1.5 1.5 0 0 0 2.12 0l5.72-5.72a1.5 1.5 0 0 0 0-2.12l-5.4-5.4a1.5 1.5 0 0 0-1.06-.44z"/><circle cx="6.85" cy="6.85" r="0.95" fill="currentColor" stroke="none"/></svg></button><button aria-label="gift" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 7h11.6a.8 .8 0 0 1 .8 .8v1.7a.8 .8 0 0 1 -.8 .8h-11.6a.8 .8 0 0 1 -.8-.8v-1.7a.8 .8 0 0 1 .8-.8zM4.65 10.3v4.8a1.75 1.75 0 0 0 1.75 1.75h7.2a1.75 1.75 0 0 0 1.75-1.75v-4.8M10 7v9.85M10 7C8.1 7 6.1 6.45 6.1 4.75A1.7 1.7 0 0 1 7.8 3.05C9.4 3.05 10 5 10 7zc1.9 0 3.9-.55 3.9-2.25a1.7 1.7 0 0 0-1.7-1.7C10.6 3.05 10 5 10 7z"/></svg></button><button aria-label="cup" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 7.9h10.2v5a3.6 3.6 0 0 1-3.6 3.6h-3a3.6 3.6 0 0 1-3.6-3.6zM13.8 9.1h1.1a1.95 1.95 0 0 1 0 3.9h-1.1M7 5.4V3.6M10.4 5.4V3.6"/></svg></button><button aria-label="camera" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 7.45a1.65 1.65 0 0 1 1.65-1.65h1.95l1.25-1.75h5.04l1.25 1.75h1.95a1.65 1.65 0 0 1 1.65 1.65v7.1a1.65 1.65 0 0 1-1.65 1.65H4.28a1.65 1.65 0 0 1-1.65-1.65z"/><circle cx="10" cy="10.75" r="2.85"/></svg></button><button aria-label="place" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.4c3.6-3.4 5.6-6 5.6-8.95a5.6 5.6 0 0 0-11.2 0c0 2.95 2 5.55 5.6 8.95z"/><circle cx="10" cy="8.4" r="2"/></svg></button><button aria-label="bolt" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.3 2.7 4.35 11.45h4.8L8.3 17.3l7.35-9.05h-4.9z"/></svg></button></div>
+      <div class="hues"><button class="none" aria-label="No colour" aria-pressed="false" data-hue="var(--soft)"></button><button aria-label="Grey" aria-pressed="false" data-hue="#797979" style="color:#797979"></button><button aria-label="Red" aria-pressed="true" data-hue="#dc3c3d" style="color:#dc3c3d"></button><button aria-label="Orange" aria-pressed="false" data-hue="#d25f25" style="color:#d25f25"></button><button aria-label="Ochre" aria-pressed="false" data-hue="#ae7303" style="color:#ae7303"></button><button aria-label="Green" aria-pressed="false" data-hue="#10a122" style="color:#10a122"></button><button aria-label="Teal" aria-pressed="false" data-hue="#019c7f" style="color:#019c7f"></button><button aria-label="Blue" aria-pressed="false" data-hue="#257de0" style="color:#257de0"></button><button aria-label="Violet" aria-pressed="false" data-hue="#785ee8" style="color:#785ee8"></button><button aria-label="Pink" aria-pressed="false" data-hue="#ce447d" style="color:#ce447d"></button></div>
+      <button class="btn reset"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM4.8 4.8l10.4 10.4"/></svg>Reset icon and colour</button>
+    </div>
+    <div class="tip"><button class="btn open" aria-label="Project settings"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.53 4.44L8.85 2.72L11.15 2.72L11.47 4.44L12.89 5.03L14.33 4.04L15.96 5.67L14.97 7.11L15.56 8.53L17.28 8.85L17.28 11.15L15.56 11.47L14.97 12.89L15.96 14.33L14.33 15.96L12.89 14.97L11.47 15.56L11.15 17.28L8.85 17.28L8.53 15.56L7.11 14.97L5.67 15.96L4.04 14.33L5.03 12.89L4.44 11.47L2.72 11.15L2.72 8.85L4.44 8.53L5.03 7.11L4.04 5.67L5.67 4.04L7.11 5.03z"/><circle cx="10" cy="10" r="2.45"/></svg></button><p>after 400ms, 4px away</p><span role="tooltip">Project settings</span></div>
+  </div>
+  <div class="half night" role="group" aria-label="Night">
+    <button class="btn open" aria-haspopup="menu" aria-expanded="true">Harbour Library <svg class="v" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button>
+    <div class="menu" role="menu"><button role="menuitem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.05 3.05 16.95 7.95 15.8 9.1l-.85-.1-3.1 3.1.1 2.65-1.2 1.2-6.7-6.7 1.2-1.2 2.65.1L11 5.05l-.1-.85zM7.4 12.6l-3.95 3.95"/></svg>Pin<span>P</span></button><button role="menuitem" class="hov"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.64 3.83 4.88 11.59a1.9 1.9 0 0 0-.5.87l-1.06 3.75a.4.4 0 0 0 .49.49l3.75-1.06a1.9 1.9 0 0 0 .87-.5l7.76-7.76a1.88 1.88 0 0 0 0-2.65l-.9-.9a1.88 1.88 0 0 0-2.65 0z"/></svg>Rename<span>R</span></button><button role="menuitem" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></svg>Move to<span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.99 12.5 10l-5 5.01"/></svg></span></button><button role="menuitem" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM2.63 10h14.74M10 2.63c2.1 2 3.15 4.45 3.15 7.37S12.1 15.37 10 17.37c-2.1-2-3.15-4.45-3.15-7.37S7.9 4.63 10 2.63z"/></svg>Publish</button><hr><button role="menuitemradio" aria-checked="true">Newest first<span class="tick"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.3 10.6 3.7 3.95 7.7-9.1"/></svg></span></button><button role="menuitemradio" aria-checked="false">By name</button><hr><button role="menuitem"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></svg>Delete</button></div>
+    <div class="pick" role="dialog" aria-label="Icon and colour">
+      <label class="find"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></svg><input type="search" aria-label="Search icons" placeholder="Search icons"></label>
+      <div class="icons"><button aria-label="stack" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 2.63h6.8M4.6 5.63h10.8"/><rect x="3.63" y="8.63" width="12.74" height="8.74" rx="2"/></svg></button><button aria-label="folder" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></svg></button><button aria-label="code" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.49 6.53 3.02 10l3.47 3.47M13.51 6.53 16.98 10l-3.47 3.47M11.02 3.62 8.98 16.38"/></svg></button><button aria-label="book" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C8.4 4.1 5.9 3.6 2.63 3.63v11.1c3.27-.03 5.77.5 7.37 1.64 1.6-1.14 4.1-1.67 7.37-1.64V3.63C14.1 3.6 11.6 4.1 10 5.2zM10 5.2v11.17"/></svg></button><button aria-label="home" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 9.2 10 3.9l5.9 5.3v5.17a2 2 0 0 1-2 2H6.1a2 2 0 0 1-2-2zM8.1 16.37v-3.9h3.8v3.9"/></svg></button><button aria-label="boat" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.63 12.3h12.74l-1.8 4.07H5.43zM9.4 3.63v8.67M9.4 4.3l4.9 5.6H9.4"/></svg></button><button aria-label="lamp" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></svg></button><button aria-label="people" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.55" cy="6.85" r="2.95"/><path d="M2.63 16.3a4.95 4.95 0 0 1 9.84 0M12.5 4.05a2.95 2.95 0 0 1 0 5.6M14.3 11.75a4.95 4.95 0 0 1 3.07 4.55"/></svg></button><button aria-label="calendar" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.13 4.13h9.74a2 2 0 0 1 2 2v8.74a2 2 0 0 1 -2 2h-9.74a2 2 0 0 1 -2-2v-8.74a2 2 0 0 1 2-2zM3.13 8.2h13.74M6.85 2.5v3.1M13.15 2.5v3.1"/></svg></button><button aria-label="clock" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM10 5.7V10l2.8 1.9"/></svg></button><button aria-label="flag" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.75 17.2V3.6M4.75 4.2c3.1-1.7 5.7 1.6 10.9 0v7.7c-5.2 1.6-7.8-1.7-10.9 0"/></svg></button><button aria-label="star" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.65L12.2 7.52L17.51 8.11L13.57 11.71L14.64 16.94L10 14.3L5.36 16.94L6.43 11.71L2.49 8.11L7.8 7.52z"/></svg></button><button aria-label="heart" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.6C6 13.75 2.75 11.1 2.75 7.65A3.8 3.8 0 0 1 10 5.95a3.8 3.8 0 0 1 7.25 1.7c0 3.45-3.25 6.1-7.25 8.95z"/></svg></button><button aria-label="sun" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.63v1.6M10 15.77v1.6M2.63 10h1.6M15.77 10h1.6M4.79 4.79l1.13 1.13M14.08 14.08l1.13 1.13M4.79 15.21l1.13-1.13M14.08 5.92l1.13-1.13"/></svg></button><button aria-label="moon" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.75 12A7.1 7.1 0 1 1 8 3.25 5.75 5.75 0 0 0 16.75 12z"/></svg></button><button aria-label="cloud" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.95 15.7a3.65 3.65 0 0 1-.45-7.27 4.95 4.95 0 0 1 9.45 1.05 3.15 3.15 0 0 1-.4 6.22z"/></svg></button><button aria-label="key" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.13 13.25a3.62 3.62 0 1 0 7.24 0a3.62 3.62 0 1 0 -7.24 0zM9.31 10.69l7.06-7.06M13.3 6.7l2.3 2.3"/></svg></button><button aria-label="bell" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 13.75c1.25-1.35 1.65-2.75 1.65-5.1a4.25 4.25 0 0 1 8.5 0c0 2.35.4 3.75 1.65 5.1zM8.1 16.35a2 2 0 0 0 3.8 0"/></svg></button><button aria-label="tag" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.35 3.13H4.63a1.5 1.5 0 0 0-1.5 1.5v5.72a1.5 1.5 0 0 0 .44 1.06l5.4 5.4a1.5 1.5 0 0 0 2.12 0l5.72-5.72a1.5 1.5 0 0 0 0-2.12l-5.4-5.4a1.5 1.5 0 0 0-1.06-.44z"/><circle cx="6.85" cy="6.85" r="0.95" fill="currentColor" stroke="none"/></svg></button><button aria-label="gift" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 7h11.6a.8 .8 0 0 1 .8 .8v1.7a.8 .8 0 0 1 -.8 .8h-11.6a.8 .8 0 0 1 -.8-.8v-1.7a.8 .8 0 0 1 .8-.8zM4.65 10.3v4.8a1.75 1.75 0 0 0 1.75 1.75h7.2a1.75 1.75 0 0 0 1.75-1.75v-4.8M10 7v9.85M10 7C8.1 7 6.1 6.45 6.1 4.75A1.7 1.7 0 0 1 7.8 3.05C9.4 3.05 10 5 10 7zc1.9 0 3.9-.55 3.9-2.25a1.7 1.7 0 0 0-1.7-1.7C10.6 3.05 10 5 10 7z"/></svg></button><button aria-label="cup" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 7.9h10.2v5a3.6 3.6 0 0 1-3.6 3.6h-3a3.6 3.6 0 0 1-3.6-3.6zM13.8 9.1h1.1a1.95 1.95 0 0 1 0 3.9h-1.1M7 5.4V3.6M10.4 5.4V3.6"/></svg></button><button aria-label="camera" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 7.45a1.65 1.65 0 0 1 1.65-1.65h1.95l1.25-1.75h5.04l1.25 1.75h1.95a1.65 1.65 0 0 1 1.65 1.65v7.1a1.65 1.65 0 0 1-1.65 1.65H4.28a1.65 1.65 0 0 1-1.65-1.65z"/><circle cx="10" cy="10.75" r="2.85"/></svg></button><button aria-label="place" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.4c3.6-3.4 5.6-6 5.6-8.95a5.6 5.6 0 0 0-11.2 0c0 2.95 2 5.55 5.6 8.95z"/><circle cx="10" cy="8.4" r="2"/></svg></button><button aria-label="bolt" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.3 2.7 4.35 11.45h4.8L8.3 17.3l7.35-9.05h-4.9z"/></svg></button></div>
+      <div class="hues"><button class="none" aria-label="No colour" aria-pressed="false" data-hue="var(--soft)"></button><button aria-label="Grey" aria-pressed="false" data-hue="#797979" style="color:#797979"></button><button aria-label="Red" aria-pressed="true" data-hue="#f0605c" style="color:#dc3c3d"></button><button aria-label="Orange" aria-pressed="false" data-hue="#d25f25" style="color:#d25f25"></button><button aria-label="Ochre" aria-pressed="false" data-hue="#ae7303" style="color:#ae7303"></button><button aria-label="Green" aria-pressed="false" data-hue="#10a122" style="color:#10a122"></button><button aria-label="Teal" aria-pressed="false" data-hue="#2bc6a5" style="color:#019c7f"></button><button aria-label="Blue" aria-pressed="false" data-hue="#6aabf1" style="color:#257de0"></button><button aria-label="Violet" aria-pressed="false" data-hue="#785ee8" style="color:#785ee8"></button><button aria-label="Pink" aria-pressed="false" data-hue="#ce447d" style="color:#ce447d"></button></div>
+      <button class="btn reset"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 10a7.37 7.37 0 1 0 14.74 0a7.37 7.37 0 1 0 -14.74 0zM4.8 4.8l10.4 10.4"/></svg>Reset icon and colour</button>
+    </div>
+    <div class="tip"><button class="btn open" aria-label="Project settings"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.53 4.44L8.85 2.72L11.15 2.72L11.47 4.44L12.89 5.03L14.33 4.04L15.96 5.67L14.97 7.11L15.56 8.53L17.28 8.85L17.28 11.15L15.56 11.47L14.97 12.89L15.96 14.33L14.33 15.96L12.89 14.97L11.47 15.56L11.15 17.28L8.85 17.28L8.53 15.56L7.11 14.97L5.67 15.96L4.04 14.33L5.03 12.89L4.44 11.47L2.72 11.15L2.72 8.85L4.44 8.53L5.03 7.11L4.04 5.67L5.67 4.04L7.11 5.03z"/><circle cx="10" cy="10" r="2.45"/></svg></button><p>after 400ms, 4px away</p><span role="tooltip">Project settings</span></div>
+  </div>
+</template>
+
+<!-- 16 -->
+<template id="form" data-name="Form · over a dimmed page, with one black button, the last" data-w="600" data-x="4304" data-y="1432">
+  <style>
+    :host { display: block; padding: 40px; background: linear-gradient(rgb(0 0 0 / .4) 0 0) #fff; color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    svg { display: block; flex: none; }
+    input, textarea, button { all: unset; box-sizing: border-box; font: inherit; } button { cursor: pointer; }
+    form { padding: 18px 24px 24px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 4px 8px rgb(0 0 0 / .08), 0 12px 28px -2px rgb(0 0 0 / .08); }
+    header { display: flex; align-items: center; justify-content: space-between; margin: 0 -6px 22px 0; font: 580 20px/28px var(--taste-sans); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 9px; border-radius: 8px; font: 435 14px/20px var(--taste-sans); --layer: linear-gradient(rgb(0 0 0 / .05) 0 0); }
+    .ib { width: 28px; padding: 0; } .ib:hover { background-color: rgb(0 0 0 / .1); }
+    .soft { background-color: rgb(0 0 0 / .05); } .soft:hover { background-image: var(--layer); } .soft:active { background-image: var(--layer), var(--layer); }
+    .main { min-width: 64px; background: #191919; color: #fff; } .main:hover { background: #3c3c3c; }
+    .btn:focus-visible, .tile:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; } .soft:focus-visible, .main:focus-visible { box-shadow: inset 0 0 0 1px #fff; }
+    label, .label { display: block; font: 500 14px/14px var(--taste-sans); } .opt { margin-left: 6px; font: 400 13px/14px var(--taste-sans); color: var(--taste-ink-soft); }
+    .f + .f { margin-top: 28px; } .f > label { margin-bottom: 12px; }
+    .in { display: flex; align-items: center; gap: 12px; width: 100%; height: 40px; padding: 0 12px 0 6px; border-radius: 10px; background: rgb(0 0 0 / .05); box-sizing: border-box; font-size: 15px; line-height: 21px; }
+    .in:hover { background: rgb(0 0 0 / .075); } .in:is(:focus-within, :focus-visible, .use) { background: rgb(0 0 0 / .05); box-shadow: 0 0 0 1px var(--taste-accent), 0 0 6px rgb(37 125 224 / .2); }
+    .in input { flex: 1; min-width: 0; } ::placeholder { color: rgb(0 0 0 / .54); opacity: 1; }
+    .tile { width: 28px; height: 28px; border-radius: 4px; display: grid; place-items: center; background: rgb(0 0 0 / .05); color: var(--taste-ink-soft); }
+    textarea.in { display: block; height: 80px; padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 20px; }
+    .box { padding: 14px; border-radius: 12px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
+    .box > div:first-child { display: flex; align-items: center; justify-content: space-between; height: 14px; margin-bottom: 14px; }
+    .drop { display: grid; place-items: center; height: 40px; border: 1px dashed rgb(0 0 0 / .1); border-radius: 8px; box-sizing: border-box; color: var(--taste-ink-soft); }
+    footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 28px; }
+  </style>
+  <form role="group" aria-label="New project">
+    <header>New project<button type="button" class="btn ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></svg></button></header>
+    <div class="f"><label for="n-name">Name</label><div class="in use"><button type="button" class="tile" aria-label="Choose an icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 2.63h6.8M4.6 5.63h10.8"/><rect x="3.63" y="8.63" width="12.74" height="8.74" rx="2"/></svg></button><input id="n-name" placeholder="Harbour Library"></div></div>
+    <div class="f"><label for="n-goal">What do you want to work on?<span class="opt">(optional)</span></label><textarea class="in" id="n-goal" placeholder="Open the reading room before the storm season"></textarea></div>
+    <div class="f box"><div><span class="label">Context<span class="opt">(optional)</span></span><button type="button" class="btn ib" aria-label="Add context"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.15v11.7M4.15 10h11.7"/></svg></button></div><div class="drop">Drop in files or folders, or add them yourself</div></div>
+    <footer><button type="button" class="btn soft">Cancel</button><button type="button" class="btn main">Create project</button></footer>
+  </form>
+</template>
+
+<!-- 17 -->
+<template id="settings" data-name="Settings · a name on the left, its control at the right edge, no lines between them" data-w="960" data-h="752" data-x="2336" data-y="832">
+  <style>
+    :host { display: grid; grid-template: 44px 1fr / 192px 1fr; height: 100%; background: #fff; color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    svg { display: block; flex: none; } p { margin: 0; }
+    input, textarea, button { all: unset; box-sizing: border-box; font: inherit; } button { cursor: pointer; }
+    header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; border-bottom: 1px solid var(--taste-line); font: 520 15px/20px var(--taste-sans); }
+    nav { display: grid; align-content: start; gap: 1px; padding: 16px; border-right: 1px solid var(--taste-line); }
+    nav button { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 8px; border-radius: 8px; font: 435 14px/20px var(--taste-sans); } nav button:hover { background: rgb(0 0 0 / .05); } nav [aria-current] { background: rgb(0 0 0 / .1) !important; }
+    section { padding: 16px; } [hidden] { display: none; }
+    h2 { margin: 0 0 16px; font: 580 15px/20px var(--taste-sans); } h2 + p { margin: -12px 0 16px; color: var(--taste-ink-soft); }
+    h3 { margin: 16px 0 0; font: 580 14px/20px var(--taste-sans); } hr { height: 1px; margin: 16px 0; border: 0; background: rgb(0 0 0 / .1); }
+    .s { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 12px 0; } .s p { margin-top: 4px; color: var(--taste-ink-soft); }
+    .tall { display: grid; justify-content: stretch; gap: 12px; } .tall label { line-height: 14px; } .tall small { justify-self: end; font-size: 13px; line-height: 28px; color: var(--taste-ink-soft); }
+    .in { display: flex; align-items: center; gap: 8px; width: 256px; height: 28px; padding: 0 10px; border-radius: 8px; background: rgb(0 0 0 / .05); box-sizing: border-box; } .in:hover { background: rgb(0 0 0 / .075); }
+    .in:is(:focus-within, :focus-visible) { background: rgb(0 0 0 / .05); box-shadow: 0 0 0 1px var(--taste-accent), 0 0 6px rgb(37 125 224 / .2); }
+    .in input { flex: 1; min-width: 0; } ::placeholder { color: rgb(0 0 0 / .54); opacity: 1; } textarea.in { display: block; width: 100%; height: 96px; padding: 8px 12px; }
+    .tile { width: 22px; height: 22px; margin-left: -7px; border-radius: 5px; display: grid; place-items: center; background: rgb(var(--taste-tint) / .1); color: rgb(var(--taste-tint)); }
+    .sel { padding: 0 8px; font: 435 14px/20px var(--taste-sans); } .sel svg { margin-left: auto; color: var(--taste-ink-soft); } .sel span { font-weight: 400; color: var(--taste-ink-soft); }
+    .q { color: var(--taste-ink-soft); text-decoration: underline 1px rgb(0 0 0 / .24); text-underline-offset: 3px; } .q:hover { text-decoration-color: rgb(0 0 0 / .36); }
+    .switch { width: 36px; height: 20px; flex: none; padding: 2px; border-radius: 99px; background: rgb(0 0 0 / .2); cursor: pointer; transition: background-color 120ms var(--taste-ease); }
+    .switch::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: translate 120ms var(--taste-ease); }
+    .switch:checked { background: var(--taste-accent); } .switch:checked::before { translate: 16px; }
+    .btn { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 28px; padding: 0 9px; border-radius: 8px; font: 435 14px/20px var(--taste-sans); --layer: linear-gradient(rgb(0 0 0 / .05) 0 0); } .btn:not(.ib) > svg { margin-left: -4px; } .btn > .v { margin: 0 -3px 0 0 !important; opacity: .6; }
+    .ib { width: 28px; padding: 0; justify-content: center; } .ib:hover, .plain:hover { background: rgb(0 0 0 / .1); }
+    .soft { background-color: rgb(0 0 0 / .05); } .red { background-color: rgb(220 60 61 / .12); color: #a42528; --layer: linear-gradient(rgb(220 60 61 / .06) 0 0); } .soft:hover, .red:hover { background-image: var(--layer); } .soft:active, .red:active { background-image: var(--layer), var(--layer); }
+    :is(.btn, .switch, nav button, .q, .tile):focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
+    .note { display: grid; grid-template-columns: 20px 1fr; gap: 12px 8px; margin-bottom: 4px; padding: 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); } .note svg { color: var(--taste-ink-soft); } .note .btn { grid-column: 2; justify-self: start; }
+    .top { display: flex; align-items: center; gap: 12px; min-height: 24px; margin-bottom: 16px; } .top h3 { margin: 0 auto 0 0; } .top small { margin-right: auto; font-size: 13px; line-height: 17px; color: var(--taste-ink-soft); }
+    .box { padding: 8px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); } .box .s { align-items: flex-start; margin-bottom: 14px; border-bottom: 1px solid rgb(0 0 0 / .1); } .box .s p { font-size: 13px; line-height: 20px; } .box .s .btn { margin-block: -4px; } .box .top { margin-bottom: 2px; }
+    ul { margin: 0; padding: 0; list-style: none; } li { display: flex; align-items: center; gap: 12px; height: 40px; } li > svg { color: var(--taste-ink-soft); } li .btn { margin-left: auto; }
+    @media (prefers-reduced-motion: reduce) { .switch, .switch::before { transition: none; } }
+  </style>
+  <header>Project settings<button class="btn ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></svg></button></header>
+  <nav aria-label="Settings"><button aria-current="page"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.53 4.44L8.85 2.72L11.15 2.72L11.47 4.44L12.89 5.03L14.33 4.04L15.96 5.67L14.97 7.11L15.56 8.53L17.28 8.85L17.28 11.15L15.56 11.47L14.97 12.89L15.96 14.33L14.33 15.96L12.89 14.97L11.47 15.56L11.15 17.28L8.85 17.28L8.53 15.56L7.11 14.97L5.67 15.96L4.04 14.33L5.03 12.89L4.44 11.47L2.72 11.15L2.72 8.85L4.44 8.53L5.03 7.11L4.04 5.67L5.67 4.04L7.11 5.03z"/><circle cx="10" cy="10" r="2.45"/></svg>General</button><button><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 13.75c1.25-1.35 1.65-2.75 1.65-5.1a4.25 4.25 0 0 1 8.5 0c0 2.35.4 3.75 1.65 5.1zM8.1 16.35a2 2 0 0 0 3.8 0"/></svg>Alerts</button><button><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.95 15.7a3.65 3.65 0 0 1-.45-7.27 4.95 4.95 0 0 1 9.45 1.05 3.15 3.15 0 0 1-.4 6.22z"/></svg>Storage</button></nav>
+  <section>
+    <h2>General</h2>
+    <p>You’re the only one in this project.</p>
+    <div class="s"><span id="g-name">Name and icon</span><div class="in"><button class="tile" aria-label="Change the icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></svg></button><input aria-labelledby="g-name" value="Harbour Library"></div></div>
+    <div class="s tall"><div><label for="g-rules">House rules</label><p>Rules you write, that every new thread reads and follows.</p></div><textarea class="in" id="g-rules" placeholder="Ask before you order anything. Prices in pounds."></textarea><small>0 / 32,768</small></div>
+    <h3>Models</h3>
+    <div class="s"><span>Threads <button class="q">Use default</button></span><button class="in sel" aria-label="Threads: Careful, slow">Careful<span>Slow</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button></div>
+    <hr>
+    <div class="s"><label for="g-1">Carry on by itself when the daily limit resets</label><input class="switch" id="g-1" type="checkbox" role="switch" checked></div>
+    <div class="s"><label for="g-2">Let this project and other projects write to each other</label><input class="switch" id="g-2" type="checkbox" role="switch"></div>
+    <div class="s"><span>Archive project</span><button class="btn soft"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.03 3.5h11.94a.9 .9 0 0 1 .9 .9v1.9a.9 .9 0 0 1 -.9 .9h-11.94a.9 .9 0 0 1 -.9-.9v-1.9a.9 .9 0 0 1 .9-.9zM4.3 7.2v7.55a1.75 1.75 0 0 0 1.75 1.75h7.9a1.75 1.75 0 0 0 1.75-1.75V7.2M8.1 10.4h3.8"/></svg>Archive</button></div>
+    <h3 style="margin-top:12px;font-weight:500">Danger zone</h3>
+    <div class="s"><div>Delete project<p>Remove this project and all of its threads. This can’t be undone.</p></div><button class="btn red"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></svg>Delete</button></div>
+  </section>
+  <section hidden>
+    <h2>Alerts</h2>
+    <div class="note"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 13.75c1.25-1.35 1.65-2.75 1.65-5.1a4.25 4.25 0 0 1 8.5 0c0 2.35.4 3.75 1.65 5.1zM8.1 16.35a2 2 0 0 0 3.8 0"/></svg>This browser does not show alerts from Fernhill yet.<button class="btn soft">Open browser settings</button></div>
+    <div class="s"><label for="a-1">Tell me about this project</label><input class="switch" id="a-1" type="checkbox" role="switch" checked></div>
+    <div class="s"><label for="a-2">Coordinator</label><input class="switch" id="a-2" type="checkbox" role="switch" checked></div>
+    <div class="s"><span>Threads</span><button class="btn soft" aria-label="Threads: when they need me">When they need me <svg class="v" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button></div>
+  </section>
+  <section hidden>
+    <h2>Storage</h2>
+    <div class="top"><h3>Shared drive</h3><button class="btn soft">Harbour office <svg class="v" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="btn soft">Edit</button></div>
+    <div class="box">
+      <div class="s"><div>Who can open it<p>A change here counts for every project on this drive.</p></div><button class="btn soft">Library staff only</button></div>
+      <div class="top"><small>Folders in every thread</small><button class="btn plain"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.15v11.7M4.15 10h11.7"/></svg>Add</button></div>
+      <ul><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></svg>floor-plans<button class="btn ib" aria-label="Remove floor-plans"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></svg></button></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></svg>repairs<button class="btn ib" aria-label="Remove repairs"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></svg></button></li><li><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></svg>opening-week<button class="btn ib" aria-label="Remove opening-week"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></svg></button></li></ul>
+    </div>
+  </section>
+</template>
+
+<!-- 18 -->
+<template id="usage" data-name="Usage · counts at 36px, four colours in one fixed order, a table without upright lines" data-w="768" data-x="4304" data-y="2120">
+  <style>
+    :host { display: block; background: #fff; color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    .in { padding: 16px 16px 24px; }
+    svg { display: block; } a { color: inherit; text-decoration: underline 1px rgb(0 0 0 / .36); text-underline-offset: 3px; } a:hover { text-decoration-color: currentColor; } a:focus-visible, button:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
+    h2 { margin: 0 0 16px; font: 580 15px/20px var(--taste-sans); }
+    .top { display: flex; align-items: center; justify-content: space-between; min-height: 24px; margin-bottom: 16px; } .top button { all: unset; cursor: pointer; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; } .top button:hover { background: rgb(0 0 0 / .1); }
+    .n { display: flex; gap: 40px; margin: 0 0 36px; } .n div { display: flex; flex-direction: column-reverse; } dt { color: var(--taste-ink-soft); } dd { margin: 0; font: 435 36px/45px var(--taste-sans); } .up { color: #006c10; } .cut { color: #a42528; }
+    .bar { display: flex; gap: 1px; height: 8px; border-radius: 4px; overflow: hidden; } .bar i { flex: var(--n) 0 2px; border-radius: 2px; background: var(--c); }
+    ul { display: flex; gap: 28px; margin: 16px 0 36px; padding: 0; list-style: none; font-size: 13px; line-height: 17px; color: var(--taste-ink-soft); } li { display: flex; align-items: center; gap: 8px; } li::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); } b { font-weight: 400; color: var(--taste-ink); }
+    table { width: 100%; border-collapse: collapse; } th { padding: 0 12px 8px 0; text-align: left; font: 400 13px/17px var(--taste-sans); color: var(--taste-ink-soft); } th:first-child { font: 400 14px/20px var(--taste-sans); color: var(--taste-ink); }
+    td { height: 44px; box-sizing: border-box; padding: 6px 12px 6px 0; } tr { border-bottom: 1px solid rgb(0 0 0 / .08); } td:nth-child(2) { color: var(--taste-ink-soft); } :is(th, td):nth-child(n + 3) { padding: 6px 0 6px 12px; text-align: right; font-variant-numeric: tabular-nums; } th:nth-child(n + 3) { padding: 0 0 8px 12px; }
+  </style>
+  <div class="in">
+    <h2>Usage</h2>
+    <div class="top">Activity<button aria-label="Copy"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.53 3.28h7.2a1.25 1.25 0 0 1 1.25 1.25v7.2a1.25 1.25 0 0 1 -1.25 1.25h-7.2a1.25 1.25 0 0 1 -1.25-1.25v-7.2a1.25 1.25 0 0 1 1.25-1.25zM12.98 7.03h2.5a1.25 1.25 0 0 1 1.25 1.25v7.2a1.25 1.25 0 0 1-1.25 1.25h-7.2a1.25 1.25 0 0 1-1.25-1.25v-2.5"/></svg></button></div>
+    <dl class="n"><div><dt>Threads done</dt><dd>10</dd></div><div><dt>Pull requests</dt><dd>7</dd></div><div><dt>Lines changed</dt><dd><span class="up">+1.2K</span> <span class="cut">−380</span></dd></div><div><dt>Artifacts</dt><dd>11</dd></div></dl>
+    <div class="top">Tokens<span>84.2M</span></div>
+    <div class="bar" role="img" aria-label="Input 1.9, output 2.6, cache write 9.1 and cache read 70.6 million"><i style="--n:1.9;--c:#257de0"></i><i style="--n:2.6;--c:#f47230"></i><i style="--n:9.1;--c:#00b894"></i><i style="--n:70.6;--c:#f2a600"></i></div>
+    <ul><li style="--c:#257de0">Input <b>1.9M</b></li><li style="--c:#f47230">Output <b>2.6M</b></li><li style="--c:#00b894">Cache write <b>9.1M</b></li><li style="--c:#f2a600">Cache read <b>70.6M</b></li></ul>
+    <table>
+      <tr><th>Threads</th><th>Made</th><th>Tokens</th><th>Share</th></tr>
+      <tr><td><a href="#usage">Choose the reading-room lamps</a></td><td>1 artifact</td><td>21.4M</td><td>25%</td></tr>
+      <tr><td><a href="#usage">Count the books to repair</a></td><td>1 pull request · 1 artifact</td><td>18.9M</td><td>22%</td></tr>
+      <tr><td><a href="#usage">Draft the opening-week programme</a></td><td>1 pull request · 2 files</td><td>12.6M</td><td>15%</td></tr>
+      <tr><td><a href="#usage">Measure the shelving walls</a></td><td>2 artifacts</td><td>8.7M</td><td>10%</td></tr>
+    </table>
+  </div>
+</template>
+
+<!-- 19 -->
+<template id="projects" data-name="Page · a serif title, cards without lines, names with a faint one" data-w="1024" data-x="2336" data-y="1712">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    section { padding: 32px; } section + section { padding-top: 12px; }
+    svg { display: block; flex: none; } button { all: unset; box-sizing: border-box; cursor: pointer; }
+    header { display: flex; align-items: center; gap: 4px; min-height: 32px; margin-bottom: 52px; } h2 { margin: 0 auto 0 0; font: 500 24px/32px var(--taste-serif); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 0 9px; border-radius: 8px; font: 435 14px/20px var(--taste-sans); } .btn:hover { background: rgb(0 0 0 / .1); } .btn > .v { margin-right: -3px; opacity: .6; }
+    .ib { width: 28px; padding: 0; } .main, .main:hover { min-width: 64px; margin-left: 8px; background: #191919; color: #fff; } .main:hover { background: #3c3c3c; }
+    .btn:focus-visible, .tab:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { position: relative; display: flex; align-items: center; gap: 12px; height: 64px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; background: rgb(0 0 0 / .03); } .card:hover, .card.hov { background: rgb(0 0 0 / .055); }
+    .tile { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, currentColor 10%, transparent); }
+    .card a { flex: 1; min-width: 0; color: inherit; font-weight: 435; text-decoration: none; } .card a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } .card a:focus-visible { outline: none; } .card a:focus-visible::after { outline: 1px solid var(--taste-accent); }
+    small { display: block; margin-top: 2px; font: 400 13px/17px var(--taste-sans); color: var(--taste-ink-soft); }
+    .card .btn { position: relative; z-index: 1; opacity: 0; transition: opacity 120ms var(--taste-ease); } .card .btn + .btn { margin-left: -12px; } .card:is(:hover, :focus-within, .hov) .btn, .card [aria-pressed=true] { opacity: 1; } .card [aria-pressed=true] { background: rgb(0 0 0 / .1); } .card [aria-pressed=true] svg { fill: currentColor; }
+    .find { display: flex; align-items: center; gap: 6px; width: 240px; height: 28px; padding: 0 8px; box-sizing: border-box; border-radius: 8px; background: rgb(0 0 0 / .05); } .find:hover { background: rgb(0 0 0 / .075); } .find:focus-within { box-shadow: 0 0 0 1px var(--taste-accent), 0 0 6px rgb(37 125 224 / .2); } .find svg { color: var(--taste-ink-soft); }
+    .find input { all: unset; flex: 1; min-width: 0; } .find input::placeholder { color: rgb(0 0 0 / .54); opacity: 1; } kbd { min-width: 18px; box-sizing: border-box; padding: 0 3px; border: 1px solid rgb(107 107 107 / .18); border-radius: 4px; color: #6b6b6b; font: 400 12px/16px var(--taste-sans); text-align: center; } kbd + kbd { margin-left: -2px; }
+    .bar { display: flex; align-items: center; gap: 8px; margin: -40px 0 48px -12px; } .tab { position: relative; height: 28px; padding: 0 12px; font: 435 14px/28px var(--taste-sans); } .tab + .tab { margin-left: -6px; } .tab::after { content: ""; position: absolute; inset: auto 12px 0; height: 1.5px; } .tab:hover::after { background: rgb(0 0 0 / .2); } .tab[aria-selected=true]::after { background: var(--taste-ink); } .sp { margin-left: auto; }
+    .name { display: grid; align-content: center; min-height: 66px; box-sizing: border-box; margin: 0 -12px; padding: 8px 12px; border-bottom: 1px solid rgb(0 0 0 / .05); color: inherit; font-weight: 435; text-decoration: none; } .name:hover, .name.hov { border-color: transparent; border-radius: 16px; background: rgb(0 0 0 / .05); } .name:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: -1px; border-radius: 16px; }
+    @media (prefers-reduced-motion: reduce) { .card .btn { transition: none; } }
+  </style>
+  <section>
+    <header><h2>Projects</h2><button class="btn ib" aria-label="Search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></svg></button><button class="btn ib" aria-label="Sort"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 16.1V4.15M3.3 7.15l3-3 3 3M13.7 3.9v11.95M10.7 12.85l3 3 3-3"/></svg></button><button class="btn main">New project</button></header>
+    <div class="cards">
+      <div class="card"><span class="tile" style="color:rgb(var(--taste-tint))"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></svg></span><a href="#projects">Harbour Library<small>just now</small></a><button class="btn ib" aria-label="More about Harbour Library"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.31 10h.01M10 10h.01M14.69 10h.01" stroke-width="3.12"/></svg></button><button class="btn ib" aria-label="Pin Harbour Library" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.05 3.05 16.95 7.95 15.8 9.1l-.85-.1-3.1 3.1.1 2.65-1.2 1.2-6.7-6.7 1.2-1.2 2.65.1L11 5.05l-.1-.85zM7.4 12.6l-3.95 3.95"/></svg></button></div>
+      <div class="card hov"><span class="tile" style="color:#dc3c3d"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.63 12.3h12.74l-1.8 4.07H5.43zM9.4 3.63v8.67M9.4 4.3l4.9 5.6H9.4"/></svg></span><a href="#projects">Ferry timetable<small>53 minutes ago</small></a><button class="btn ib" aria-label="More about Ferry timetable"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.31 10h.01M10 10h.01M14.69 10h.01" stroke-width="3.12"/></svg></button><button class="btn ib" aria-label="Pin Ferry timetable" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.05 3.05 16.95 7.95 15.8 9.1l-.85-.1-3.1 3.1.1 2.65-1.2 1.2-6.7-6.7 1.2-1.2 2.65.1L11 5.05l-.1-.85zM7.4 12.6l-3.95 3.95"/></svg></button></div>
+      <div class="card"><span class="tile" style="color:#257de0"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.1 9.2 10 3.9l5.9 5.3v5.17a2 2 0 0 1-2 2H6.1a2 2 0 0 1-2-2zM8.1 16.37v-3.9h3.8v3.9"/></svg></span><a href="#projects">House repairs<small>Dec 7</small></a><button class="btn ib" aria-label="More about House repairs"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.31 10h.01M10 10h.01M14.69 10h.01" stroke-width="3.12"/></svg></button><button class="btn ib" aria-label="Pin House repairs" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.05 3.05 16.95 7.95 15.8 9.1l-.85-.1-3.1 3.1.1 2.65-1.2 1.2-6.7-6.7 1.2-1.2 2.65.1L11 5.05l-.1-.85zM7.4 12.6l-3.95 3.95"/></svg></button></div>
+    </div>
+  </section>
+  <section>
+    <header><h2>Library</h2><label class="find"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></svg><input type="search" aria-label="Search the library" placeholder="Search"><kbd>Ctrl</kbd><kbd>F</kbd></label></header>
+    <div class="bar" role="tablist" aria-label="Library"><button class="tab" role="tab" aria-selected="false">Recents</button><button class="tab" role="tab" aria-selected="false">Artifacts</button><button class="tab" role="tab" aria-selected="true">Chats</button><button class="btn sp">Type <svg class="v" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="btn">Active <svg class="v" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.99 7.5 10 12.5l5.01-5"/></svg></button><button class="btn main" style="margin-left:0">New</button></div>
+    <a class="name" href="#projects">Tide table for March<small>Updated Dec 11</small></a>
+    <a class="name hov" href="#projects">Bread for forty people<small>Updated Dec 2</small></a>
+    <a class="name" href="#projects">What to plant under the pear tree<small>Updated Nov 28</small></a>
+  </section>
+</template>
+
+<!-- 20 -->
+<template id="states" data-name="Nothing to show · still loading, still empty, nothing found, and a message" data-w="640" data-x="1580" data-y="2008">
+  <style>
+    :host { display: block; position: relative; overflow: hidden; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
+    svg { display: block; } button { all: unset; box-sizing: border-box; cursor: pointer; } button:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
+    .load { padding: 28px; } header { display: flex; align-items: center; gap: 4px; height: 32px; margin-bottom: 52px; } h2 { margin: 0 auto 0 0; font: 500 24px/32px var(--taste-serif); }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .card { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 16px; border-radius: 12px; background: rgb(0 0 0 / .03); } .card div { display: grid; gap: 7px; }
+    /* a shape stands where the real thing will be, at its size; the shapes breathe one after the other */
+    i { display: block; border-radius: 8px; background: rgb(0 0 0 / .05); animation: breathe 2s ease-in-out calc(var(--i) * 90ms) infinite; } @keyframes breathe { 50% { opacity: .6; } }
+    .empty { display: grid; justify-items: center; margin: 0 28px; padding: 40px 100px 44px; border: solid rgb(0 0 0 / .1); border-width: 1px 0; color: var(--taste-ink-soft); text-align: center; } .empty svg { width: 24px; height: 24px; margin-bottom: 16px; } h3 { margin: 0 0 4px; font: 500 14px/20px var(--taste-sans); color: var(--taste-ink); } p { margin: 0; }
+    .empty div { display: flex; gap: 12px; margin-top: 16px; } .soft { height: 28px; padding: 0 9px; border-radius: 8px; background-color: rgb(0 0 0 / .05); font: 435 14px/28px var(--taste-sans); color: var(--taste-ink); } .soft:hover { background-image: linear-gradient(rgb(0 0 0 / .05) 0 0); }
+    .no { margin: 0; padding: 56px 28px 124px; font-weight: 500; text-align: center; }
+    .msg { position: absolute; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 8px 24px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .08); }
+    .msg button { height: 24px; padding: 0 8px; border-radius: 6px; font: 435 13px/24px var(--taste-sans); } .msg button:hover { background: rgb(0 0 0 / .1); } [hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) { i { animation: none; } }
+  </style>
+  <div class="load" role="img" aria-label="A page of projects while it loads">
+    <header><h2>Projects</h2><i style="--i:0;width:28px;height:28px"></i><i style="--i:1;width:28px;height:28px"></i><i style="--i:2;width:99px;height:28px"></i></header>
+    <div class="cards">
+      <div class="card"><i style="--i:0;width:32px;height:32px"></i><div><i style="--i:1;width:159px;height:14px"></i><i style="--i:2;width:80px;height:13px"></i></div></div>
+      <div class="card"><i style="--i:3;width:32px;height:32px"></i><div><i style="--i:4;width:132px;height:14px"></i><i style="--i:5;width:80px;height:13px"></i></div></div>
+      <div class="card"><i style="--i:6;width:32px;height:32px"></i><div><i style="--i:7;width:148px;height:14px"></i><i style="--i:8;width:80px;height:13px"></i></div></div>
+      <div class="card"><i style="--i:9;width:32px;height:32px"></i><div><i style="--i:10;width:112px;height:14px"></i><i style="--i:11;width:80px;height:13px"></i></div></div>
+    </div>
+  </div>
+  <div class="empty"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 12.47A4.97 4.97 0 1 1 12.47 8.6M10.6 8.6h4.77a2 2 0 0 1 2 2v4.77a2 2 0 0 1 -2 2h-4.77a2 2 0 0 1 -2-2v-4.77a2 2 0 0 1 2-2z"/></svg><h3>Nothing here yet</h3><p>Pin an artifact to see it here, or ask for one, like an opening plan, a checklist or a weekly digest.</p><div><button class="soft pin">Pin artifact</button><button class="soft">Ask for one</button></div></div>
+  <p class="no">No project has “lighthouse” in its name</p>
+  <div class="msg" role="status"><span>Opening plan is pinned</span><button>Undo</button></div>
+</template>
+
+<!-- 21 -->
+<template id="picks" data-name="Card in a chat · only when there is something to pick; then it shrinks to the answer" data-w="640" data-x="3456" data-y="1408">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 15px/21px var(--taste-sans); }
+    .in { padding: 28px; } p { margin: 0; } svg { display: block; flex: none; } button { all: unset; box-sizing: border-box; cursor: pointer; } button:focus-visible { outline: 1px solid var(--taste-accent); outline-offset: 0; }
+    .ask { margin: 28px 0; padding: 16px; border-radius: 14px; background: rgb(0 0 0 / .03); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); font-size: 14px; line-height: 20px; }
+    .row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; margin-top: 12px; padding: 6px; box-sizing: border-box; border-radius: 10px; background-color: rgb(0 0 0 / .05); } .row + .row { margin-top: 4px; } button.row:hover { background-image: linear-gradient(rgb(0 0 0 / .05) 0 0); }
+    .row b { flex: none; width: 24px; border-radius: 4px; background: rgb(0 0 0 / .1); font: 400 13px/24px var(--taste-sans); text-align: center; } .row svg { margin: 0 4px 0 auto; color: var(--taste-ink-soft); } .row small { margin-left: auto; padding-right: 6px; }
+    small { font: 400 13px/17px var(--taste-sans); color: var(--taste-ink-soft); } [hidden] { display: none; }
+    .offer { margin-top: 12px; border-radius: 12px; box-shadow: 0 0 0 1px rgb(0 0 0 / .1), 0 1px 2px rgb(0 0 0 / .06), 0 2px 8px rgb(0 0 0 / .08); font-size: 14px; line-height: 20px; }
+    .offer > small { display: block; padding: 12px 16px 9px; } .line { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 57px; padding: 0 16px; } .line:hover { background: rgb(0 0 0 / .03); } .line svg { color: var(--taste-ink-soft); } .line strong, .line small { display: block; } .line strong { font-weight: 435; }
+    .go { height: 40px; margin: 10px 16px 16px; padding: 0 16px; border-radius: 10px; background-color: rgb(0 0 0 / .05); font: 435 15px/40px var(--taste-sans); } .go:hover { background-image: linear-gradient(rgb(0 0 0 / .05) 0 0); }
+  </style>
+  <div class="in">
+    <p><b style="font-weight:600">I would take the oak stand.</b> Its light reaches both sides of a table, so four are enough.</p>
+    <div class="ask">Which delivery suits you?<div class="row"><b>B</b>All four in one go, on January 12<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.3 10.6 3.7 3.95 7.7-9.1"/></svg></div></div>
+    <p>One more, before I order them:</p>
+    <div class="ask open">Which plugs do the tables have?<button class="row"><b>A</b><span>In the floor, under each table</span><small>Recommended</small></button><button class="row"><b>B</b><span>On the wall, behind the shelves</span></button><button class="row"><b>C</b><span>I will look tomorrow</span></button><div class="row done" hidden><b></b><span></span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.3 10.6 3.7 3.95 7.7-9.1"/></svg></div></div>
+    <p>A few things I could pick up now:</p>
+    <div class="offer"><small>Suggested threads</small><button class="line"><span><strong>Move the sockets under the tables</strong><small>Two of the four tables have none within reach.</small></span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 5v4.4a2 2 0 0 1-2 2H3.9M7.2 8.1l-3.3 3.3 3.3 3.3"/></svg></button><button class="line"><span><strong>Ask the harbour office about the sign</strong><small>Anything wider than a metre needs their yes.</small></span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 5v4.4a2 2 0 0 1-2 2H3.9M7.2 8.1l-3.3 3.3 3.3 3.3"/></svg></button><button class="go">Start 2 threads</button></div>
+  </div>
+</template>
+
+<!-- 22 -->
+<template id="reply" data-name="Long reply · the answer first, then two sizes of heading, a table, a quote and code" data-w="752" data-x="3456" data-y="624">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 15px/21px var(--taste-sans); }
+    .in { display: flow-root; padding: 28px; } .in > :first-child { margin-top: 0; }
+    p { margin: 11px 0 0; } b, th { font-weight: 600; }
+    h2 { margin: 28px 0 0; font: 600 17px/24px var(--taste-sans); } h2 + * { margin-top: 8px; } h3 { margin: 22px 0 0; font: 600 15px/21px var(--taste-sans); } h3 + * { margin-top: 7.5px; }
+    table { margin: 15px 0; border-collapse: collapse; } :is(th, td) { padding: 8px 23px 8px 0; border-bottom: 1px solid rgb(0 0 0 / .1); text-align: left; }
+    ul { margin: 11px 0 22px; padding-left: 30px; } li { padding-left: 7.5px; } li + li { margin-top: 4px; }
+    blockquote { margin: 11px 0 0 7.5px; padding-left: 15px; border-left: 4px solid rgb(0 0 0 / .1); color: var(--taste-ink-soft); }
+    pre { margin: 11px 0 0; padding: 14px; border: 1px solid rgb(0 0 0 / .2); border-radius: 12px; background: rgb(0 0 0 / .05); font: 400 13px/21px var(--taste-mono); }
+    hr { height: 1px; margin: 22px 0; border: 0; background: rgb(0 0 0 / .1); }
+  </style>
+  <div class="in">
+    <p><b>I would take the oak stand.</b> Its light reaches both sides of a table, so four are enough. The brass one is cheaper, but you need six.</p>
+    <table><tr><th>Lamp</th><th>Light</th><th>Price each</th><th>Needed</th></tr><tr><td>Oak stand</td><td>Warm, wide pool</td><td>£112</td><td>4</td></tr><tr><td>Brass, green shade</td><td>Warm, narrow pool</td><td>£84</td><td>6</td></tr></table>
+    <h2>Before you order</h2>
+    <p>The shop holds the price until Friday. Two things could still change it:</p>
+    <ul><li>Two tables have no socket within reach.</li><li>The insurer wants bulbs that stay cool. Its letter says:</li></ul>
+    <blockquote>No lamp near paper may run hotter than 60 degrees.</blockquote>
+    <h3>The order</h3>
+    <p>I wrote it so that you can paste it into the shop’s form:</p>
+    <pre>oak-stand   x4   warm white, cool bulb
+flex        x2   3 m, brown
+deliver     January 12, before noon</pre>
+    <hr>
+    <p>Shall I send it?</p>
+  </div>
+</template>
+
+<!-- 23 -->
+<template id="application" data-name="Application · a day schedule, which Claude has no page for" data-w="480" data-x="2336" data-y="2496">
   <style>
     :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 14px/20px var(--taste-sans); }
     svg { display: block; flex: none; }
@@ -743,6 +1153,51 @@ By eye:   the floating button under a pointer, and the send arrow while typing. 
     }, 100)
     btn.addEventListener('click', () => { paused = !paused; root.querySelector('.in').classList.toggle('paused', paused); btn.textContent = paused ? 'Play' : 'Pause' })
     return () => clearInterval(id)
+  })
+
+  // The picker works: a swatch colours every icon, one icon stays chosen, and the field keeps the icons whose name fits.
+  taste.setup('menus', (root) => {
+    for (const half of root.querySelectorAll('.half')) {
+      const icons = [...half.querySelectorAll('.icons button')], hues = [...half.querySelectorAll('.hues button')]
+      const choose = (all, one) => all.forEach((button) => button.setAttribute('aria-pressed', button === one))
+      const paint = (hue) => { choose(hues, hue); half.style.setProperty('--hue', hue.dataset.hue) }
+      icons.forEach((icon) => icon.addEventListener('click', () => choose(icons, icon)))
+      hues.forEach((hue) => hue.addEventListener('click', () => paint(hue)))
+      half.querySelector('.reset').addEventListener('click', () => { choose(icons, icons[0]); paint(hues[0]) })
+      half.querySelector('.find input').addEventListener('input', (e) => {
+        const word = e.target.value.trim().toLowerCase()
+        icons.forEach((icon) => { icon.hidden = !icon.getAttribute('aria-label').includes(word) })
+      })
+    }
+  })
+
+  // The list on the left opens a part.
+  taste.setup('settings', (root) => {
+    const names = [...root.querySelectorAll('nav button')], parts = [...root.querySelectorAll('section')]
+    names.forEach((name, at) => name.addEventListener('click', () => {
+      names.forEach((other) => other.removeAttribute('aria-current'))
+      name.setAttribute('aria-current', 'page')
+      parts.forEach((part, n) => { part.hidden = n !== at })
+    }))
+  })
+
+  // "Pin artifact" brings the message up from the bottom in 200ms. "Undo" sends it away, shrinking to 85%.
+  taste.setup('states', (root) => {
+    const message = root.querySelector('.msg'), still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const move = (frames) => message.animate(frames, { duration: still ? 0 : 200, easing: 'cubic-bezier(.165, .84, .44, 1)' }).finished.catch(() => {})
+    root.querySelector('.pin').addEventListener('click', () => { message.hidden = false; move([{ opacity: 0, translate: '0 100%' }, { opacity: 1, translate: '0 0' }]) })
+    message.querySelector('button').addEventListener('click', () => move([{ opacity: 1, scale: 1 }, { opacity: 0, scale: .85 }]).then(() => { message.hidden = true }))
+  })
+
+  // A pick puts the other answers away and leaves the question with its answer.
+  taste.setup('picks', (root) => {
+    const answers = [...root.querySelectorAll('.open button')], done = root.querySelector('.open .done')
+    answers.forEach((answer) => answer.addEventListener('click', () => {
+      done.children[0].textContent = answer.children[0].textContent
+      done.children[1].textContent = answer.children[1].textContent
+      answers.forEach((other) => { other.hidden = true })
+      done.hidden = false
+    }))
   })
 </script>
 </body>

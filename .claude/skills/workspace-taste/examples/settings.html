@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
+<!-- Settings with four parts: general, alerts, storage, usage. Look at: the list of parts has no headings, only wider gaps; a row is a label on the left and its control at the right edge; only a setting that needs it has a second line; a short choice is a button as wide as its words; the red button comes last. In usage, numbers are 36px with a small grey name under them, and a table has thin lines between rows only. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Public+Sans:wght@400..600&family=Source+Serif+4:wght@500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ws {
+    main { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: 100vh; padding: 24px 16px; }
+    #s-rules { height: 96px; }
+    #s-rules + .meta { justify-self: end; line-height: 28px; }
+    .is-danger-zone { margin-top: 12px; font-weight: 500; }
+    .box .part-head { margin-bottom: 2px; }
+    .held { margin: 0; padding: 0; list-style: none; }
+    .held li { display: flex; align-items: center; gap: 12px; height: 40px; }
+    .held .icon.is-small { color: var(--ink-soft); }
+    .held .btn { margin-left: auto; }
+    .wide { margin-top: 36px; overflow-x: auto; }
+    .more-rows { margin: 13px 0 0 -9px; }
+    .note { margin-top: 12px; color: var(--ink-soft); font: 400 12px/17px var(--sans); }
+  }
+</style>
+</head>
+<body class="ws">
+<div class="scrim"></div>
+<main>
+  <div class="settings" role="dialog" aria-modal="true" aria-label="Project settings">
+    <div class="settings-head">Project settings<button class="btn is-icon" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#ws-close"/></svg></button></div>
+    <nav class="settings-nav" aria-label="Settings">
+      <button data-part="general" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#ws-gear"/></svg>General</button>
+      <button data-part="alerts"><svg class="icon" aria-hidden="true"><use href="#ws-bell"/></svg>Alerts</button>
+      <button data-part="storage"><svg class="icon" aria-hidden="true"><use href="#ws-cloud"/></svg>Storage</button>
+      <button data-part="usage" class="is-apart"><svg class="icon" aria-hidden="true"><use href="#ws-chart"/></svg>Usage</button>
+    </nav>
+
+    <section class="settings-body" id="part-general">
+      <h2>General</h2>
+      <p>You’re the only one in this project.</p>
+      <div class="setting"><span id="s-name">Name and icon</span><div class="input"><button class="tile" aria-label="Change the icon"><svg class="icon is-small" aria-hidden="true"><use href="#ws-lamp"/></svg></button><input aria-labelledby="s-name" value="Harbour Library"></div></div>
+      <div class="setting is-tall"><div><label for="s-rules">House rules</label><p>Rules you write, that every new thread reads and follows.</p></div><textarea class="input" id="s-rules" placeholder="Ask before you order anything. Prices in pounds."></textarea><span class="meta">0 / 32,768</span></div>
+      <h3>Models</h3>
+      <div class="setting"><span>Coordinator <button class="quiet-link">Use default</button></span><button class="input is-select" aria-haspopup="listbox" aria-label="Coordinator: Careful">Careful<svg class="icon is-small" aria-hidden="true"><use href="#ws-down"/></svg></button></div>
+      <div class="setting"><span>Threads <button class="quiet-link">Use default</button></span><button class="input is-select" aria-haspopup="listbox" aria-label="Threads: Careful, slow">Careful<span class="soft">Slow</span><svg class="icon is-small" aria-hidden="true"><use href="#ws-down"/></svg></button></div>
+      <hr>
+      <label class="setting">Carry on by itself when the daily limit resets<input class="switch" type="checkbox" role="switch" checked></label>
+      <label class="setting">Let this project and other projects write to each other<input class="switch" type="checkbox" role="switch"></label>
+      <div class="setting"><span>Archive project</span><button class="btn is-soft"><svg class="icon" aria-hidden="true"><use href="#ws-archive"/></svg>Archive</button></div>
+      <h3 class="is-danger-zone">Danger zone</h3>
+      <div class="setting"><div>Delete project<p>Remove this project and all of its threads. This can’t be undone.</p></div><button class="btn is-danger"><svg class="icon" aria-hidden="true"><use href="#ws-trash"/></svg>Delete</button></div>
+    </section>
+
+    <section class="settings-body" id="part-alerts" hidden>
+      <h2>Alerts</h2>
+      <div class="banner" role="status"><svg class="icon" aria-hidden="true"><use href="#ws-bell"/></svg>This browser does not show alerts from Fernhill yet.<button class="btn is-soft">Open browser settings</button></div>
+      <label class="setting">Tell me about this project<input class="switch" type="checkbox" role="switch" checked></label>
+      <label class="setting">Coordinator<input class="switch" type="checkbox" role="switch" checked></label>
+      <div class="setting"><span>Threads</span><button class="btn is-soft" aria-haspopup="menu" aria-label="Threads: when they need me">When they need me <svg class="icon is-small" aria-hidden="true"><use href="#ws-down"/></svg></button></div>
+    </section>
+
+    <section class="settings-body" id="part-storage" hidden>
+      <h2>Storage</h2>
+      <div class="part-head"><h3>Shared drive</h3><button class="btn is-soft push">Harbour office <svg class="icon is-small" aria-hidden="true"><use href="#ws-down"/></svg></button><button class="btn is-soft">Edit</button></div>
+      <div class="box">
+        <div class="setting"><div>Who can open it<p class="meta">A change here counts for every project on this drive.</p></div><button class="btn is-soft">Library staff only</button></div>
+        <div class="part-head"><span class="meta">Folders in every thread</span><button class="btn push"><svg class="icon" aria-hidden="true"><use href="#ws-plus"/></svg>Add</button></div>
+        <ul class="held"><li><svg class="icon is-small" aria-hidden="true"><use href="#ws-folder"/></svg>floor-plans<button class="btn is-icon" aria-label="Remove floor-plans"><svg class="icon" aria-hidden="true"><use href="#ws-close"/></svg></button></li><li><svg class="icon is-small" aria-hidden="true"><use href="#ws-folder"/></svg>repairs<button class="btn is-icon" aria-label="Remove repairs"><svg class="icon" aria-hidden="true"><use href="#ws-close"/></svg></button></li><li><svg class="icon is-small" aria-hidden="true"><use href="#ws-folder"/></svg>opening-week<button class="btn is-icon" aria-label="Remove opening-week"><svg class="icon" aria-hidden="true"><use href="#ws-close"/></svg></button></li></ul>
+      </div>
+    </section>
+
+    <section class="settings-body" id="part-usage" hidden>
+      <h2>Usage</h2>
+      <div class="part-head">Activity<button class="btn is-icon push" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#ws-copy"/></svg></button></div>
+      <dl class="numbers"><div><dt>Threads done</dt><dd>10</dd></div><div><dt>Pull requests</dt><dd>7</dd></div><div><dt>Lines changed</dt><dd><span class="is-added">+1.2K</span> <span class="is-removed">−380</span></dd></div><div><dt>Artifacts</dt><dd>11</dd></div></dl>
+      <div class="part-head">Tokens<span class="push">84.2M</span></div>
+      <div class="parts" role="img" aria-label="Input 1.9, output 2.6, cache write 9.1 and cache read 70.6 million"><i style="--n: 1.9"></i><i style="--n: 2.6"></i><i style="--n: 9.1"></i><i style="--n: 70.6"></i></div>
+      <ul class="legend"><li>Input <b>1.9M</b></li><li>Output <b>2.6M</b></li><li>Cache write <b>9.1M</b></li><li>Cache read <b>70.6M</b></li></ul>
+      <div class="wide"><table class="data-table">
+        <tr><th>Threads</th><th>Made</th><th class="num">Tokens</th><th class="num">Share</th></tr>
+        <tr><td><a href="#usage">Choose the reading-room lamps</a></td><td class="soft">1 artifact</td><td class="num">21.4M</td><td class="num">25%</td></tr>
+        <tr><td><a href="#usage">Count the books to repair</a></td><td class="soft">1 pull request · 1 artifact</td><td class="num">18.9M</td><td class="num">22%</td></tr>
+        <tr><td><a href="#usage">Draft the opening-week programme</a></td><td class="soft">1 pull request · 2 files</td><td class="num">12.6M</td><td class="num">15%</td></tr>
+        <tr><td><a href="#usage">Measure the shelving walls</a></td><td class="soft">2 artifacts</td><td class="num">8.7M</td><td class="num">10%</td></tr>
+        <tr><td><a href="#usage">Order the door signs</a></td><td class="soft">1 file</td><td class="num">6.2M</td><td class="num">7%</td></tr>
+      </table></div>
+      <button class="btn more-rows">Show 5 more</button>
+      <p class="note">Totals leave out turns that are still running.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+  // The list on the left opens a part. settings.html#usage starts at that part.
+  const parts = [...document.querySelectorAll('.settings-body')], buttons = [...document.querySelectorAll('.settings-nav button')]
+  const show = (name) => {
+    for (const part of parts) part.hidden = part.id !== `part-${name}`
+    for (const button of buttons) button.dataset.part === name ? button.setAttribute('aria-current', 'page') : button.removeAttribute('aria-current')
+  }
+  for (const button of buttons) button.addEventListener('click', () => show(button.dataset.part))
+  if (document.getElementById(`part-${location.hash.slice(1)}`)) show(location.hash.slice(1))
+</script>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-close" viewBox="0 0 20 20"><path d="m4.63 4.63 10.74 10.74M15.37 4.63 4.63 15.37"/></symbol>
+  <symbol id="ws-gear" viewBox="0 0 20 20"><path d="M8.53 4.44L8.85 2.72L11.15 2.72L11.47 4.44L12.89 5.03L14.33 4.04L15.96 5.67L14.97 7.11L15.56 8.53L17.28 8.85L17.28 11.15L15.56 11.47L14.97 12.89L15.96 14.33L14.33 15.96L12.89 14.97L11.47 15.56L11.15 17.28L8.85 17.28L8.53 15.56L7.11 14.97L5.67 15.96L4.04 14.33L5.03 12.89L4.44 11.47L2.72 11.15L2.72 8.85L4.44 8.53L5.03 7.11L4.04 5.67L5.67 4.04L7.11 5.03z"/><circle cx="10" cy="10" r="2.45"/></symbol>
+  <symbol id="ws-bell" viewBox="0 0 20 20"><path d="M4.1 13.75c1.25-1.35 1.65-2.75 1.65-5.1a4.25 4.25 0 0 1 8.5 0c0 2.35.4 3.75 1.65 5.1zM8.1 16.35a2 2 0 0 0 3.8 0"/></symbol>
+  <symbol id="ws-cloud" viewBox="0 0 20 20"><path d="M5.95 15.7a3.65 3.65 0 0 1-.45-7.27 4.95 4.95 0 0 1 9.45 1.05 3.15 3.15 0 0 1-.4 6.22z"/></symbol>
+  <symbol id="ws-chart" viewBox="0 0 20 20"><path d="M3.13 3.4v11.47a2 2 0 0 0 2 2H16.6M6.4 12.6l3-3.7 2.7 2.3 4-5.3"/></symbol>
+  <symbol id="ws-lamp" viewBox="0 0 20 20"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></symbol>
+  <symbol id="ws-down" viewBox="0 0 20 20"><path d="M4.99 7.5 10 12.5l5.01-5"/></symbol>
+  <symbol id="ws-archive" viewBox="0 0 20 20"><path d="M4.03 3.5h11.94a.9 .9 0 0 1 .9 .9v1.9a.9 .9 0 0 1 -.9 .9h-11.94a.9 .9 0 0 1 -.9-.9v-1.9a.9 .9 0 0 1 .9-.9zM4.3 7.2v7.55a1.75 1.75 0 0 0 1.75 1.75h7.9a1.75 1.75 0 0 0 1.75-1.75V7.2M8.1 10.4h3.8"/></symbol>
+  <symbol id="ws-trash" viewBox="0 0 20 20"><path d="M3.6 5.4h12.8M7.55 5.4V4.35a1.25 1.25 0 0 1 1.25-1.25h2.4a1.25 1.25 0 0 1 1.25 1.25V5.4M4.9 5.4l.6 9.9a1.65 1.65 0 0 0 1.65 1.55h5.7a1.65 1.65 0 0 0 1.65-1.55l.6-9.9M8.35 8.7v4.9M11.65 8.7v4.9"/></symbol>
+  <symbol id="ws-plus" viewBox="0 0 20 20"><path d="M10 4.15v11.7M4.15 10h11.7"/></symbol>
+  <symbol id="ws-folder" viewBox="0 0 20 20"><path d="M2.63 6.1a2 2 0 0 1 2-2h2.95a2 2 0 0 1 1.5.68l.9 1.02h5.39a2 2 0 0 1 2 2v6.57a2 2 0 0 1-2 2H4.63a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="ws-copy" viewBox="0 0 20 20"><path d="M4.53 3.28h7.2a1.25 1.25 0 0 1 1.25 1.25v7.2a1.25 1.25 0 0 1 -1.25 1.25h-7.2a1.25 1.25 0 0 1 -1.25-1.25v-7.2a1.25 1.25 0 0 1 1.25-1.25zM12.98 7.03h2.5a1.25 1.25 0 0 1 1.25 1.25v7.2a1.25 1.25 0 0 1-1.25 1.25h-7.2a1.25 1.25 0 0 1-1.25-1.25v-2.5"/></symbol>
+</svg>
+</body>
+</html>

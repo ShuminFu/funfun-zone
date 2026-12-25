@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading, empty, told</title>
+<!-- What a page shows while there is nothing to show. Look at: grey shapes stand where the real things will be, at their size, and breathe one after the other; an empty page has a small icon, one sentence and grey buttons; a search that finds nothing says only that; a message slides up in the corner and offers the way back. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Public+Sans:wght@400..600&family=Source+Serif+4:wght@500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ws {
+    .words { display: grid; gap: 7px; }
+    .none { padding: 48px 0; font: 500 14px/20px var(--sans); text-align: center; }
+    main { position: relative; min-height: 100vh; }
+    .toast { position: absolute; right: 20px; bottom: 20px; padding-block: 8px; }
+    .toast .btn { margin-right: -8px; }
+    @media (max-width: 720px) { .screen { padding: 20px 16px; } }
+  }
+</style>
+</head>
+<body class="ws">
+<main>
+  <section class="screen">
+    <div class="screen-head"><h1>Projects</h1><span class="bone" style="width: 28px; height: 28px; --i: 0"></span><span class="bone" style="width: 28px; height: 28px; --i: 1"></span><span class="bone" style="width: 99px; height: 28px; --i: 2"></span></div>
+    <div class="projects" aria-busy="true" aria-label="Loading">
+      <div class="project"><span class="bone" style="width: 32px; height: 32px; --i: 0"></span><span class="words"><span class="bone" style="width: 159px; height: 14px; --i: 1"></span><span class="bone" style="width: 80px; height: 13px; --i: 2"></span></span></div>
+      <div class="project"><span class="bone" style="width: 32px; height: 32px; --i: 3"></span><span class="words"><span class="bone" style="width: 132px; height: 14px; --i: 4"></span><span class="bone" style="width: 80px; height: 13px; --i: 5"></span></span></div>
+      <div class="project"><span class="bone" style="width: 32px; height: 32px; --i: 6"></span><span class="words"><span class="bone" style="width: 148px; height: 14px; --i: 7"></span><span class="bone" style="width: 80px; height: 13px; --i: 8"></span></span></div>
+      <div class="project"><span class="bone" style="width: 32px; height: 32px; --i: 9"></span><span class="words"><span class="bone" style="width: 112px; height: 14px; --i: 10"></span><span class="bone" style="width: 80px; height: 13px; --i: 11"></span></span></div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="empty"><svg class="icon" aria-hidden="true"><use href="#ws-shapes"/></svg><h2>Nothing here yet</h2><p>Pin an artifact to see it here, or ask for one, like an opening plan, a checklist or a weekly digest.</p><div><button class="btn is-soft">Pin artifact</button><button class="btn is-soft">Ask for one</button></div></div>
+    <p class="none">No project has “lighthouse” in its name</p>
+  </section>
+
+  <div class="toast" role="status">Opening plan is pinned<button class="btn is-small">Undo</button></div>
+</main>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-shapes" viewBox="0 0 20 20"><path d="M8.6 12.47A4.97 4.97 0 1 1 12.47 8.6M10.6 8.6h4.77a2 2 0 0 1 2 2v4.77a2 2 0 0 1 -2 2h-4.77a2 2 0 0 1 -2-2v-4.77a2 2 0 0 1 2-2z"/></symbol>
+</svg>
+</body>
+</html>
