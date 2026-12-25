@@ -13,53 +13,19 @@ import type { CollectionEntry } from 'astro:content';
 
 export interface Props {
   project: CollectionEntry<'projects'>;
-  featured?: boolean;
 }
 
-const { project, featured = false } = Astro.props;
+const { project } = Astro.props;
 const { title, description, status, technologies } = project.data;
 ---
 
-<a
-  href={`/projects/${project.id}/`}
-  class:list={[
-    "group block rounded-lg border transition-colors",
-    featured
-      ? "p-6 bg-white dark:bg-primary-900 border-2 border-primary-200 dark:border-primary-800 hover:border-primary-400 dark:hover:border-primary-600"
-      : "p-5 bg-white dark:bg-primary-900 border border-primary-200 dark:border-primary-800 hover:border-primary-400 dark:hover:border-primary-600"
-  ]}
->
-  <div class="flex items-start justify-between mb-3">
-    <h3 class:list={[
-      "font-semibold text-primary-900 dark:text-primary-100 group-hover:text-primary-600 dark:group-hover:text-primary-400",
-      featured ? "text-xl" : "text-base"
-    ]}>
-      {title}
-    </h3>
-    <span class:list={[
-      "px-2 py-1 text-xs font-medium rounded-sm",
-      featured
-        ? "bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300"
-        : "text-primary-600 dark:text-primary-400"
-    ]}>
-      {status}
-    </span>
-  </div>
-
-  <p class:list={[
-    "text-primary-600 dark:text-primary-400 mb-4",
-    featured ? "text-base" : "text-sm"
-  ]}>
-    {description}
-  </p>
-
+<a href={`/projects/${project.id}/`} class="ui-card flex h-full flex-col">
+  <span class="mb-1 flex items-baseline justify-between gap-3">
+    <h3 class="ui-row-title">{title}</h3>
+    <span class="ui-meta">{status}</span>
+  </span>
+  <span class="ui-row-line [-webkit-line-clamp:3]">{description}</span>
   {technologies && technologies.length > 0 && (
-    <div class="flex flex-wrap gap-2">
-      {technologies.slice(0, featured ? 6 : 3).map((tech: string) => (
-        <span class="px-2 py-1 text-xs bg-primary-100 dark:bg-primary-800 text-primary-700 dark:text-primary-300 rounded-sm">
-          {tech}
-        </span>
-      ))}
-    </div>
+    <span class="ui-meta mt-auto truncate pt-4">{technologies.join(', ')}</span>
   )}
 </a>

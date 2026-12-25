@@ -49,7 +49,8 @@ async function htmlFiles(dir, out = []) {
 function headingChars(html) {
   const body = html.replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
   const parts = [];
-  for (const m of body.matchAll(/<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/gi)) parts.push(m[1]);
+  // Only the page title is serif; h2 to h4 are sans.
+  for (const m of body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)) parts.push(m[1]);
   // Embedded notes and the drop cap set a few other elements in the heading font.
   for (const m of body.matchAll(/class="[^"]*\b(?:title|kicker|hd|lede|big|drop-cap)\b[^"]*"[^>]*>([^<]{1,120})</gi)) parts.push(m[1]);
   const text = parts.join('').replace(/<[^>]+>/g, '');

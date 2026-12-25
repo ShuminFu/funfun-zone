@@ -7,42 +7,39 @@
  */
 
 import { themes, themeNames } from '../themes';
+import Icon from './Icon.astro';
 ---
 
 <div class="theme-selector relative">
   <button
     id="theme-selector-toggle"
     type="button"
-    class="inline-flex h-11 items-center gap-1.5 rounded-md px-2 font-sans text-sm text-primary-600 transition-colors hover:bg-primary-100 hover:text-primary-900 dark:text-primary-400 dark:hover:bg-primary-800 dark:hover:text-primary-100"
-     aria-haspopup="true"
+    class="ui-icon-btn"
+    title="Colours"
+    aria-haspopup="true"
     aria-expanded="false"
     aria-controls="theme-selector-menu"
   >
-    <span class="h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true"></span>
-    <span class="sr-only">Color theme: </span><span id="current-theme-label">Theme</span>
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-      <path d="M6 9l6 6 6-6"/>
-    </svg>
+    <span class="sr-only">Color theme: <span id="current-theme-label">Theme</span></span>
+    <Icon name="palette" />
   </button>
 
   <!-- Grows left from the control. On a phone it is pinned to the viewport so it cannot clip. -->
   <div
     id="theme-selector-menu"
-    class="absolute right-0 z-50 mt-1 hidden w-56 max-w-[calc(100vw-1.5rem)] rounded-lg border border-primary-200 bg-white py-1 shadow-lg shadow-primary-900/10 dark:border-primary-700 dark:bg-primary-900 dark:shadow-none"
+    class="ui-menu absolute right-0 top-[calc(100%+6px)] z-50 hidden w-48"
     role="menu"
+    aria-label="Colours"
   >
     {themeNames.map((name) => (
-      <button
-        type="button"
-        class="theme-option flex min-h-11 w-full items-center gap-3 px-4 text-left font-sans text-sm text-primary-700 transition-colors hover:bg-primary-100 dark:text-primary-200 dark:hover:bg-primary-800"
-        data-theme={name}
-        role="menuitem"
-      >
+      <button type="button" class="theme-option ui-menu-row" data-theme={name} role="menuitemradio" aria-checked="false">
+        <!-- Half page, half link colour: what the theme looks like. -->
         <span
-          class="h-1.5 w-1.5 shrink-0 rounded-full"
-          style={`background: rgb(${themes[name].colors.accent['500']})`}
+          class="h-4 w-4 shrink-0 rounded-full shadow-[inset_0_0_0_1px_var(--ui-elbow)]"
+          style={`background: linear-gradient(90deg, rgb(${themes[name].colors.bg.light}) 50%, rgb(${themes[name].colors.accent['600']}) 50%)`}
         ></span>
-        <span>{themes[name].label}</span>
+        {themes[name].label}
+        <Icon name="tick" small class="ui-tick" />
       </button>
     ))}
   </div>
@@ -63,23 +60,18 @@ import { themes, themeNames } from '../themes';
     if (toggle.dataset.bound) return;
     toggle.dataset.bound = '1';
 
-    const openClasses = ['bg-primary-100', 'text-primary-900', 'dark:bg-primary-800', 'dark:text-primary-100'];
-
     function setOpen(open) {
       if (open && window.matchMedia('(max-width: 767px)').matches) {
         menu.style.position = 'fixed';
-        menu.style.top = '4.25rem';
-        menu.style.right = '0.75rem';
-        menu.style.marginTop = '0';
+        menu.style.top = 'calc(var(--ui-bar) + 6px)';
+        menu.style.right = '0.5rem';
       } else {
         menu.style.position = '';
         menu.style.top = '';
         menu.style.right = '';
-        menu.style.marginTop = '';
       }
       menu.classList.toggle('hidden', !open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      openClasses.forEach((cls) => toggle.classList.toggle(cls, open));
     }
 
     // Same rule as the blocking script: unknown saved names are the default.
@@ -127,7 +119,7 @@ import { themes, themeNames } from '../themes';
     function applyTheme(themeName) {
       applyColorTheme(themeName);
       options.forEach((opt) => {
-        openClasses.forEach((cls) => opt.classList.toggle(cls, opt.dataset.theme === themeName));
+        opt.setAttribute('aria-checked', String(opt.dataset.theme === themeName));
       });
     }
   }

@@ -23,6 +23,44 @@ export interface Theme {
 }
 
 export const themes: Record<ThemeName, Theme> = {
+  // Black on white, see-through greys, and blue only for links and focus.
+  // Values from the workspace-taste skill, flattened onto a solid ground.
+  quiet: {
+    name: 'quiet',
+    label: 'Quiet',
+    colors: {
+      primary: {
+        '50': '250 250 250',
+        '100': '239 239 239',
+        '200': '224 224 224',
+        '300': '204 204 204',
+        '400': '160 160 160',
+        '500': '118 118 118',
+        '600': '102 102 102',
+        '700': '71 71 71',
+        '800': '53 53 53',
+        '900': '33 33 33',
+        '950': '25 25 25',
+      },
+      accent: {
+        '50': '241 247 254',
+        '100': '223 236 253',
+        '200': '193 219 250',
+        '300': '150 196 246',
+        '400': '106 171 241',
+        '500': '37 125 224',
+        '600': '23 87 172',
+        '700': '18 70 140',
+        '800': '15 55 109',
+        '900': '14 42 82',
+        '950': '9 27 53',
+      },
+      bg: {
+        light: '255 255 255',
+        dark: '25 25 25',
+      },
+    },
+  },
   sage: {
     name: 'sage',
     label: 'Sage',
@@ -227,4 +265,4 @@ export const themes: Record<ThemeName, Theme> = {
 };
 
 export const themeNames = Object.keys(themes);
-export const defaultTheme = 'classic';
+export const defaultTheme = 'quiet';

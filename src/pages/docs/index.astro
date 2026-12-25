@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
 
 const docs = await getCollection('docs');
 
@@ -22,40 +23,23 @@ Object.keys(categories).forEach(cat => {
 
 <BaseLayout title="Documentation" description="Guides and documentation">
   <Header slot="header" />
-  <div class="container mx-auto px-4 py-12 max-w-4xl">
-    <header class="mb-12">
-      <h1 class="text-4xl font-semibold text-primary-900 dark:text-primary-100 mb-4">Documentation</h1>
-      <p class="text-xl text-primary-600 dark:text-primary-400">
-        Guides, tutorials, and reference documentation
-      </p>
-    </header>
+  <div class="ui-page max-w-3xl">
+    <h1 class="ui-title mb-2">Documentation</h1>
+    <p class="ui-lead mb-9">Guides, tutorials and reference pages.</p>
 
     {Object.entries(categories).length > 0 ? (
-      <div class="space-y-12">
+      <div class="space-y-9">
         {Object.entries(categories).map(([category, categoryDocs]) => (
           <section>
-            <h2 class="text-2xl font-semibold text-primary-900 dark:text-primary-100 mb-4 capitalize">
-              {category}
-            </h2>
-            <div class="space-y-2">
-              {categoryDocs.map((doc, index) => (
-                <a
-                  href={`/docs/${doc.id}`}
-                  class="group flex items-center gap-4 p-4 bg-white dark:bg-primary-900 rounded-lg border border-primary-200 dark:border-primary-800 hover:border-primary-400 dark:hover:border-primary-600 transition-colors"
-                >
-                  <span class="shrink-0 w-8 h-8 flex items-center justify-center bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium">
-                    {index + 1}
+            <h2 class="ui-group mb-1.5 first-letter:uppercase">{category}</h2>
+            <div class="ui-rows space-y-0.5">
+              {categoryDocs.map((doc) => (
+                <a href={`/docs/${doc.id}`} class="ui-row">
+                  <span class="ui-mark"><Icon name="doc" small /></span>
+                  <span class="min-w-0">
+                    <h3 class="ui-row-title">{doc.data.title}</h3>
+                    {doc.data.description && <span class="ui-row-line">{doc.data.description}</span>}
                   </span>
-                  <div>
-                    <h3 class="font-semibold text-primary-900 dark:text-primary-100 group-hover:text-primary-600 dark:group-hover:text-primary-400">
-                      {doc.data.title}
-                    </h3>
-                    {doc.data.description && (
-                      <p class="text-sm text-primary-600 dark:text-primary-400">
-                        {doc.data.description}
-                      </p>
-                    )}
-                  </div>
                 </a>
               ))}
             </div>
@@ -63,8 +47,11 @@ Object.keys(categories).forEach(cat => {
         ))}
       </div>
     ) : (
-      <div class="text-center py-12">
-        <p class="text-primary-600 dark:text-primary-400">No documentation yet.</p>
+      <div class="ui-empty">
+        <Icon name="doc" />
+        <h2>No documentation yet</h2>
+        <p>The notes are in the garden.</p>
+        <div><a href="/posts/" class="ui-btn">Browse the garden</a></div>
       </div>
     )}
   </div>

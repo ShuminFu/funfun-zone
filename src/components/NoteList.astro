@@ -1,0 +1,37 @@
+---
+/**
+ * NoteList Component
+ *
+ * Notes as rows under the month they were planted in. The garden's filters
+ * hide single rows and then any month left empty (see posts/index.astro).
+ */
+
+import type { Post, GrowthStatus } from '../types';
+import PostListItem from './PostListItem.astro';
+import { byMonth } from '../utils/by-month';
+import { participatesInGrowth } from '../utils/growth';
+
+export interface Props {
+  posts: Post[];
+  growthOf?: (post: Post) => GrowthStatus;
+}
+
+const { posts, growthOf = (post) => post.data.growth } = Astro.props;
+---
+
+{byMonth(posts).map((group) => (
+  <section class="note-group mt-9 first:mt-0">
+    <h2 class="ui-group mb-1.5">{group.label}</h2>
+    <div class="ui-rows space-y-0.5">
+      {group.posts.map((post) => (
+        <div
+          class="post-card"
+          data-growth={participatesInGrowth(post.data.tags) ? growthOf(post) : undefined}
+          data-tags={JSON.stringify(post.data.tags || [])}
+        >
+          <PostListItem post={post} effectiveGrowth={growthOf(post)} />
+        </div>
+      ))}
+    </div>
+  </section>
+))}

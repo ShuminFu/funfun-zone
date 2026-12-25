@@ -6,6 +6,8 @@
  * Saves preference to localStorage
  */
 
+import Icon from './Icon.astro';
+
 export interface Props {
   defaultLayout?: 'grid' | 'list';
   storageKey?: string;
@@ -14,91 +16,50 @@ export interface Props {
 const { defaultLayout = 'grid', storageKey = 'layout-preference' } = Astro.props;
 ---
 
-<div class="layout-toggle flex items-center gap-1" data-default={defaultLayout} data-storage-key={storageKey}>
-  <button
-    type="button"
-    data-layout="grid"
-    class="layout-btn p-2 rounded-md transition-colors"
-    aria-label="Grid view"
-  >
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
-    </svg>
+<div class="layout-toggle ui-seg" role="group" aria-label="View" data-default={defaultLayout} data-storage-key={storageKey}>
+  <button type="button" data-layout="list" aria-label="List view" title="List" aria-pressed={String(defaultLayout === 'list') as 'true' | 'false'}>
+    <Icon name="rows" small />
   </button>
-  <button
-    type="button"
-    data-layout="list"
-    class="layout-btn p-2 rounded-md transition-colors"
-    aria-label="List view"
-  >
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
-    </svg>
+  <button type="button" data-layout="grid" aria-label="Grid view" title="Cards" aria-pressed={String(defaultLayout === 'grid') as 'true' | 'false'}>
+    <Icon name="cards" small />
   </button>
 </div>
 
 <script>
   function initLayoutToggle() {
-    const toggle = document.querySelector('.layout-toggle');
-    if (!toggle) return;
+    const toggle = document.querySelector<HTMLElement>('.layout-toggle');
+    if (!toggle || toggle.dataset.bound) return;
+    toggle.dataset.bound = '1';
 
-    const defaultLayout = toggle.getAttribute('data-default') || 'grid';
-    const storageKey = toggle.getAttribute('data-storage-key') || 'layout-preference';
-    const gridBtn = toggle.querySelector('[data-layout="grid"]');
-    const listBtn = toggle.querySelector('[data-layout="list"]');
-    const gridView = document.querySelector('[data-view="grid"]');
-    const listView = document.querySelector('[data-view="list"]');
-    const container = document.querySelector('[data-layout-container]');
-
-    if (!gridBtn || !listBtn || !gridView || !listView) return;
-
-    // Get saved preference or use default
-    const saved = localStorage.getItem(storageKey) || defaultLayout;
+    const storageKey = toggle.dataset.storageKey || 'layout-preference';
+    const buttons = toggle.querySelectorAll<HTMLButtonElement>('[data-layout]');
+    const views = document.querySelectorAll<HTMLElement>('[data-view]');
+    const container = document.querySelector<HTMLElement>('[data-layout-container]');
+    if (!views.length) return;
 
     function setLayout(layout: string) {
-      // Update buttons
-      if (layout === 'grid') {
-        gridBtn.classList.add('text-primary-900', 'dark:text-primary-100');
-        gridBtn.classList.remove('text-primary-400');
-        listBtn.classList.remove('text-primary-900', 'dark:text-primary-100');
-        listBtn.classList.add('text-primary-400');
-      } else {
-        listBtn.classList.add('text-primary-900', 'dark:text-primary-100');
-        listBtn.classList.remove('text-primary-400');
-        gridBtn.classList.remove('text-primary-900', 'dark:text-primary-100');
-        gridBtn.classList.add('text-primary-400');
-      }
-
-      // Update views
-      if (layout === 'grid') {
-        gridView.classList.remove('hidden');
-        listView.classList.add('hidden');
-      } else {
-        listView.classList.remove('hidden');
-        gridView.classList.add('hidden');
-      }
-
-      // Update container width
-      if (container) {
-        if (layout === 'list') {
-          container.classList.remove('max-w-5xl');
-          container.classList.add('max-w-3xl');
-        } else {
-          container.classList.remove('max-w-3xl');
-          container.classList.add('max-w-5xl');
-        }
-      }
-
-      // Save preference
-      localStorage.setItem(storageKey, layout);
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.layout === layout)));
+      views.forEach((view) => view.classList.toggle('hidden', view.dataset.view !== layout));
+      container?.classList.toggle('max-w-3xl', layout === 'list');
+      container?.classList.toggle('max-w-5xl', layout === 'grid');
     }
 
-    // Set initial layout
-    setLayout(saved);
+    // Only a choice the reader made is stored, so a new default reaches everyone else.
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(storageKey);
+    } catch {}
+    setLayout(saved === 'grid' || saved === 'list' ? saved : toggle.dataset.default || 'grid');
 
-    // Add click handlers
-    gridBtn.addEventListener('click', () => setLayout('grid'));
-    listBtn.addEventListener('click', () => setLayout('list'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const layout = button.dataset.layout!;
+        setLayout(layout);
+        try {
+          localStorage.setItem(storageKey, layout);
+        } catch {}
+      });
+    });
   }
 
   // Run on load and on navigation

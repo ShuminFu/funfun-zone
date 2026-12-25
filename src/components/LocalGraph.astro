@@ -15,6 +15,7 @@ import type { Post } from '../types';
 import { getCollection } from 'astro:content';
 import { extractAllLinks } from '../utils/backlinks';
 import { siteConfig } from '../config';
+import Icon from './Icon.astro';
 
 export interface Props {
   currentSlug?: string;
@@ -125,38 +126,20 @@ const graphData = JSON.stringify({
 ---
 
 {hasConnections && siteConfig.features.localGraph && (
-  <details
-    id="local-graph-container"
-    class="connections group/conn rounded-xl border border-primary-200 bg-white dark:border-primary-800 dark:bg-primary-900"
-    data-graph={graphData}
-  >
-    <summary
-      class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 font-sans text-sm font-medium text-primary-700 transition-colors hover:text-primary-900 dark:text-primary-300 dark:hover:text-primary-100 [&::-webkit-details-marker]:hidden"
-    >
-      <span class="inline-flex items-center gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary-500 dark:text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-          <circle cx="6" cy="6" r="2.5"/>
-          <circle cx="18" cy="9" r="2.5"/>
-          <circle cx="9" cy="18" r="2.5"/>
-          <path d="M8.3 7 15.7 8.4M7 8.3 8.4 15.6M16.3 10.9 10.6 16.2"/>
-        </svg>
-        Connections
-        <span class="rounded-full bg-primary-100 px-2 py-0.5 text-xs tabular-nums text-primary-600 dark:bg-primary-800 dark:text-primary-300">
-          {connectedNotes.length}<span class="sr-only"> linked {connectedNotes.length === 1 ? 'note' : 'notes'}</span>
-        </span>
+  <details id="local-graph-container" class="connections ui-card group/conn p-0" data-graph={graphData}>
+    <summary class="flex cursor-pointer list-none items-center gap-2 rounded-xl px-3 py-2.5 font-medium hover:bg-[var(--ui-hover)] [&::-webkit-details-marker]:hidden">
+      <Icon name="graph" small class="text-[var(--ui-soft)]" />
+      Connections
+      <span class="ui-meta font-normal">
+        {connectedNotes.length}<span class="sr-only"> linked {connectedNotes.length === 1 ? 'note' : 'notes'}</span>
       </span>
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary-500 transition-transform duration-200 group-open/conn:rotate-180 dark:text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 9l6 6 6-6"/>
-      </svg>
+      <Icon name="down" small class="ml-auto text-[var(--ui-soft)] group-open/conn:rotate-180" />
     </summary>
 
-    <ul class="border-t border-primary-200 p-1.5 dark:border-primary-800">
+    <ul class="px-1.5 pb-1.5">
       {connectedNotes.map((note) => (
         <li>
-          <a
-            href={`/posts/${note.id}/`}
-            class="block rounded-lg px-2 py-1.5 text-sm leading-snug text-primary-700 transition-colors hover:bg-primary-100 hover:text-accent-700 dark:text-primary-300 dark:hover:bg-primary-800 dark:hover:text-accent-300"
-          >
+          <a href={`/posts/${note.id}/`} class="block rounded-lg px-1.5 py-1.5 text-[13px] leading-[18px] text-[var(--ui-soft)] hover:bg-[var(--ui-fill)] hover:text-[var(--ui-ink)]">
             {note.title}
           </a>
         </li>
@@ -165,7 +148,7 @@ const graphData = JSON.stringify({
 
     <div
       id="local-graph-content"
-      class="w-full border-t border-primary-200 text-primary-600 dark:border-primary-800 dark:text-primary-400"
+      class="w-full border-t border-[var(--ui-line-soft)] text-[var(--ui-soft)]"
       style="height: 220px;"
       role="img"
       aria-label={`Graph of this note and its ${connectedNotes.length} linked ${connectedNotes.length === 1 ? 'note' : 'notes'}`}
@@ -184,7 +167,7 @@ const graphData = JSON.stringify({
     .connections::details-content {
       block-size: 0;
       overflow: clip;
-      transition: block-size 0.22s ease, content-visibility 0.22s allow-discrete;
+      transition: block-size 0.12s ease, content-visibility 0.12s allow-discrete;
     }
 
     .connections[open]::details-content {
@@ -313,7 +296,7 @@ const graphData = JSON.stringify({
       .style('fill', (d) =>
         d.id === data.currentSlug ? 'rgb(var(--color-accent-500))' : 'rgb(var(--color-primary-400))'
       )
-      .style('stroke', 'rgb(var(--color-primary-50))')
+      .style('stroke', 'var(--background)')
       .attr('stroke-width', 1.5);
 
     node
