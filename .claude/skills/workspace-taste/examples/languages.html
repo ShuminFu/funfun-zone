@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One screen, two languages</title>
+<!-- One screen in English and in Chinese, with the same spacing. Look at: Chinese lines are 4px taller, so both look equally open; its weights are 400, 500 and 600; a long second line wraps once and the elbow line grows with it. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Public+Sans:wght@400..600&family=Source+Serif+4:wght@500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ws {
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); max-width: 1080px; margin: 0 auto; }
+    .side { padding-bottom: 20px; }
+    .side + .side { box-shadow: inset 1px 0 var(--line); }
+    .side .bar { padding-left: 20px; }
+    .side .list { padding: 14px 8px 0; }
+    .side .chat { padding: 28px 44px 32px; }
+    .side .composer { margin: 0 20px; padding-left: 14px; }
+    @media (max-width: 720px) { .side + .side { box-shadow: inset 0 1px var(--line); } .side .chat { padding-inline: 24px; } .side .composer { margin: 0 10px; } }
+  }
+</style>
+</head>
+<body class="ws">
+<main class="pair">
+  <section class="side" lang="en">
+    <div class="bar">English</div>
+    <div class="list">
+      <div class="list-group">Waiting on you · 1</div>
+      <div class="thread">
+        <svg class="mark is-waiting" role="img" aria-label="Waiting on you"><use href="#ws-m-waiting"/></svg>
+        <button class="thread-open"><span class="thread-title cut">Choose the reading-room lamps</span><span class="thread-line">Pick one of the three quotes before Friday, so the lamps arrive in time for the opening week</span></button>
+        <span class="meta">4m</span>
+        <ul class="results">
+          <li><a class="pr" href="#"><svg class="icon is-small" aria-hidden="true"><use href="#ws-pr"/></svg>#18</a></li>
+        </ul>
+      </div>
+      <div class="list-group">Resolved · 2</div>
+      <div class="thread is-done"><svg class="mark is-done" role="img" aria-label="Resolved"><use href="#ws-m-done"/></svg><button class="thread-open"><span class="thread-title cut">Order the door signs</span></button><span class="meta">Dec 8</span></div>
+      <div class="thread is-done"><svg class="mark is-done" role="img" aria-label="Resolved"><use href="#ws-m-done"/></svg><button class="thread-open"><span class="thread-title cut">Book the piano tuner</span></button><span class="meta">Dec 2</span></div>
+    </div>
+    <div class="chat">
+      <div class="mine">can you find out how many books need new spines</div>
+      <div class="jump is-from"><svg class="icon is-label" aria-hidden="true"><use href="#ws-chat"/></svg>List the books to repair</div>
+      <p><strong>Forty-one books need work, and we can mend 33 here.</strong> The other eight have water damage, so I put them in a separate list for the binder.</p>
+      <p>Two shelves need care first:</p>
+      <ul><li>The sea charts are in the worst shape. Nine spines are loose, and three covers have come away.</li><li>The children’s shelves need tape only.</li></ul>
+      <p>Do you want me to ask for a price on the eight?</p>
+    </div>
+    <div class="composer"><input aria-label="Reply in thread" placeholder="Reply in thread"><button class="btn is-soft">Send</button></div>
+  </section>
+  <section class="side" lang="zh-CN">
+    <div class="bar">中文</div>
+    <div class="list">
+      <div class="list-group">等你回复 · 1</div>
+      <div class="thread">
+        <svg class="mark is-waiting" role="img" aria-label="Waiting on you"><use href="#ws-m-waiting"/></svg>
+        <button class="thread-open"><span class="thread-title cut">挑选阅览室的台灯</span><span class="thread-line">三份报价里选一份，周五之前定下来，台灯才赶得上开馆周。选好以后告诉我型号和数量，我来下单</span></button>
+        <span class="meta">4 分钟</span>
+        <ul class="results">
+          <li><a class="pr" href="#"><svg class="icon is-small" aria-hidden="true"><use href="#ws-pr"/></svg>#18</a></li>
+        </ul>
+      </div>
+      <div class="list-group">已解决 · 2</div>
+      <div class="thread is-done"><svg class="mark is-done" role="img" aria-label="Resolved"><use href="#ws-m-done"/></svg><button class="thread-open"><span class="thread-title cut">订做门牌</span></button><span class="meta">12月8日</span></div>
+      <div class="thread is-done"><svg class="mark is-done" role="img" aria-label="Resolved"><use href="#ws-m-done"/></svg><button class="thread-open"><span class="thread-title cut">预约钢琴调音</span></button><span class="meta">12月2日</span></div>
+    </div>
+    <div class="chat">
+      <div class="mine">查一下有多少本书要换书脊</div>
+      <div class="jump is-from"><svg class="icon is-label" aria-hidden="true"><use href="#ws-chat"/></svg>列出要修的书</div>
+      <p><strong>41 本要修，其中 33 本我们自己能修。</strong>另外 8 本泡过水，我单独列了一份，交给装订师傅。</p>
+      <p>有两个书架要先处理：</p>
+      <ul><li>海图损坏最重，先从这里开始。有 9 本书脊松了，3 本封面已经掉下来，搬的时候要用托盘。</li><li>童书区只需要贴胶带。</li></ul>
+      <p>要不要我先问一下这 8 本的价钱？</p>
+    </div>
+    <div class="composer"><input aria-label="回复这个会话" placeholder="回复这个会话"><button class="btn is-soft">发送</button></div>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-pr" viewBox="0 0 20 20"><path d="M3.31 5.31a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM3.31 14.69a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM12.69 14.69a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM5.31 7.31v5.38M14.67 12.69V7.31a2 2 0 0 0-2-2h-2.48M11.56 3.94l-1.37 1.37 1.37 1.37"/></symbol>
+  <symbol id="ws-chat" viewBox="0 0 20 20"><path d="M10.63 16.72A7.34 7.34 0 1 0 3.29 9.38a5.14 5.14 0 0 0 2.21 4.32l-2.17 3.02z"/><circle cx="6.88" cy="9.38" r="1.25" fill="currentColor" stroke="none"/><circle cx="10.63" cy="9.38" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.38" cy="9.38" r="1.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ws-m-waiting" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.75a3.25 3.25 0 0 1 0 6.5z" fill="currentColor"/></symbol>
+  <symbol id="ws-m-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5.25 8.2 1.98 2.33 3.51-4.78" fill="none" style="stroke: var(--ground)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+</body>
+</html>

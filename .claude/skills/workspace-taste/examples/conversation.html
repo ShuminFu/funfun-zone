@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation</title>
+<!-- Chat. Look at: your words have a tinted bubble and the replies are plain text; the answer comes first, in bold; a curve says which thread a reply came from; lines of one speaker sit close and a change of speaker opens the space. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Public+Sans:wght@400..600&family=Source+Serif+4:wght@500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ws {
+    .column { max-width: 708px; margin: 0 auto; padding: 24px 20px; }
+    .column .chat { padding: 0 14px; }      /* the composer is 14px wider than the text on each side */
+    .chat a.jump { color: var(--ink-soft); text-decoration: none; }
+    .chat a.jump:hover { color: var(--ink); }
+    .column > .is-pill { display: flex; width: fit-content; margin: 43px auto 13px; }
+  }
+</style>
+</head>
+<body class="ws">
+<main class="column">
+  <div class="chat">
+    <div class="rule">Today at 9:40 AM</div>
+
+    <div class="mine">can you find out how many books need new spines
+      <div class="tools"><span class="meta">2m ago</span><button class="btn is-icon" aria-label="React"><svg class="icon is-small" aria-hidden="true"><use href="#ws-smile"/></svg></button><button class="btn is-icon" aria-label="Reply"><svg class="icon is-small" aria-hidden="true"><use href="#ws-reply"/></svg></button><button class="btn is-icon" aria-label="Copy"><svg class="icon is-small" aria-hidden="true"><use href="#ws-copy"/></svg></button><button class="btn is-icon" aria-label="Edit"><svg class="icon is-small" aria-hidden="true"><use href="#ws-edit"/></svg></button><button class="btn is-icon" aria-label="More"><svg class="icon is-small" aria-hidden="true"><use href="#ws-dots"/></svg></button></div>
+    </div>
+    <p>I’ll count them shelf by shelf, starting with the sea charts.</p>
+    <a class="jump is-to" href="#"><svg class="icon is-label" aria-hidden="true"><use href="#ws-bubble"/></svg>List the books to repair</a>
+
+    <ol class="steps">
+      <li class="is-done"><svg class="mark is-done" role="img" aria-label="Resolved"><use href="#ws-m-done"/></svg>Walk the ground floor</li>
+      <li><svg class="mark is-working" role="img" aria-label="Working"><use href="#ws-m-working"/></svg>Check the sea charts</li>
+      <li><svg class="mark is-idle" role="img" aria-label="Not started"><use href="#ws-m-idle"/></svg>Write the repair list</li>
+    </ol>
+
+    <div class="mine">and check which of them we can mend here</div>
+    <div class="rule is-new">New</div>
+    <a class="jump is-from" href="#"><svg class="icon is-label" aria-hidden="true"><use href="#ws-chat"/></svg>List the books to repair</a>
+    <p><strong>Forty-one books need work, and we can mend 33 here.</strong> The other eight have water damage. They are listed in <code>repairs/send-out.csv</code>, and the <a href="#">binder’s price list</a> covers all of them.</p>
+    <p>Two shelves need care first:</p>
+    <ul>
+      <li>The sea charts are in the worst shape. Nine spines are loose, and three covers have come away.</li>
+      <li>The children’s shelves need tape only.</li>
+    </ul>
+    <p>Do you want me to ask for a price on the eight?</p>
+  </div>
+
+  <button class="btn is-pill"><svg class="icon is-small" aria-hidden="true"><use href="#ws-doc"/></svg>2 files</button>
+  <div class="composer"><button class="btn is-icon" aria-label="Attach"><svg class="icon" aria-hidden="true"><use href="#ws-plus"/></svg></button><input aria-label="Message" placeholder="Ask a question or start a task…"><button class="btn is-icon" aria-label="Dictate"><svg class="icon" aria-hidden="true"><use href="#ws-mic"/></svg></button><button class="btn is-icon" aria-label="Send" disabled><svg class="icon" aria-hidden="true"><use href="#ws-up"/></svg></button></div>
+</main>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-smile" viewBox="0 0 20 20"><path d="M10.55 2.05A7.97 7.97 0 1 0 17.98 9.5M15.63 2.03v4.69M13.28 4.38h4.69M7.6 12.7a3 3 0 0 0 4.8 0"/><path d="M7.5 7.55v2.4M12.5 7.55v2.4" stroke-width="1.4"/></symbol>
+  <symbol id="ws-reply" viewBox="0 0 20 20"><path d="M9.2 7.52V5.5a1.05 1.05 0 0 0-1.78-.76L2.42 9.3a.95.95 0 0 0 0 1.4l5 4.56A1.05 1.05 0 0 0 9.2 14.5v-1.98c4.2 0 6.9 1.3 8.78 4.2C18.05 10.8 14.9 7.52 9.2 7.52z"/></symbol>
+  <symbol id="ws-copy" viewBox="0 0 20 20"><path d="M4.53 3.28h7.2a1.25 1.25 0 0 1 1.25 1.25v7.2a1.25 1.25 0 0 1 -1.25 1.25h-7.2a1.25 1.25 0 0 1 -1.25-1.25v-7.2a1.25 1.25 0 0 1 1.25-1.25zM12.98 7.03h2.5a1.25 1.25 0 0 1 1.25 1.25v7.2a1.25 1.25 0 0 1-1.25 1.25h-7.2a1.25 1.25 0 0 1-1.25-1.25v-2.5"/></symbol>
+  <symbol id="ws-edit" viewBox="0 0 20 20"><path d="M12.64 3.83 4.88 11.59a1.9 1.9 0 0 0-.5.87l-1.06 3.75a.4.4 0 0 0 .49.49l3.75-1.06a1.9 1.9 0 0 0 .87-.5l7.76-7.76a1.88 1.88 0 0 0 0-2.65l-.9-.9a1.88 1.88 0 0 0-2.65 0z"/></symbol>
+  <symbol id="ws-dots" viewBox="0 0 20 20"><path d="M5.31 10h.01M10 10h.01M14.69 10h.01" style="stroke-width: calc(var(--w) * 2)"/></symbol>
+  <symbol id="ws-bubble" viewBox="0 0 20 20"><path d="M10.63 16.72A7.34 7.34 0 1 0 3.29 9.38a5.14 5.14 0 0 0 2.21 4.32l-2.17 3.02z"/></symbol>
+  <symbol id="ws-chat" viewBox="0 0 20 20"><path d="M10.63 16.72A7.34 7.34 0 1 0 3.29 9.38a5.14 5.14 0 0 0 2.21 4.32l-2.17 3.02z"/><circle cx="6.88" cy="9.38" r="1.25" fill="currentColor" stroke="none"/><circle cx="10.63" cy="9.38" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.38" cy="9.38" r="1.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ws-doc" viewBox="0 0 20 20"><path d="M11.1 3.28H6.5a1.97 1.97 0 0 0-1.97 1.97v9.5a1.97 1.97 0 0 0 1.97 1.97h7a1.97 1.97 0 0 0 1.97-1.97V7.45a1.97 1.97 0 0 0-.58-1.39l-2.4-2.2a1.97 1.97 0 0 0-1.39-.58zM11.39 3.4v3.13a.95.95 0 0 0 .95.95h3"/></symbol>
+  <symbol id="ws-plus" viewBox="0 0 20 20"><path d="M10 4.15v11.7M4.15 10h11.7"/></symbol>
+  <symbol id="ws-mic" viewBox="0 0 20 20"><rect x="6.65" y="2.65" width="6.7" height="9.2" rx="3.35"/><path d="M3.63 9a6.37 6 0 0 0 12.74 0M10 15v2.36"/></symbol>
+  <symbol id="ws-up" viewBox="0 0 20 20"><path d="M10 16.36V4M5 9l5-5 5 5"/></symbol>
+  <symbol id="ws-m-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5.25 8.2 1.98 2.33 3.51-4.78" fill="none" style="stroke: var(--ground)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ws-m-working" viewBox="0 0 16 16"><g class="mark-trail" fill="currentColor"><circle cx="12.24" cy="12.24" r="1"/><circle cx="8" cy="14" r="1"/><circle cx="3.76" cy="12.24" r="1"/><circle cx="2" cy="8" r="1"/><circle cx="3.76" cy="3.76" r="1"/><circle cx="8" cy="2" r="1"/><circle cx="12.24" cy="3.76" r="1"/><circle cx="14" cy="8" r="1"/></g><circle class="mark-arc" cx="8" cy="8" r="6.25" pathLength="360" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="200 160" stroke-dashoffset="-45"/></symbol>
+  <symbol id="ws-m-idle" viewBox="0 0 16 16"><g fill="currentColor"><circle cx="12.24" cy="12.24" r="1"/><circle cx="8" cy="14" r="1"/><circle cx="3.76" cy="12.24" r="1"/><circle cx="2" cy="8" r="1"/><circle cx="3.76" cy="3.76" r="1"/><circle cx="8" cy="2" r="1"/><circle cx="12.24" cy="3.76" r="1"/><circle cx="14" cy="8" r="1"/></g></symbol>
+</svg>
+</body>
+</html>

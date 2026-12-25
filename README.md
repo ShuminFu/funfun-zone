@@ -23,6 +23,7 @@ npm run build  # static site in dist/
 | `src/content/posts/` | Notes. The URL is `/posts/<file-path>/`. |
 | `src/content/pages/about.md` | About page |
 | `src/config.ts` | Name, URL, author, `timezone` |
+| `public/taste/claude-projects/` | A style canvas, served as it is at `/taste/claude-projects/` |
 
 Dates display in **Asia/Bangkok**, the zone AstroPaper already used. Timestamps in the files are the original instants (mostly `+08:00`).
 
