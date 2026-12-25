@@ -21,6 +21,7 @@ export function readableText(body: string): string {
     .replace(/<(style|script|svg|textarea)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/^::artifact\b.*$/gm, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, link, label) => label ?? link)

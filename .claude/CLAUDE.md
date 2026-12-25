@@ -51,6 +51,9 @@ This is a digital garden publishing system built with Astro + Obsidian.
   notes, in the quiet style measured on Claude's own pages: stylesheet,
   example pages, tables of measured sizes, and why the style works,
   English and Chinese.
+- `.claude/skills/post-artifact/` - put a whole page, such as an artifact made
+  with Claude, in a note as a live window: `::artifact{src=<name>}`, with the
+  page in `public/artifacts/<name>/`.
 
 ## Commands
 
