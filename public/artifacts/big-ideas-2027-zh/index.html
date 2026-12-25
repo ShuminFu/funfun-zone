@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Ideas 2027 图解</title>
+<meta name="claude:search" content="这是 a16z Big Ideas 2027 的图解。这家投资机构提出了 46 个预测，分为六个主题。读者可以点选任意一个点，用大白话读懂一个想法，也可以高亮某个 a16z 团队的想法，并查看关于硬件成本下降、agent 群、学习循环和融资的图表。">
+<link rel="canonical" href="https://funfun.zone/posts/a16z-big-ideas-2027/zh/">
+<style>
+@font-face{font-family:Literata;src:url(literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--soft:light-dark(#555b66,#a8afbb);--line:light-dark(#d9dce1,#2c323c);--red:light-dark(#c1121f,#e5484d);--blue:light-dark(#0b4f8a,#5a9fdc);--slab:light-dark(#0b4f8a,#0c2f4f);--pale:light-dark(#dbe6f0,#1d2c3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(32px,4.5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(33px,4.6vw,52px);line-height:1.05;margin:0 0 14px;font-weight:600;max-width:21ch;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.12;margin:0 0 12px;font-weight:600;max-width:26ch;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--blue)}.s{color:var(--soft);font-size:15px;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.map{display:grid;gap:2px}.row{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:12px;border-top:1px solid var(--line);padding:4px 0}
+.row b{font-size:15px;line-height:1.25;font-weight:600}.dots{display:flex;flex-wrap:wrap}
+.dots button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots i{width:28px;height:28px;border-radius:50%;background:var(--blue);display:block}
+.dots .off i{background:var(--pale)}.dots [aria-pressed=true] i{background:var(--red);width:36px;height:36px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pick{border-top:4px solid var(--red);padding-top:16px;min-height:300px}.pick h3{font-size:25px;line-height:1.15}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+select,.ctl button{font:16px Literata,Georgia,serif;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);max-width:100%}.ctl button{cursor:pointer}
+.slab{background:var(--slab);color:#fff}.slab .s{color:#d5e3f0}.slab h3{font-size:20px}
+.big{font-size:clamp(44px,6vw,72px);line-height:1;font-weight:600;margin:0 0 6px}
+.bars{display:grid;gap:14px;margin:18px 0}.bars div>span{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;margin-bottom:4px}.bars span b{white-space:nowrap}
+.bars u{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--blue)}.bars .hi u{background:var(--red)}
+.slab .bars u{background:#8fb9de}.slab .bars .hi u{background:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+.loop{width:100%;height:auto;display:block;max-width:560px;margin:auto}.loop text{fill:var(--ink);font:600 17px Literata,Georgia,serif;text-anchor:middle}.loop .sm{font-weight:400;font-size:15px;fill:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:0;height:42px;text-align:center;border:2px solid var(--bg)}thead th{font-weight:400;vertical-align:bottom;padding:6px 2px;line-height:1.2;color:var(--soft)}tbody th{text-align:left;font-weight:600;white-space:nowrap;padding-right:12px;position:sticky;left:0;background:var(--bg)}
+.scroll{overflow-x:auto}.scroll table{min-width:600px}
+.grp{border-top:2px solid var(--ink);padding:18px 0 26px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px}
+.grp ul{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}.grp li{break-inside:avoid;margin:0 0 16px;font-size:16px;line-height:1.45}.grp li b{display:block;line-height:1.3}
+footer{border-top:1px solid var(--line)}
+@media(max-width:820px){.two,.even,.three{grid-template-columns:minmax(0,1fr)}.grp{grid-template-columns:minmax(0,1fr);gap:10px}.pick{order:-1;min-height:256px}}
+@media(max-width:600px){.loop text{font-size:22px}.loop .sm{font-size:19px}.row{grid-template-columns:minmax(0,1fr);gap:0;padding:8px 0 2px}.grp ul{columns:1}.dots{margin-left:-8px}}
+</style></head><body>
+<section class="band"><div class="in">
+<h1>AI 走出屏幕：a16z 对 2027 年的 46 个判断</h1>
+<p>风险投资机构 a16z 请它的投资人和运营合伙人各自提出一个大想法。这些想法虽然来自不同领域，但是大多数说的是同一件事：AI 不再只回答问题，而是开始动手建造、购买、防御，并运行实验。每个点代表一个想法。你可以点选其中一个，用大白话读它。</p>
+<div class="two" style="margin-top:26px"><div><div class="map" id="map"></div>
+<div class="ctl"><label for="team">高亮哪个团队的想法</label><select id="team"></select></div></div>
+<div class="pick" id="pick" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band slab"><div class="in"><h2>判断一：硬件先变便宜，然后普及开来</h2>
+<p>“把一切的成本降下来”这个想法认为，当有人不懈地削减实体产品的成本时，这些产品就会起飞。作者预计，2027 年拦截弹、变压器、电机、卫星、反应堆和芯片也会经历同样的过程。</p>
+<div class="three" style="margin-top:28px">
+<div><h3>Starlink 终端</h3><div class="bars"><div><span>2020 年的制造成本<b>3,000 美元</b></span><u style="width:100%"></u></div><div class="hi"><span>2023 年的售价<b>599 美元</b></span><u style="width:20%"></u></div></div><p class="s">原文比较的是制造成本和售价，因此这并不是单纯的成本下降。</p></div>
+<div><h3>电池组</h3><div class="bars"><div><span>2010 年的价格<b>100</b></span><u style="width:100%"></u></div><div class="hi"><span>现在的价格<b>7</b></span><u style="width:7%"></u></div></div><p class="s">以 2010 年为 100 计算。原文说价格已经下降了 93%。</p></div>
+<div><h3>仍然倒挂：防空</h3><div class="bars"><div><span>一枚拦截弹<b>400 万美元</b></span><u style="width:100%"></u></div><div class="hi"><span>它击落的无人机<b>不到 10 万美元</b></span><u style="width:2.5%"></u></div></div><p class="s">原文说无人机的成本“在数万（美元）”。这根柱子显示的是这个区间的上限，因此两者的差距至少是 40 倍。</p></div>
+</div></div></section>
+
+<section class="band"><div class="in"><h2>判断二：从自己的错误中学习的产品</h2>
+<div class="two" style="align-items:center"><div>
+<svg class="loop" viewBox="0 0 560 400" role="img" aria-label="这是一个循环：agent 完成工作，结果被测量，失败变成测试，成功变成可复用的方法，于是下一次运行一开始就处在更好的位置。">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--blue)"/></marker></defs>
+<g fill="none" stroke="var(--blue)" stroke-width="3" marker-end="url(#a)"><path d="M375 60C440 75 470 105 474 148"/><path d="M455 252C440 300 420 322 380 338"/><path d="M180 338C130 322 112 298 104 252"/><path d="M88 148C95 100 130 72 182 60"/></g>
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><rect x="190" y="22" width="180" height="76" rx="6"/><rect x="376" y="156" width="180" height="90" rx="6"/><rect x="190" y="302" width="180" height="76" rx="6"/><rect x="4" y="156" width="180" height="90" rx="6" stroke="var(--red)" stroke-width="4"/></g>
+<text x="280" y="55">完成工作</text><text class="sm" x="280" y="80">agent 执行任务</text>
+<text x="466" y="196">测量结果</text><text class="sm" x="466" y="221">成功了吗？</text>
+<text x="280" y="335">归类结果</text><text class="sm" x="280" y="360">成功了，还是出错了？</text>
+<text x="94" y="188">留下经验</text><text class="sm" x="94" y="211">失败 → 新测试</text><text class="sm" x="94" y="232">成功 → 方法</text>
+</svg></div>
+<div><p>有几位作者描述了同一个循环。关键在红框：每次运行都会留下一些东西，因此下一次运行会从一个更好的位置开始。</p>
+<h3>在 AI 应用中</h3><p class="s">失败会变成测试，成功会变成可复用的方法。软件不仅运行工作流，还会改进工作流。</p>
+<h3>在每个团队中</h3><p class="s">市场团队可以追求“用同样的预算获得多 20% 的合格线索”，并让 agent 测试各种想法。不过，原文所说的“多 1000 倍的想法”是一种期望，而不是已经取得的结果。</p>
+<h3>在大公司中</h3><p class="s">几十年的私有数据，例如 50 年的保险理赔记录，用来训练公司自己的模型，而不是交给 AI 实验室。</p>
+<h3>在实验室中</h3><p class="s">模型从笔记和日志中学习科学家如何工作，而不只是学习他们发现了什么。</p></div></div></div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in"><h2>判断三：大多数工作用更少的 agent，最难的工作用庞大的 agent 群</h2>
+<div class="two even" style="margin-top:22px"><div><h3>日常工作：一个更好的模型胜出</h3>
+<div class="bars"><div><span>八个 Opus 4.8 agent<b>1 倍时间</b></span><u style="width:100%"></u></div><div class="hi"><span>一个 Opus 5.5 agent<b>大约一半</b></span><u style="width:50%"></u></div></div>
+<p class="s">这是在一个 92,000 行的 SQL 库中修好 96 个预先植入的 bug 并发布三个版本所用的时间。但是，模型变了，agent 的数量也变了，因此这个结果并不能证明一个 agent 胜过八个同类的 agent。</p></div>
+<div><h3>前沿问题：agent 组成一个群体</h3><div class="bars" id="sw"></div><p class="s">这些是原文自己举的例子。原文在说纳维–斯托克斯方程时，给“求解”加了引号。</p></div></div>
+<p style="margin-top:12px">这个预测是：随着模型一代代进步，一项任务所需的合适 agent 数量会下降。而 agent 群会转向任何单个 agent 都无法处理的问题。</p></div></section>
+
+<section class="band slab"><div class="in"><h2>判断四：当攻击变成自动的，你卖的就是信任</h2>
+<div class="three" style="margin-top:24px"><div><h3>发生了什么变化</h3><p>AI 现在能够大规模地发现并利用软件缺陷。原文说，一次攻击的成本正在“趋近于零”。</p></div>
+<div><h3>防御如何应对</h3><p>agent 以机器的速度进行防御。软件被重写，并在数学上被证明是安全的。而诱饵和陷阱让攻击重新变得昂贵。</p></div>
+<div><h3>谁会受益</h3><p>受益的是那些客户愿意把数据托付给它们的供应商。约束 AI agent 会成为一个产品类别，而不再只是一个研究课题。</p></div></div></div></section>
+
+<section class="band"><div class="in"><h2>判断五：很小的公司，以及由软件完成的融资</h2>
+<div class="two even" style="margin-top:20px"><div><p class="big">112</p><p>这是 a16z Speedrun 项目最近一次 Demo Day 上，平均每家创业公司收到的引荐请求数。大约 2,000 名投资人在几天之内，请求了与 80 家公司之间的 9,000 多次引荐。</p><p class="s">112 是我们用原文中的约数相除得到的。作者的结论是，agent 可以完成这种匹配。</p></div>
+<div><h3>今天的种子轮项目如何到达投资人</h3><div class="bars"><div class="hi"><span>通过引荐<b>三分之二</b></span><u style="width:66.7%"></u></div><div><span>通过其他任何方式<b>三分之一</b></span><u style="width:33.3%"></u></div></div><p class="s">原文没有给出这个比例的来源。原文预计，已经得到证明的收入会比你认识谁更重要，它甚至预测一个高中生会做出一家价值 10 亿美元的企业。</p></div></div></div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in"><h2>把它当作投资人的愿望清单来读</h2>
+<p>这些是一家机构的观点，而如果这些观点成真，这家机构会从中获利；此外，其中很少有观点附带经过测量的证据。下面的表格显示了谁写了哪些想法。Speedrun 专门支持非常早期的创业公司，八个关于创始人的想法中有六个出自它。</p>
+<div class="scroll"><table id="grid"></table></div></div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in"><h2>全部 46 个想法，每个一句话</h2><div id="all" style="margin-top:22px"></div></div></section>
+<footer class="band"><div class="in"><p class="s">来源：a16z，Big Ideas 2027，<a href="https://www.a16z.news/p/big-ideas-2027-part-1">第一部分</a>和<a href="https://www.a16z.news/p/big-ideas-2027-part-2">第二部分</a>，发布于 2026 年 12 月 16 日。各条摘要均为转述。五个判断的分组是我们做的，而六个主题来自 a16z。<a href="/posts/a16z-big-ideas-2027/zh/">阅读这篇笔记</a>。</p></div></footer>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),T=THEMES,I=IDEAS.map((r,n)=>({n,t:r[0],h:r[1],w:r[2],g:r[3],p:r[4]}));
+const teams=[...new Set(I.map(x=>x.g))].map(g=>[g,I.filter(x=>x.g===g).length]).sort((a,b)=>b[1]-a[1]);
+let cur=12,team='';
+$('map').innerHTML=T.map((t,k)=>`<div class="row"><b>${t}</b><div class="dots">${I.filter(x=>x.t===k).map(x=>`<button data-n="${x.n}" title="${x.h}" aria-label="${x.h}"><i></i></button>`).join('')}</div></div>`).join('');
+$('team').innerHTML='<option value="">全部团队（46）</option>'+teams.map(([g,c])=>`<option value="${g}">${g}（${c}）</option>`).join('');
+const show=()=>{const x=I[cur];document.querySelectorAll('.dots button').forEach(b=>{const y=I[b.dataset.n];b.classList.toggle('off',!!team&&y.g!==team);b.setAttribute('aria-pressed',y.n===cur)});
+$('pick').innerHTML=`<p class="s">${T[x.t]}</p><h3>${x.h}</h3><p style="margin-top:12px">${x.p}</p><p class="s">${x.w}，${x.g} 团队</p><div class="ctl"><button id="prev">上一个</button><button id="next">下一个</button></div>`};
+const step=d=>{const l=I.filter(x=>!team||x.g===team);const at=l.findIndex(x=>x.n===cur);cur=l[(at+d+l.length)%l.length].n;const id=d>0?'next':'prev';show();$(id).focus({preventScroll:true})};
+$('map').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.n;if(team&&I[cur].g!==team){team='';$('team').value=''}show()}};
+$('pick').onclick=e=>{if(e.target.id==='next')step(1);if(e.target.id==='prev')step(-1)};
+$('team').onchange=e=>{team=e.target.value;if(team&&I[cur].g!==team)cur=I.find(x=>x.g===team).n;show()};show();
+$('sw').innerHTML=[['写一个 C 编译器',16],['复现费马大定理的证明',1000],['一次安全评估',1200],['“求解”纳维–斯托克斯方程',10000]].map(([a,v],i)=>`<div class="${i===3?'hi':''}"><span>${a}<b>${v.toLocaleString('en-US')}</b></span><u style="width:${v/100}%"></u></div>`).join('');
+$('grid').innerHTML='<thead><tr><th></th>'+T.map(t=>`<th scope="col">${t}</th>`).join('')+'<th scope="col">合计</th></tr></thead><tbody>'+teams.map(([g,c])=>`<tr><th scope="row">${g}</th>`+T.map((t,k)=>{const v=I.filter(x=>x.g===g&&x.t===k).length;return v?`<td title="${g}，${t}：${v}" style="background:color-mix(in oklab,var(--slab) ${20+v*13}%,var(--pale));color:${v>2?'#fff':'var(--ink)'}">${v}</td>`:'<td style="color:var(--soft)">·</td>'}).join('')+`<td><b>${c}</b></td></tr>`).join('')+'</tbody>';
+$('all').innerHTML=T.map((t,k)=>`<div class="grp"><h3>${t}</h3><ul>${I.filter(x=>x.t===k).map(x=>`<li><b>${x.h}</b>${x.p}</li>`).join('')}</ul></div>`).join('');
+}</script></body></html>
