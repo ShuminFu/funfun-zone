@@ -14,6 +14,8 @@ This is a digital garden publishing system built with Astro + Obsidian.
 - `src/content/.obsidian/` - Obsidian plugins and settings
 - `src/config.ts` - Site configuration (edit this to customize)
 - `scripts/` - Setup, OG image generation, theme update
+- `public/taste/claude-projects/` - a style canvas, served as it is at
+  `/taste/claude-projects/`; `workspace-taste` explains it
 
 ## Key Patterns
 
