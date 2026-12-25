@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards inside a chat</title>
+<!-- Cards inside a chat. Look at: a card appears only when there is something to pick; a choice that was made shrinks to its answer; letters stand in a small grey square, so the answer can be typed. The open choice is ours, built from the rules; the other two were measured. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Public+Sans:wght@400..600&family=Source+Serif+4:wght@500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ws {
+    .column { max-width: 736px; margin: 0 auto; padding: 24px 20px 40px; }
+    .choice { margin: 28px 0; }
+    .offer { margin-top: 12px; }
+    .offer-row { width: 100%; }
+    .offer-row:hover { background: var(--hover); }
+    .offer-foot { padding-top: 10px; }
+  }
+</style>
+</head>
+<body class="ws">
+<main class="column">
+  <div class="chat">
+    <div class="mine">which lamp should I get for the reading room</div>
+    <p><strong>I would take the oak stand.</strong> Its light reaches both sides of a table, so four are enough.</p>
+    <div class="choice">Which delivery suits you?
+      <div class="choice-pick"><i>B</i>All four in one go, on January 12<svg class="icon is-small" aria-hidden="true"><use href="#ws-tick"/></svg></div>
+    </div>
+    <p>One more, before I order them:</p>
+    <div class="choice">Which plugs do the tables have?
+      <button class="choice-pick"><i>A</i>In the floor, under each table<span class="meta">Recommended</span></button>
+      <button class="choice-pick"><i>B</i>On the wall, behind the shelves</button>
+      <button class="choice-pick"><i>C</i>I will look tomorrow</button>
+    </div>
+    <div class="rule is-new">New</div>
+    <p>A few things I could pick up now:</p>
+    <div class="offer">
+      <div class="meta">Suggested threads</div>
+      <button class="offer-row"><span><b>Move the sockets under the tables</b><span class="meta">Two of the four tables have none within reach.</span></span><svg class="icon is-small" aria-hidden="true"><use href="#ws-enter"/></svg></button>
+      <button class="offer-row"><span><b>Ask the harbour office about the sign</b><span class="meta">Anything wider than a metre needs their yes.</span></span><svg class="icon is-small" aria-hidden="true"><use href="#ws-enter"/></svg></button>
+      <div class="offer-foot"><button class="btn is-soft is-large">Start 2 threads</button></div>
+    </div>
+  </div>
+</main>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-tick" viewBox="0 0 20 20"><path d="m4.3 10.6 3.7 3.95 7.7-9.1"/></symbol>
+  <symbol id="ws-enter" viewBox="0 0 20 20"><path d="M16.4 5v4.4a2 2 0 0 1-2 2H3.9M7.2 8.1l-3.3 3.3 3.3 3.3"/></symbol>
+</svg>
+</body>
+</html>

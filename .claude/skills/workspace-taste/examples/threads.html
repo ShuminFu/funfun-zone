@@ -12,7 +12,8 @@
     .app { display: grid; grid-template-columns: 288px minmax(0, 1fr); min-height: 100vh; }
     .hue { color: var(--project); }
     .tabs { display: flex; gap: 4px; }
-    .list { max-width: 720px; margin: 0 auto; padding: 14px 8px 32px; }
+    .list { max-width: 720px; margin: 0 auto; padding: 4px 8px 32px; }
+    .find { display: flex; gap: 8px; margin: 0 8px 19px 0; }
     @media (max-width: 720px) { .app { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } }
   }
 </style>
@@ -20,16 +21,18 @@
 <body class="ws">
 <div class="app">
   <nav class="rail" aria-label="Workspace">
-    <div class="rail-head">Fernhill</div>
+    <div class="rail-head">Fernhill<span class="seg push"><button aria-label="Chat" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#ws-talk"/></svg></button><button aria-label="Code" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ws-code"/></svg></button></span></div>
     <a class="rail-row" href="#"><svg class="icon" aria-hidden="true"><use href="#ws-plus"/></svg>New</a>
     <a class="rail-row" href="#"><svg class="icon" aria-hidden="true"><use href="#ws-search"/></svg>Search</a>
     <a class="rail-row" href="#"><svg class="icon" aria-hidden="true"><use href="#ws-stack"/></svg>Projects</a>
     <div class="rail-group">Pinned</div>
     <a class="rail-row is-item" href="#" aria-current="page"><span class="hue"><svg class="icon" aria-hidden="true"><use href="#ws-lamp"/></svg></span><span class="cut">Harbour Library</span><span class="on-hover"><svg class="icon is-small" aria-hidden="true"><use href="#ws-dots"/></svg></span></a>
-    <a class="rail-row is-item" href="#"><svg class="icon" aria-hidden="true"><use href="#ws-book"/></svg><span class="cut">Ferry timetable</span><span class="on-hover"><svg class="icon is-small" aria-hidden="true"><use href="#ws-dots"/></svg></span></a>
+    <a class="rail-row is-item" href="#"><svg class="icon" aria-hidden="true"><use href="#ws-boat"/></svg><span class="cut">Ferry timetable</span><span class="unread" role="img" aria-label="New messages"></span></a>
     <div class="rail-group">Recents</div>
     <a class="rail-row is-item" href="#"><span class="cut">Tide table for March</span></a>
+    <a class="rail-row is-item" href="#"><span class="cut">Bread for forty people, and soup for ten more</span></a>
     <a class="rail-row is-item soft" href="#">View all</a>
+    <div class="rail-foot"><span class="avatar" aria-hidden="true">M</span>Mara <span class="soft">· Studio</span></div>
   </nav>
 
   <main>
@@ -41,6 +44,7 @@
     </div>
 
     <div class="list">
+      <div class="find"><label class="input"><svg class="icon" aria-hidden="true"><use href="#ws-search"/></svg><input type="search" aria-label="Search threads" placeholder="Search threads"></label><button class="btn is-icon" aria-label="Filter"><svg class="icon" aria-hidden="true"><use href="#ws-filter"/></svg></button></div>
       <div class="list-group">Artifacts <svg class="icon is-tiny" aria-hidden="true"><use href="#ws-down"/></svg></div>
       <div class="files">
         <a class="file" href="#"><span class="file-sheet">Lamp quotes, side by side<i style="width: 40%"></i><i></i><i style="width: 92%"></i></span><span class="badge">New</span><span class="file-foot"><span class="cut">Lamp quotes, side by side</span><span class="soft">4m</span></span></a>
@@ -93,13 +97,17 @@
 </div>
 
 <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-talk" viewBox="0 0 20 20"><path d="M13.72 6A5.8 5.8 0 0 0 2.65 8.46c0 1.55.5 2.75 1.3 3.8l-1.3 2.11H7M13.5 16.37a3.86 3.86 0 1 1 3.35-1.95l.52 1.95z"/></symbol>
+  <symbol id="ws-code" viewBox="0 0 20 20"><path d="M6.49 6.53 3.02 10l3.47 3.47M13.51 6.53 16.98 10l-3.47 3.47M11.02 3.62 8.98 16.38"/></symbol>
   <symbol id="ws-plus" viewBox="0 0 20 20"><path d="M10 4.15v11.7M4.15 10h11.7"/></symbol>
   <symbol id="ws-search" viewBox="0 0 20 20"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></symbol>
   <symbol id="ws-stack" viewBox="0 0 20 20"><path d="M6.6 2.63h6.8M4.6 5.63h10.8"/><rect x="3.63" y="8.63" width="12.74" height="8.74" rx="2"/></symbol>
   <symbol id="ws-lamp" viewBox="0 0 20 20"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></symbol>
   <symbol id="ws-dots" viewBox="0 0 20 20"><path d="M5.31 10h.01M10 10h.01M14.69 10h.01" style="stroke-width: calc(var(--w) * 2)"/></symbol>
-  <symbol id="ws-book" viewBox="0 0 20 20"><path d="M10 5.2C8.4 4.1 5.9 3.6 2.63 3.63v11.1c3.27-.03 5.77.5 7.37 1.64 1.6-1.14 4.1-1.67 7.37-1.64V3.63C14.1 3.6 11.6 4.1 10 5.2zM10 5.2v11.17"/></symbol>
+  <symbol id="ws-boat" viewBox="0 0 20 20"><path d="M3.63 12.3h12.74l-1.8 4.07H5.43zM9.4 3.63v8.67M9.4 4.3l4.9 5.6H9.4"/></symbol>
   <symbol id="ws-list" viewBox="0 0 20 20"><rect x="3.13" y="3.13" width="13.74" height="13.74" rx="2"/><path d="M9.6 8h4.3M9.6 12h4.3"/><circle cx="6.5" cy="8" r="0.97" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12" r="0.97" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ws-book" viewBox="0 0 20 20"><path d="M10 5.2C8.4 4.1 5.9 3.6 2.63 3.63v11.1c3.27-.03 5.77.5 7.37 1.64 1.6-1.14 4.1-1.67 7.37-1.64V3.63C14.1 3.6 11.6 4.1 10 5.2zM10 5.2v11.17"/></symbol>
+  <symbol id="ws-filter" viewBox="0 0 20 20"><path d="M3.4 5.4h13.2M6 10h8M8.6 14.6h2.8"/></symbol>
   <symbol id="ws-down" viewBox="0 0 20 20"><path d="M4.99 7.5 10 12.5l5.01-5"/></symbol>
   <symbol id="ws-pr" viewBox="0 0 20 20"><path d="M3.31 5.31a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM3.31 14.69a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM12.69 14.69a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM5.31 7.31v5.38M14.67 12.69V7.31a2 2 0 0 0-2-2h-2.48M11.56 3.94l-1.37 1.37 1.37 1.37"/></symbol>
   <symbol id="ws-m-waiting" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.75a3.25 3.25 0 0 1 0 6.5z" fill="currentColor"/></symbol>

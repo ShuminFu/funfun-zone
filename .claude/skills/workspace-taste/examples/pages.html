@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects and library</title>
+<!-- A page of its own. Look at: the title is serif and the only large text; one black button in a page; cards are a 3% ground with no line; a long list of names has a 5% line, and the row under the pointer trades it for a grey ground. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Public+Sans:wght@400..600&family=Source+Serif+4:wght@500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ws {
+    .screen-bar > div { display: flex; gap: 2px; }
+    .screen-bar .is-main { margin-left: 8px; }
+    @media (max-width: 720px) { .screen { padding: 20px 16px; } .screen-bar { flex-wrap: wrap; } .screen-bar > div { width: 100%; } .screen-bar .push { margin-left: 3px; } }
+  }
+</style>
+</head>
+<body class="ws">
+<main>
+  <section class="screen">
+    <div class="screen-head"><h1>Projects</h1><button class="btn is-icon" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#ws-search"/></svg></button><button class="btn is-icon" aria-label="Sort"><svg class="icon" aria-hidden="true"><use href="#ws-sort"/></svg></button><button class="btn is-main">New project</button></div>
+    <div class="projects">
+      <div class="project" style="--project: light-dark(#019c7f, #2bc6a5)"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#ws-lamp"/></svg></span><a href="#"><span class="cut">Harbour Library</span><span class="meta">just now</span></a><button class="btn is-icon" aria-label="More about Harbour Library"><svg class="icon is-small" aria-hidden="true"><use href="#ws-dots"/></svg></button><button class="btn is-icon" aria-label="Pin Harbour Library" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#ws-pin"/></svg></button></div>
+      <div class="project" style="--project: light-dark(#dc3c3d, #f0605c)"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#ws-boat"/></svg></span><a href="#"><span class="cut">Ferry timetable</span><span class="meta">53 minutes ago</span></a><button class="btn is-icon" aria-label="More about Ferry timetable"><svg class="icon is-small" aria-hidden="true"><use href="#ws-dots"/></svg></button><button class="btn is-icon" aria-label="Pin Ferry timetable" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ws-pin"/></svg></button></div>
+      <div class="project" style="--project: light-dark(#257de0, #6aabf1)"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#ws-home"/></svg></span><a href="#"><span class="cut">House repairs</span><span class="meta">Dec 7</span></a><button class="btn is-icon" aria-label="More about House repairs"><svg class="icon is-small" aria-hidden="true"><use href="#ws-dots"/></svg></button><button class="btn is-icon" aria-label="Pin House repairs" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ws-pin"/></svg></button></div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="screen-head"><h1>Library</h1><label class="input"><svg class="icon is-small" aria-hidden="true"><use href="#ws-search"/></svg><input type="search" aria-label="Search the library" placeholder="Search"><kbd>Ctrl</kbd><kbd>F</kbd></label></div>
+    <div class="screen-bar">
+      <div role="tablist" aria-label="Library"><button class="tab is-line" role="tab" aria-selected="false">Recents</button><button class="tab is-line" role="tab" aria-selected="false">Artifacts</button><button class="tab is-line" role="tab" aria-selected="true">Chats</button></div>
+      <button class="btn push">Type <svg class="icon is-small" aria-hidden="true"><use href="#ws-down"/></svg></button><button class="btn">Active <svg class="icon is-small" aria-hidden="true"><use href="#ws-down"/></svg></button><button class="btn is-main">New</button>
+    </div>
+    <a class="entry" href="#"><span class="cut">Tide table for March</span><span class="meta">Updated Dec 11</span></a>
+    <a class="entry" href="#"><span class="cut">Bread for forty people</span><span class="meta">Updated Dec 2</span></a>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="ws-search" viewBox="0 0 20 20"><path d="M3.68 9.13a5.45 5.45 0 1 0 10.9 0a5.45 5.45 0 1 0 -10.9 0zM13 13l3.35 3.35"/></symbol>
+  <symbol id="ws-sort" viewBox="0 0 20 20"><path d="M6.3 16.1V4.15M3.3 7.15l3-3 3 3M13.7 3.9v11.95M10.7 12.85l3 3 3-3"/></symbol>
+  <symbol id="ws-lamp" viewBox="0 0 20 20"><path d="M7.2 3.63h5.6l2.7 6.2H4.5zM10 9.83v6.54M6.6 16.37h6.8"/></symbol>
+  <symbol id="ws-dots" viewBox="0 0 20 20"><path d="M5.31 10h.01M10 10h.01M14.69 10h.01" style="stroke-width: calc(var(--w) * 2)"/></symbol>
+  <symbol id="ws-pin" viewBox="0 0 20 20"><path d="M12.05 3.05 16.95 7.95 15.8 9.1l-.85-.1-3.1 3.1.1 2.65-1.2 1.2-6.7-6.7 1.2-1.2 2.65.1L11 5.05l-.1-.85zM7.4 12.6l-3.95 3.95"/></symbol>
+  <symbol id="ws-boat" viewBox="0 0 20 20"><path d="M3.63 12.3h12.74l-1.8 4.07H5.43zM9.4 3.63v8.67M9.4 4.3l4.9 5.6H9.4"/></symbol>
+  <symbol id="ws-home" viewBox="0 0 20 20"><path d="M4.1 9.2 10 3.9l5.9 5.3v5.17a2 2 0 0 1-2 2H6.1a2 2 0 0 1-2-2zM8.1 16.37v-3.9h3.8v3.9"/></symbol>
+  <symbol id="ws-down" viewBox="0 0 20 20"><path d="M4.99 7.5 10 12.5l5.01-5"/></symbol>
+</svg>
+</body>
+</html>

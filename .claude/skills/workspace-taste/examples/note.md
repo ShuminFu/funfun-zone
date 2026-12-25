@@ -8,7 +8,7 @@ draft: true
 ---
 
 <style>
-/* Put style.css here, without the sections this mock does not use: 4, 7, 8, 11, 12 and 13. */
+/* Put style.css here, without the sections this mock does not use: 4, 7, 8 and 11 to 18. */
 
 /* Rules for this mock alone, also under .ws */
 .ws {

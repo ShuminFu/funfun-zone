@@ -11,11 +11,14 @@
   .ws {
     .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); max-width: 1080px; margin: 0 auto; }
     .side { padding-bottom: 20px; }
-    .side + .side { box-shadow: inset 1px 0 var(--line); }
+    .side:nth-child(even) { box-shadow: inset 1px 0 var(--line); }
+    .side:nth-child(n + 3) { padding-top: 28px; }
     .side .bar { padding-left: 20px; }
     .side .list { padding: 14px 8px 0; }
     .side .chat { padding: 28px 44px 32px; }
     .side .composer { margin: 0 20px; padding-left: 14px; }
+    .side .settings-body { padding: 0 20px; }
+    .side .setting > .input { width: 200px; }
     @media (max-width: 720px) { .side + .side { box-shadow: inset 0 1px var(--line); } .side .chat { padding-inline: 24px; } .side .composer { margin: 0 10px; } }
   }
 </style>
@@ -74,11 +77,34 @@
     </div>
     <div class="composer"><input aria-label="回复这个会话" placeholder="回复这个会话"><button class="btn is-soft">发送</button></div>
   </section>
+  <section class="side" lang="en">
+    <div class="settings-body">
+      <h2>General</h2>
+      <p>You’re the only one in this project.</p>
+      <div class="setting"><span>Name</span><input class="input" aria-label="Name" value="Harbour Library"></div>
+      <label class="setting">Tell me about this project<input class="switch" type="checkbox" role="switch" checked></label>
+      <div class="setting"><span>Threads</span><button class="btn is-soft">When they need me <svg class="icon is-small" aria-hidden="true"><use href="#ws-down"/></svg></button></div>
+      <hr>
+      <div class="setting"><div>Archive project<p>It leaves the list. You can bring it back at any time.</p></div><button class="btn is-soft">Archive</button></div>
+    </div>
+  </section>
+  <section class="side" lang="zh-CN">
+    <div class="settings-body">
+      <h2>通用</h2>
+      <p>这个项目里只有你一个人。</p>
+      <div class="setting"><span>名称</span><input class="input" aria-label="名称" value="港口图书馆"></div>
+      <label class="setting">有动静时告诉我<input class="switch" type="checkbox" role="switch" checked></label>
+      <div class="setting"><span>会话</span><button class="btn is-soft">需要我的时候 <svg class="icon is-small" aria-hidden="true"><use href="#ws-down"/></svg></button></div>
+      <hr>
+      <div class="setting"><div>归档项目<p>从列表里收起来，随时可以恢复。</p></div><button class="btn is-soft">归档</button></div>
+    </div>
+  </section>
 </main>
 
 <svg width="0" height="0" style="position: absolute" aria-hidden="true">
   <symbol id="ws-pr" viewBox="0 0 20 20"><path d="M3.31 5.31a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM3.31 14.69a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM12.69 14.69a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM5.31 7.31v5.38M14.67 12.69V7.31a2 2 0 0 0-2-2h-2.48M11.56 3.94l-1.37 1.37 1.37 1.37"/></symbol>
   <symbol id="ws-chat" viewBox="0 0 20 20"><path d="M10.63 16.72A7.34 7.34 0 1 0 3.29 9.38a5.14 5.14 0 0 0 2.21 4.32l-2.17 3.02z"/><circle cx="6.88" cy="9.38" r="1.25" fill="currentColor" stroke="none"/><circle cx="10.63" cy="9.38" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.38" cy="9.38" r="1.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ws-down" viewBox="0 0 20 20"><path d="M4.99 7.5 10 12.5l5.01-5"/></symbol>
   <symbol id="ws-m-waiting" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.75a3.25 3.25 0 0 1 0 6.5z" fill="currentColor"/></symbol>
   <symbol id="ws-m-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m5.25 8.2 1.98 2.33 3.51-4.78" fill="none" style="stroke: var(--ground)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
