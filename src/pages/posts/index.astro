@@ -2,8 +2,8 @@
 /**
  * Posts Listing Page
  *
- * Lists garden posts. Public Notes stay on /notes/.
- * Supports grid/list layout toggle and pages/infinite pagination via config
+ * Lists garden posts, as rows by month or as cards. Public Notes stay on
+ * /notes/. Filters: growth stage (tabs) and tags (the search field).
  */
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -11,10 +11,9 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PostCard from '../../components/PostCard.astro';
 import GrowthIndicator from '../../components/GrowthIndicator.astro';
-import PostListItem from '../../components/PostListItem.astro';
+import Icon from '../../components/Icon.astro';
+import NoteList from '../../components/NoteList.astro';
 import LayoutToggle from '../../components/LayoutToggle.astro';
-import Pagination from '../../components/Pagination.astro';
-import InfiniteScroll from '../../components/InfiniteScroll.astro';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '../../config';
 import { calculateAllGrowth, getEffectiveGrowth, isNote, participatesInGrowth } from '../../utils/growth';
@@ -51,14 +50,13 @@ const budding = gardenPosts.filter(p => participatesInGrowth(p.data.tags) && get
 const evergreen = gardenPosts.filter(p => participatesInGrowth(p.data.tags) && getPostGrowth(p) === 'evergreen');
 const cardGrowth = (post: typeof gardenPosts[0]) =>
   participatesInGrowth(post.data.tags) ? getPostGrowth(post) : undefined;
+const stages = [
+  { status: 'seedling', label: 'Seedling', count: seedlings.length },
+  { status: 'budding', label: 'Budding', count: budding.length },
+  { status: 'evergreen', label: 'Evergreen', count: evergreen.length },
+] as const;
 
-// Config
-const { postsPerPage, layout, pagination } = siteConfig.posts;
-const isInfinite = pagination === 'infinite';
-
-// For infinite scroll, show all posts; for pages, show first page only
-const posts = isInfinite ? gardenPosts : gardenPosts.slice(0, postsPerPage);
-const totalPages = Math.ceil(gardenPosts.length / postsPerPage);
+const { layout } = siteConfig.posts;
 
 // Tags that remain on the posts listed here.
 const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))].sort();
@@ -67,136 +65,75 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
 <BaseLayout title="Garden" description="Posts growing in this garden.">
   <Header slot="header" />
 
-  <div data-layout-container class:list={["mx-auto px-4 py-12 sm:py-16", layout === 'list' ? "max-w-3xl" : "max-w-5xl"]}>
-    <!-- Header with Layout Toggle -->
-    <div class="flex items-start justify-between mb-8">
-      <div>
-        <h1 class="mb-2 text-4xl text-primary-900 dark:text-primary-100">
-          The Garden
-        </h1>
-        <p class="text-primary-600 dark:text-primary-400">
-          {gardenPosts.length} notes growing in this garden
-        </p>
-      </div>
-      <LayoutToggle defaultLayout={layout} storageKey="posts-layout" />
-    </div>
+  <div data-layout-container class:list={["ui-page", layout === 'list' ? "max-w-3xl" : "max-w-5xl"]}>
+    <div class="ui-head mb-3">
+      <h1 class="ui-title">Garden</h1>
 
-    <!-- Growth Tabs (Primary Filter) -->
-    <div class="mb-4">
-      <div class="flex flex-wrap gap-2">
-        <button
-          type="button"
-          data-growth="all"
-          aria-pressed="true"
-          class="growth-tab inline-flex items-center gap-2 rounded-xl px-4 py-2 font-sans font-medium transition-colors bg-primary-900 text-primary-50 dark:bg-primary-100 dark:text-primary-950"
-        >
-          All
-          <span class="growth-count rounded-sm px-1.5 py-0.5 text-xs">{gardenPosts.length}</span>
-        </button>
-        <button
-          type="button"
-          data-growth="seedling"
-          aria-pressed="false"
-          class="growth-tab inline-flex items-center gap-2 rounded-xl px-4 py-2 font-sans font-medium text-primary-600 transition-colors hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-100"
-        >
-          <GrowthIndicator status="seedling" size="sm" tint={false} />
-          Seedling
-          <span class="growth-count rounded-sm px-1.5 py-0.5 text-xs text-primary-600 dark:text-primary-400">{seedlings.length}</span>
-        </button>
-        <button
-          type="button"
-          data-growth="budding"
-          aria-pressed="false"
-          class="growth-tab inline-flex items-center gap-2 rounded-xl px-4 py-2 font-sans font-medium text-primary-600 transition-colors hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-100"
-        >
-          <GrowthIndicator status="budding" size="sm" tint={false} />
-          Budding
-          <span class="growth-count rounded-sm px-1.5 py-0.5 text-xs text-primary-600 dark:text-primary-400">{budding.length}</span>
-        </button>
-        <button
-          type="button"
-          data-growth="evergreen"
-          aria-pressed="false"
-          class="growth-tab inline-flex items-center gap-2 rounded-xl px-4 py-2 font-sans font-medium text-primary-600 transition-colors hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-100"
-        >
-          <GrowthIndicator status="evergreen" size="sm" tint={false} />
-          Evergreen
-          <span class="growth-count rounded-sm px-1.5 py-0.5 text-xs text-primary-600 dark:text-primary-400">{evergreen.length}</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Tag Combobox (Secondary Filter) -->
-    {allTags.length > 0 && (
-      <div class="mb-8">
-        <!-- Selected Tags (chips) -->
-        <div id="selected-tags" class="flex flex-wrap gap-2 mb-2 empty:mb-0"></div>
-
-        <!-- Search Input -->
-        <div class="relative max-w-xs">
-          <input
-            type="text"
-            id="tag-search"
-            aria-label="Filter notes by tag"
-            placeholder="Search tags..."
-            autocomplete="off"
-            class="w-full max-w-xs rounded-xl border border-primary-200 bg-white px-4 py-2 font-sans text-sm text-primary-800 placeholder:text-primary-500 focus:border-accent-500 focus:outline-none dark:border-primary-800 dark:bg-primary-900 dark:text-primary-100 dark:placeholder:text-primary-400"
-          />
-          <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary-400 pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
-          </svg>
-
-          <!-- Dropdown -->
-          <div id="tag-dropdown" class="absolute z-10 mt-1 hidden max-h-48 w-full max-w-xs overflow-y-auto rounded-xl border border-primary-200 bg-white shadow-lg shadow-primary-900/10 dark:border-primary-700 dark:bg-primary-900 dark:shadow-none">
+      <!-- Tag filter -->
+      {allTags.length > 0 && (
+        <div class="relative order-last w-full sm:order-none sm:w-60">
+          <label class="ui-field">
+            <Icon name="search" small />
+            <input type="text" id="tag-search" aria-label="Filter notes by tag" placeholder="Filter by tag" autocomplete="off" />
+          </label>
+          <div id="tag-dropdown" class="ui-menu absolute inset-x-0 top-[calc(100%+6px)] z-10 hidden max-h-72 overflow-y-auto">
             {allTags.map((tag) => (
-              <button
-                type="button"
-                data-tag={tag}
-                class="tag-option w-full text-left px-4 py-2 text-sm text-primary-700 dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-primary-700 transition-colors"
-              >
-                #{tag}
+              <button type="button" data-tag={tag} class="tag-option ui-menu-row" aria-pressed="false">
+                {tag}
+                <Icon name="tick" small class="ui-tick" />
               </button>
             ))}
-            <div id="no-tags-match" class="hidden px-4 py-2 text-sm text-primary-500 dark:text-primary-400">
-              No tags match
-            </div>
+            <p id="no-tags-match" class="ui-text hidden px-2.5 py-1.5 text-[var(--ui-soft)]">No tag has this name</p>
           </div>
         </div>
-      </div>
-    )}
+      )}
+      <LayoutToggle defaultLayout={layout} storageKey="notes-view" />
+    </div>
 
-    <!-- Posts -->
+    <!-- Growth stages -->
+    <div class="ui-tabs" role="group" aria-label="Growth stage">
+      <button type="button" data-growth="all" aria-pressed="true" class="growth-tab ui-tab">
+        All <span class="ui-meta">{gardenPosts.length}</span>
+      </button>
+      {stages.map((stage) => (
+        <button type="button" data-growth={stage.status} aria-pressed="false" class="growth-tab ui-tab">
+          <GrowthIndicator status={stage.status} size="sm" />
+          {stage.label} <span class="ui-meta">{stage.count}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Chosen tags -->
+    <div id="selected-tags" class="mt-3 flex flex-wrap gap-1.5 empty:hidden"></div>
+
     {gardenPosts.length > 0 ? (
-      <>
+      <div id="posts" class="mt-9">
+        <div data-view="list" class:list={[layout === 'grid' && "hidden"]}>
+          <NoteList posts={gardenPosts} growthOf={getPostGrowth} />
+        </div>
         <!-- Grid items stay height:auto. h-full on the item would size each card to its content. -->
-        <div id="posts-grid" data-view="grid" class:list={["mb-12 grid grid-cols-1 gap-8 md:grid-flow-dense md:grid-cols-2 lg:grid-cols-3", layout === 'list' && "hidden"]}>
+        <div data-view="grid" class:list={["grid gap-3 md:grid-flow-dense md:grid-cols-2 lg:grid-cols-3", layout === 'list' && "hidden"]}>
           {gardenPosts.map((post) => (
             <div class:list={["post-card flex min-w-0 flex-col", post.data.icon && "md:col-span-2"]} data-growth={cardGrowth(post)} data-tags={JSON.stringify(post.data.tags || [])}>
               <PostCard headingLevel={2} post={post} effectiveGrowth={getPostGrowth(post)} />
             </div>
           ))}
         </div>
-        <div id="posts-list" data-view="list" class:list={["mb-12", layout === 'grid' && "hidden"]}>
-          {gardenPosts.map((post) => (
-            <div class="post-card min-w-0" data-growth={cardGrowth(post)} data-tags={JSON.stringify(post.data.tags || [])}>
-              <PostListItem post={post} effectiveGrowth={getPostGrowth(post)} />
-            </div>
-          ))}
-        </div>
-      </>
+      </div>
     ) : (
-      <div class="text-center py-12">
-        <p class="text-primary-600 dark:text-primary-400">
-          No notes have been planted yet. Start adding content to see them here!
-        </p>
+      <div class="ui-empty">
+        <Icon name="leaf" />
+        <h2>Nothing is planted yet</h2>
+        <p>Notes appear here once they are in the garden.</p>
       </div>
     )}
 
-    <!-- Empty State (when filters match nothing) -->
-    <div id="empty-state" class="hidden text-center py-12">
-      <p class="text-primary-600 dark:text-primary-400">
-        No notes match your filters.
-      </p>
+    <!-- When the filters match nothing -->
+    <div id="empty-state" class="ui-empty hidden">
+      <Icon name="search" />
+      <h2>No note matches</h2>
+      <p>Try another stage, or fewer tags.</p>
+      <div><button type="button" id="clear-filters" class="ui-btn">Show all notes</button></div>
     </div>
   </div>
 
@@ -207,9 +144,12 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
   function initFilters() {
     const tabs = document.querySelectorAll('.growth-tab');
     const postCards = document.querySelectorAll('.post-card');
-    const postsGrid = document.getElementById('posts-grid');
-    const postsList = document.getElementById('posts-list');
+    const groups = document.querySelectorAll<HTMLElement>('.note-group');
+    const posts = document.getElementById('posts');
     const emptyState = document.getElementById('empty-state');
+    if (!posts || posts.dataset.bound) return;
+    // Both load events call this. A second bind would add and remove a tag on one tap.
+    posts.dataset.bound = '1';
 
     // Tag combobox elements
     const tagSearch = document.getElementById('tag-search') as HTMLInputElement;
@@ -233,68 +173,36 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
       selectedTags = tagsParam.split(',').filter(t => t);
     }
 
-    // One accent fill for every stage, so the selected pill follows the theme.
-    // Stage color stays on the idle icon; a selected icon inherits the pill text.
-    const tabBase = 'growth-tab inline-flex items-center gap-2 rounded-xl px-4 py-2 font-sans font-medium transition-colors';
-    const tabOn = 'bg-primary-900 text-primary-50 dark:bg-primary-100 dark:text-primary-950';
-    const tabOff = 'text-primary-600 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-100';
-    const badgeOn = 'growth-count rounded-sm px-1.5 py-0.5 text-xs';
-    const badgeOff = 'growth-count rounded-sm px-1.5 py-0.5 text-xs text-primary-600 dark:text-primary-400';
-
     function updateTabStyles() {
       tabs.forEach((tab) => {
-        const growth = tab.getAttribute('data-growth');
-        const isActive = growth === activeGrowth;
-
-        tab.className = `${tabBase} ${isActive ? tabOn : tabOff}`;
-        tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-
-        const badge = tab.querySelector('.growth-count');
-        if (badge) badge.className = isActive ? badgeOn : badgeOff;
-
-        const icon = tab.querySelector('svg');
-        if (icon && growth && growth !== 'all') {
-          icon.classList.remove('growth-seedling', 'growth-budding', 'growth-evergreen');
-          if (!isActive) icon.classList.add(`growth-${growth}`);
-        }
+        tab.setAttribute('aria-pressed', String(tab.getAttribute('data-growth') === activeGrowth));
       });
     }
 
     function renderSelectedTags() {
       if (!selectedTagsContainer) return;
-      selectedTagsContainer.innerHTML = selectedTags.map(tag => `
-        <span class="inline-flex items-center gap-1 rounded-full bg-accent-100 px-2.5 py-1 text-xs text-accent-800 dark:bg-accent-900 dark:text-accent-200">
-          #${tag}
-          <button type="button" data-remove-tag="${tag}" class="hover:text-accent-900 dark:hover:text-accent-100">
-            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M18 6L6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </span>
-      `).join('');
-
-      // Add remove handlers
-      selectedTagsContainer.querySelectorAll('[data-remove-tag]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const tag = btn.getAttribute('data-remove-tag');
-          if (tag) {
-            selectedTags = selectedTags.filter(t => t !== tag);
+      // Built as elements, not markup: the tag can come from the address bar.
+      selectedTagsContainer.replaceChildren(
+        ...selectedTags.map((tag) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'ui-chip cursor-pointer gap-1.5';
+          chip.setAttribute('aria-label', `Remove ${tag}`);
+          chip.append(tag, Object.assign(document.createElement('span'), { textContent: '×', ariaHidden: 'true' }));
+          chip.addEventListener('click', () => {
+            selectedTags = selectedTags.filter((t) => t !== tag);
             renderSelectedTags();
             updateTagOptions();
             filterPosts();
-          }
-        });
-      });
+          });
+          return chip;
+        })
+      );
     }
 
     function updateTagOptions() {
-      tagOptions.forEach(opt => {
-        const tag = opt.getAttribute('data-tag');
-        if (tag && selectedTags.includes(tag)) {
-          opt.classList.add('bg-primary-100', 'dark:bg-primary-800');
-        } else {
-          opt.classList.remove('bg-primary-100', 'dark:bg-primary-800');
-        }
+      tagOptions.forEach((opt) => {
+        opt.setAttribute('aria-pressed', String(selectedTags.includes(opt.getAttribute('data-tag') || '')));
       });
     }
 
@@ -335,23 +243,14 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
         }
       });
 
-      if (emptyState && postsGrid && postsList) {
-        if (visibleCount === 0) {
-          emptyState.classList.remove('hidden');
-          postsGrid.classList.add('hidden');
-          postsList.classList.add('hidden');
-        } else {
-          emptyState.classList.add('hidden');
-          const currentLayout = localStorage.getItem('posts-layout') || 'grid';
-          if (currentLayout === 'grid') {
-            postsGrid.classList.remove('hidden');
-            postsList.classList.add('hidden');
-          } else {
-            postsList.classList.remove('hidden');
-            postsGrid.classList.add('hidden');
-          }
-        }
-      }
+      // A month with nothing left in it goes too.
+      groups.forEach((group) => {
+        const left = [...group.querySelectorAll<HTMLElement>('.post-card')].some((row) => row.style.display !== 'none');
+        group.style.display = left ? '' : 'none';
+      });
+
+      posts!.classList.toggle('hidden', visibleCount === 0);
+      emptyState?.classList.toggle('hidden', visibleCount > 0);
 
       // Update URL
       const params = new URLSearchParams();
@@ -370,6 +269,15 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
       });
     });
 
+    document.getElementById('clear-filters')?.addEventListener('click', () => {
+      activeGrowth = 'all';
+      selectedTags = [];
+      updateTabStyles();
+      renderSelectedTags();
+      updateTagOptions();
+      filterPosts();
+    });
+
     // Tag search handlers
     if (tagSearch && tagDropdown) {
       tagSearch.addEventListener('focus', () => {
@@ -378,6 +286,13 @@ const allTags = [...new Set(gardenPosts.flatMap((post) => post.data.tags || []))
 
       tagSearch.addEventListener('input', () => {
         filterDropdown(tagSearch.value);
+      });
+
+      tagSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          tagDropdown.classList.add('hidden');
+          tagSearch.blur();
+        }
       });
 
       // Close dropdown when clicking outside

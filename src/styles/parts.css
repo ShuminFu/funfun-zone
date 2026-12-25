@@ -1,0 +1,585 @@
+/**
+ * The site's own parts: bar, buttons, menus, rows, cards, fields.
+ *
+ * Sizes and greys come from .claude/skills/workspace-taste (measures.md says
+ * where each number was measured). Every grey is the theme's text colour seen
+ * through, so the parts work on every colour theme, light and dark. Names
+ * start with ui- because notes bring their own CSS and must not collide.
+ */
+
+:root {
+  --ui-ink: var(--foreground);
+  --ui-soft: var(--muted-foreground);
+
+  /* Grounds: 3% lies on the page, 5% is pressed or typed into, 10% is chosen. */
+  --ui-hover: color-mix(in srgb, var(--foreground) 3%, transparent);
+  --ui-hover-2: color-mix(in srgb, var(--foreground) 5.5%, transparent);
+  --ui-fill: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --ui-fill-2: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --ui-selected: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --ui-raised: var(--background);
+
+  /* Lines: how dark a line is ranks it. */
+  --ui-elbow: color-mix(in srgb, var(--foreground) 20%, transparent);
+  --ui-line: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --ui-line-soft: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --ui-line-faint: color-mix(in srgb, var(--foreground) 8%, transparent);
+
+  /* The one main button of a page. */
+  --ui-main: rgb(var(--color-primary-950));
+  --ui-main-hover: rgb(var(--color-primary-700));
+  --ui-on-main: rgb(var(--color-primary-50));
+
+  --ui-focus: rgb(var(--color-accent-500));
+  --ui-scrim: rgb(0 0 0 / 0.4);
+
+  /* Only what floats has a shadow. */
+  --ui-shadow-menu: 0 0 0 1px var(--ui-line-faint), 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08);
+  --ui-shadow-tab: 0 0 1px rgb(0 0 0 / 0.28), 0 1px 3px rgb(0 0 0 / 0.12);
+
+  --ui-sans: Inter, "Inter Fallback", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ui-serif: "Source Serif 4", "Source Serif 4 Fallback", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --ui-bar: 45px;
+}
+
+.dark {
+  --ui-fill: color-mix(in srgb, var(--foreground) 7.5%, transparent);
+  --ui-fill-2: color-mix(in srgb, var(--foreground) 15%, transparent);
+  --ui-selected: color-mix(in srgb, var(--foreground) 15%, transparent);
+  --ui-raised: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  --ui-line-faint: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --ui-main: rgb(var(--color-primary-100));
+  --ui-main-hover: rgb(var(--color-primary-300));
+  --ui-on-main: rgb(var(--color-primary-950));
+  --ui-scrim: rgb(0 0 0 / 0.5);
+  /* In the dark a shadow must be about three times as strong. */
+  --ui-shadow-menu: 0 0 0 1px var(--ui-line-faint), 0 8px 24px rgb(0 0 0 / 0.32), 0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+@layer components {
+  /* ---------- Text ---------- */
+  .ui-title {
+    color: var(--ui-ink);
+    font: 500 24px/32px var(--ui-serif);
+    text-wrap: balance;
+  }
+
+  .ui-text {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .ui-lead {
+    color: var(--ui-soft);
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .ui-meta {
+    color: var(--ui-soft);
+    font-size: 13px;
+    line-height: 17px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A group is a line of grey text with space above it. */
+  .ui-group {
+    color: var(--ui-soft);
+    font: 500 13px/20px var(--ui-sans);
+  }
+
+  /* Two lines of Chinese look crowded at the Latin line height. */
+  :is(.ui-text, .ui-lead):lang(zh) {
+    line-height: 24px;
+  }
+
+  .ui-link {
+    color: var(--ui-soft);
+    text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .ui-link:hover {
+    color: var(--ui-ink);
+  }
+
+  .ui-icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ui-icon.is-small {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.56;
+  }
+
+  /* ---------- Page ---------- */
+  .ui-page {
+    width: 100%;
+    margin-inline: auto;
+    padding: 40px 16px 64px;
+  }
+
+  .ui-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+  }
+
+  .ui-head > :first-child {
+    margin-right: auto;
+  }
+
+  @media (min-width: 640px) {
+    .ui-page {
+      padding: 52px 32px 96px;
+    }
+  }
+
+  /* ---------- Buttons: the ground changes at once ---------- */
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+    font: 500 14px/20px var(--ui-sans);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .ui-btn:hover {
+    background: var(--ui-fill-2);
+  }
+
+  .ui-btn.is-main {
+    background: var(--ui-main);
+    color: var(--ui-on-main);
+  }
+
+  .ui-btn.is-main:hover {
+    background: var(--ui-main-hover);
+  }
+
+  .ui-btn.is-bare {
+    background: none;
+    color: var(--ui-soft);
+    font-weight: 400;
+  }
+
+  .ui-btn.is-bare:hover {
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+  }
+
+  .ui-icon-btn {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--ui-soft);
+    cursor: pointer;
+  }
+
+  .ui-icon-btn:is(:hover, [aria-expanded="true"]) {
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+  }
+
+  :is(.ui-btn, .ui-icon-btn, .ui-row, .ui-card, .ui-menu-row, .ui-tab, .ui-nav a, .ui-chip):focus-visible {
+    outline: 1px solid var(--ui-focus);
+    outline-offset: 0;
+  }
+
+  /* A finger needs more room than a pointer. */
+  @media (pointer: coarse) {
+    .ui-btn {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+    }
+
+    .ui-icon-btn {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  /* ---------- Top bar ---------- */
+  .ui-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: var(--ui-bar);
+    padding: 0 8px 0 12px;
+    border-bottom: 1px solid var(--ui-line);
+    background: var(--background);
+  }
+
+  .ui-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ui-ink);
+    font: 500 17px/20px var(--ui-serif);
+    white-space: nowrap;
+  }
+
+  .ui-tools {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  /* Five tools and the name need 350px; under that the mark stands alone. */
+  @media (max-width: 351px) {
+    .ui-brand > span {
+      display: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .ui-tools {
+      gap: 4px;
+    }
+  }
+
+  .ui-nav {
+    display: flex;
+    gap: 2px;
+    margin-left: 12px;
+  }
+
+  .ui-nav a {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--ui-soft);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  .ui-nav a:hover {
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+  }
+
+  .ui-nav a[aria-current] {
+    background: var(--ui-selected);
+    color: var(--ui-ink);
+  }
+
+  /* ---------- Menus and windows ---------- */
+  .ui-menu {
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--ui-raised);
+    box-shadow: var(--ui-shadow-menu);
+  }
+
+  .ui-menu-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: var(--ui-ink);
+    font-size: 14px;
+    line-height: 20px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ui-menu-row:is(:hover, .is-active) {
+    background: var(--ui-fill);
+  }
+
+  .ui-menu-row > .ui-icon {
+    color: var(--ui-soft);
+  }
+
+  /* What is chosen has a tick at the end of its row. */
+  .ui-menu-row > .ui-tick {
+    margin-left: auto;
+    visibility: hidden;
+  }
+
+  .ui-menu-row:is([aria-checked="true"], [aria-pressed="true"]) > .ui-tick {
+    visibility: visible;
+  }
+
+  @media (pointer: coarse) {
+    .ui-menu-row {
+      min-height: 40px;
+    }
+  }
+
+  /* ---------- Rows: no boxes and no rules between them ---------- */
+  .ui-rows {
+    margin-inline: -12px;
+  }
+
+  .ui-row {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--ui-ink);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .ui-row:hover {
+    background: var(--ui-hover-2);
+  }
+
+  .ui-row:lang(zh) {
+    line-height: 24px;
+  }
+
+  /* Centred on the first line, whatever its height. */
+  .ui-row > .ui-mark {
+    height: 1lh;
+    display: grid;
+    place-items: center;
+    color: var(--ui-soft);
+  }
+
+  .ui-row-title {
+    display: block;
+    font-weight: 500;
+    font-size: inherit;
+    text-wrap: pretty;
+  }
+
+  .ui-row-line {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ui-soft);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .ui-row > .ui-meta {
+    min-width: 45px;
+    line-height: inherit;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---------- Cards: a 3% ground, no line, no shadow ---------- */
+  .ui-card {
+    display: block;
+    min-width: 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--ui-hover);
+    color: var(--ui-ink);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  a.ui-card:hover,
+  .ui-card:has(> a:hover) {
+    background: var(--ui-hover-2);
+  }
+
+  .ui-card:lang(zh) {
+    line-height: 24px;
+  }
+
+  .ui-tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: var(--ui-tile, var(--ui-soft));
+  }
+
+  .ui-chip {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 24px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--ui-fill);
+    color: var(--ui-soft);
+    font-size: 13px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  a.ui-chip:hover {
+    background: var(--ui-fill-2);
+    color: var(--ui-ink);
+  }
+
+  /* ---------- Tabs: plain words, a line under the chosen one ---------- */
+  .ui-tabs {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ui-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ui-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    height: 32px;
+    color: var(--ui-soft);
+    font-size: 14px;
+    line-height: 20px;
+    cursor: pointer;
+  }
+
+  .ui-tab::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1.5px;
+  }
+
+  .ui-tab:hover::after {
+    background: var(--ui-elbow);
+  }
+
+  .ui-tab[aria-pressed="true"] {
+    color: var(--ui-ink);
+  }
+
+  .ui-tab[aria-pressed="true"]::after {
+    background: var(--ui-ink);
+  }
+
+  /* A switch between two views: the chosen part is raised out of the grey. */
+  .ui-seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--ui-fill);
+  }
+
+  .ui-seg > button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--ui-soft);
+    cursor: pointer;
+  }
+
+  .ui-seg > [aria-pressed="true"] {
+    background: var(--ui-raised);
+    box-shadow: var(--ui-shadow-tab);
+    color: var(--ui-ink);
+  }
+
+  /* ---------- Fields: a grey ground, no border, a blue ring in use ---------- */
+  .ui-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--ui-fill);
+    color: var(--ui-soft);
+  }
+
+  .ui-field:focus-within {
+    box-shadow: 0 0 0 1px var(--ui-focus);
+  }
+
+  .ui-field input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    color: var(--ui-ink);
+    /* 16px keeps iOS from zooming in on the field. */
+    font-size: 16px;
+    line-height: 20px;
+    outline: none;
+  }
+
+  .ui-field input::placeholder {
+    color: var(--ui-soft);
+    opacity: 1;
+  }
+
+  @media (pointer: fine) {
+    .ui-field input {
+      font-size: 14px;
+    }
+  }
+
+  .ui-kbd {
+    padding: 0 5px;
+    border: 1px solid var(--ui-line);
+    border-radius: 4px;
+    color: var(--ui-soft);
+    font: 400 12px/16px var(--ui-sans);
+  }
+
+  /* ---------- Nothing here ---------- */
+  .ui-empty {
+    display: grid;
+    justify-items: center;
+    max-width: 350px;
+    margin: 96px auto;
+    color: var(--ui-soft);
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+  }
+
+  .ui-empty > .ui-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 16px;
+  }
+
+  .ui-empty > :is(h1, h2) {
+    margin-bottom: 4px;
+    color: var(--ui-ink);
+    font: 500 14px/20px var(--ui-sans);
+  }
+
+  .ui-empty > div {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+  }
+}

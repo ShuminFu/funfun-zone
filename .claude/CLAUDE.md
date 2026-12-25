@@ -7,8 +7,10 @@ This is a digital garden publishing system built with Astro + Obsidian.
 - `src/components/` - Astro components (theme UI)
 - `src/layouts/` - Page layouts (BaseLayout, PostLayout)
 - `src/pages/` - Route definitions
-- `src/styles/` - Global CSS (Tailwind)
-- `src/themes/` - Color theme definitions (classic, sage, anthropic, nord, minimal)
+- `src/styles/` - Global CSS (Tailwind). `parts.css` holds the site's own parts:
+  bar, buttons, menus, rows, cards, fields
+- `src/themes/` - Color theme definitions (quiet is the default; classic, sage,
+  anthropic, nord and minimal are in the menu)
 - `src/utils/` - Remark/Rehype plugins for markdown processing
 - `src/content/` - Obsidian vault (posts, pages, projects, docs)
 - `src/content/.obsidian/` - Obsidian plugins and settings
@@ -28,6 +30,15 @@ This is a digital garden publishing system built with Astro + Obsidian.
 
 ## Design rules
 
+- The site wears the quiet style that `workspace-taste` measured. Build a page
+  from the `ui-*` classes in `src/styles/parts.css` and icons from
+  `src/components/Icon.astro` before writing new CSS.
+- One serif title per page (`ui-title`). Everything else is Inter, 13 to 15px in
+  the interface, weight 600 at most, in sentence case.
+- Greys are the text colour seen through: 3% lies on the page, 5% is pressed or
+  typed into, 10% is chosen. Colour marks a state or a topic, nothing else. One
+  black button per page. A shadow only under what floats.
+- Lists are rows without boxes or rules, grouped by a line of grey text.
 - Colours come from the theme ramps (`primary-*`, `accent-*`) or the status
   tokens (`--growth-*`, `--status-*` in `src/styles/global.css`). No raw
   Tailwind palette colours (`gray-600`, `green-500`) and no hex values in

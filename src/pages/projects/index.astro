@@ -12,6 +12,7 @@ import Footer from '../../components/Footer.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ProjectListItem from '../../components/ProjectListItem.astro';
 import LayoutToggle from '../../components/LayoutToggle.astro';
+import Icon from '../../components/Icon.astro';
 
 const allProjects = await getCollection('projects');
 
@@ -22,81 +23,54 @@ const projects = allProjects.sort((a, b) => {
   return a.data.title.localeCompare(b.data.title);
 });
 
-const featuredProjects = projects.filter(p => p.data.featured);
-const otherProjects = projects.filter(p => !p.data.featured);
+const groups = [
+  { label: 'Featured', projects: projects.filter(p => p.data.featured) },
+  { label: 'All projects', projects: projects.filter(p => !p.data.featured) },
+].filter(group => group.projects.length > 0);
 
 // Default to grid layout
-const defaultLayout = 'grid';
+const defaultLayout: 'grid' | 'list' = 'grid';
 ---
 
 <BaseLayout title="Projects" description="A showcase of my projects and work">
   <Header slot="header" />
 
-  <div data-layout-container class="container mx-auto px-4 py-12 max-w-5xl">
-    <!-- Header with Layout Toggle -->
-    <div class="flex items-start justify-between mb-12">
-      <div class="text-center flex-1">
-        <h1 class="text-4xl font-semibold text-primary-900 dark:text-primary-100 mb-4">Projects</h1>
-        <p class="text-xl text-primary-600 dark:text-primary-400 max-w-2xl mx-auto">
-          A collection of things I've built and contributed to
-        </p>
-      </div>
-      <LayoutToggle defaultLayout={defaultLayout} storageKey="projects-layout" />
+  <div data-layout-container class="ui-page max-w-5xl">
+    <div class="ui-head mb-2">
+      <h1 class="ui-title">Projects</h1>
+      {projects.length > 0 && <LayoutToggle defaultLayout={defaultLayout} storageKey="projects-view" />}
     </div>
+    <p class="ui-lead mb-9">Things I've built and contributed to.</p>
 
     {projects.length > 0 ? (
       <>
-        <div data-view="grid" class={defaultLayout === 'list' ? 'hidden' : ''}>
-          {featuredProjects.length > 0 && (
-            <section class="mb-12">
-              <h2 class="text-2xl font-semibold text-primary-900 dark:text-primary-100 mb-6">Featured</h2>
-              <div class="grid md:grid-cols-2 gap-6">
-                {featuredProjects.map(project => (
-                  <ProjectCard project={project} featured={true} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {otherProjects.length > 0 && (
+        <div data-view="grid" class:list={["space-y-9", defaultLayout === 'list' && 'hidden']}>
+          {groups.map((group) => (
             <section>
-              <h2 class="text-2xl font-semibold text-primary-900 dark:text-primary-100 mb-6">All Projects</h2>
-              <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {otherProjects.map(project => (
-                  <ProjectCard project={project} />
-                ))}
+              <h2 class="ui-group mb-3">{group.label}</h2>
+              <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                {group.projects.map(project => <ProjectCard project={project} />)}
               </div>
             </section>
-          )}
+          ))}
         </div>
-
-        <div data-view="list" class={defaultLayout === 'grid' ? 'hidden' : ''}>
-          {featuredProjects.length > 0 && (
-            <section class="mb-8">
-              <h2 class="text-2xl font-semibold text-primary-900 dark:text-primary-100 mb-4">Featured</h2>
-              <div class="divide-y divide-primary-200 dark:divide-primary-800">
-                {featuredProjects.map(project => (
-                  <ProjectListItem project={project} featured={true} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {otherProjects.length > 0 && (
+        <div data-view="list" class:list={["space-y-9", defaultLayout === 'grid' && 'hidden']}>
+          {groups.map((group) => (
             <section>
-              <h2 class="text-2xl font-semibold text-primary-900 dark:text-primary-100 mb-4">All Projects</h2>
-              <div class="divide-y divide-primary-200 dark:divide-primary-800">
-                {otherProjects.map(project => (
-                  <ProjectListItem project={project} />
-                ))}
+              <h2 class="ui-group mb-1.5">{group.label}</h2>
+              <div class="ui-rows space-y-0.5">
+                {group.projects.map(project => <ProjectListItem project={project} />)}
               </div>
             </section>
-          )}
+          ))}
         </div>
       </>
     ) : (
-      <div class="text-center py-12">
-        <p class="text-primary-600 dark:text-primary-400">No projects yet. Start creating!</p>
+      <div class="ui-empty">
+        <Icon name="stack" />
+        <h2>No projects yet</h2>
+        <p>The notes are in the garden.</p>
+        <div><a href="/posts/" class="ui-btn">Browse the garden</a></div>
       </div>
     )}
   </div>

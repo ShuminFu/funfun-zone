@@ -2,11 +2,13 @@
 /**
  * CommandPalette Component
  *
- * Global search and quick actions panel (Ctrl+K)
+ * Search over notes and pages, with a few shortcuts while the field is empty.
+ * Opens with Ctrl+K or the search button in the bar; arrow keys and Enter pick.
  */
 
 import { getCollection } from 'astro:content';
 import { siteConfig } from '../config';
+import Icon from './Icon.astro';
 
 // Get all searchable content
 const posts = await getCollection('posts', ({ data }) => {
@@ -34,7 +36,7 @@ const searchIndex = [
     tags: [],
   })),
   {
-    title: 'Public Notes',
+    title: 'Public notes',
     description: 'Short notes, kept outside the garden\'s growth stages.',
     url: '/notes/',
     type: 'page' as const,
@@ -48,84 +50,55 @@ const searchData = JSON.stringify(searchIndex);
 {siteConfig.features.commandPalette && (
   <div
     id="command-palette"
-    class="hidden fixed inset-0 z-50"
+    class="fixed inset-0 z-50 hidden"
     role="dialog"
     aria-modal="true"
     aria-label="Search"
   >
-    <!-- Backdrop -->
-    <div id="command-palette-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div id="command-palette-backdrop" class="absolute inset-0 bg-[var(--ui-scrim)]"></div>
 
-    <!-- Panel -->
-    <div class="relative flex items-start justify-center pt-[15vh] px-4">
-      <div class="w-full max-w-xl overflow-hidden rounded-xl border border-primary-200 bg-primary-50 animate-scale-in dark:border-primary-700 dark:bg-primary-900">
-        <!-- Search Input -->
-        <div class="flex items-center border-b border-primary-200 dark:border-primary-700">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-5 h-5 ml-4 text-primary-500"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input
-            id="command-palette-input"
-            type="text"
-            aria-label="Search notes and pages"
-            class="w-full px-4 py-4 bg-transparent text-primary-900 dark:text-primary-100 placeholder-primary-500 focus:outline-hidden"
-            placeholder="Search notes, pages, and more..."
-            autocomplete="off"
-          />
-          <kbd class="hidden sm:flex items-center px-2 py-1 mr-4 text-xs font-mono text-primary-500 bg-primary-100 dark:bg-primary-800 rounded-sm">
-            ESC
-          </kbd>
+    <div class="relative mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl animate-scale-in overflow-hidden rounded-2xl bg-[var(--ui-raised)] shadow-[var(--ui-shadow-menu)]">
+      <label class="flex h-12 items-center gap-3 border-b border-[var(--ui-line-soft)] px-4 text-[var(--ui-soft)]">
+        <Icon name="search" />
+        <!-- 16px keeps iOS from zooming in on the field. -->
+        <input
+          id="command-palette-input"
+          type="text"
+          role="combobox"
+          aria-label="Search notes and pages"
+          aria-expanded="true"
+          aria-controls="command-palette-results"
+          class="min-w-0 grow bg-transparent text-base text-[var(--ui-ink)] placeholder:text-[var(--ui-soft)] focus:outline-hidden sm:text-[15px]"
+          placeholder="Search notes and pages"
+          autocomplete="off"
+        />
+        <kbd class="ui-kbd hidden sm:block">Esc</kbd>
+      </label>
+
+      <div id="command-palette-results" class="max-h-[min(60vh,26rem)] overflow-y-auto p-1.5">
+        <!-- Shown while the field is empty -->
+        <div id="command-palette-quick-actions">
+          <a href="/posts/" class="command-palette-item ui-menu-row"><Icon name="leaf" /> Browse the garden</a>
+          <a href="/notes/" class="command-palette-item ui-menu-row"><Icon name="note" /> Public notes</a>
+          <button type="button" class="command-palette-item ui-menu-row" data-action="toggle-theme">
+            <Icon name="moon" /> Switch between light and dark
+          </button>
         </div>
 
-        <!-- Results -->
-        <div id="command-palette-results" class="max-h-80 overflow-y-auto p-2">
-          <!-- Quick Actions (shown when empty) -->
-          <div id="command-palette-quick-actions">
-            <div class="px-3 py-2 text-xs font-medium text-primary-500 uppercase">Quick Actions</div>
-            <button
-              class="command-palette-item w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800 text-left"
-              data-action="toggle-theme"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="5"/>
-                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-              </svg>
-              <span class="text-primary-900 dark:text-primary-100">Toggle dark mode</span>
-            </button>
-            <a
-              href="/posts/"
-              class="command-palette-item w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8z"/>
-                <path d="M12 22v-6"/>
-              </svg>
-              <span class="text-primary-900 dark:text-primary-100">Browse the garden</span>
-            </a>
-            <a
-              href="/notes/"
-              class="command-palette-item w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-                <path d="M14 3v5h5M8 13h8M8 17h5"/>
-              </svg>
-              <span class="text-primary-900 dark:text-primary-100">Public Notes</span>
-            </a>
-          </div>
-
-          <!-- Search Results (hidden initially) -->
-          <div id="command-palette-search-results" class="hidden"></div>
-        </div>
+        <div id="command-palette-search-results" class="hidden"></div>
       </div>
     </div>
+
+    <!-- Copied once for each result -->
+    <template id="command-palette-row">
+      <a class="command-palette-item ui-menu-row">
+        <Icon name="doc" />
+        <span class="min-w-0">
+          <span data-title class="block truncate"></span>
+          <span data-line class="ui-meta block truncate"></span>
+        </span>
+      </a>
+    </template>
   </div>
 )}
 
@@ -139,7 +112,7 @@ const searchData = JSON.stringify(searchIndex);
   let fuse: Fuse<any> | undefined;
   const searchIndex = JSON.parse(document.getElementById('command-palette-data')?.textContent || '[]');
 
-  async function initSearch() {
+  function initSearch() {
     if (!fuse) {
       fuse = new Fuse(searchIndex, {
         keys: ['title', 'description', 'tags'],
@@ -151,98 +124,107 @@ const searchData = JSON.stringify(searchIndex);
 
   function initCommandPalette() {
     const palette = document.getElementById('command-palette');
-    const input = document.getElementById('command-palette-input');
-    const backdrop = document.getElementById('command-palette-backdrop');
+    const input = document.getElementById('command-palette-input') as HTMLInputElement | null;
     const quickActions = document.getElementById('command-palette-quick-actions');
     const searchResults = document.getElementById('command-palette-search-results');
+    const rowTemplate = document.getElementById('command-palette-row') as HTMLTemplateElement | null;
 
-    if (!palette || !input) return;
+    if (!palette || !input || !quickActions || !searchResults || !rowTemplate) return;
+    // Both load events call this. A second bind would toggle the theme twice.
+    if (palette.dataset.bound) return;
+    palette.dataset.bound = '1';
 
-    // Keyboard shortcut to open
-    document.addEventListener('keydown', async (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        await initSearch();
-        openPalette();
-      }
+    let opener: HTMLElement | null = null;
+    const isOpen = () => !palette.classList.contains('hidden');
+    const items = () => [...palette.querySelectorAll<HTMLElement>('.command-palette-item')].filter((el) => el.offsetParent);
 
-      if (e.key === 'Escape' && !palette.classList.contains('hidden')) {
-        closePalette();
-      }
-    });
-
-    // Close on backdrop click
-    backdrop?.addEventListener('click', closePalette);
-
-    // Search on input
-    input.addEventListener('input', (e) => {
-      const query = (e.target as HTMLInputElement).value.trim();
-      if (query.length === 0) {
-        showQuickActions();
-      } else {
-        performSearch(query);
-      }
-    });
-
-    // Handle quick action clicks
-    document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        closePalette();
-      });
-    });
+    function setActive(index: number) {
+      const list = items();
+      list.forEach((el, i) => el.classList.toggle('is-active', i === index));
+      list[index]?.scrollIntoView({ block: 'nearest' });
+    }
 
     function openPalette() {
-      palette.classList.remove('hidden');
-      input.focus();
-      input.value = '';
-      showQuickActions();
+      opener = document.activeElement as HTMLElement | null;
+      palette!.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      input!.value = '';
+      showQuickActions();
+      input!.focus();
+      initSearch();
     }
 
     function closePalette() {
-      palette.classList.add('hidden');
+      palette!.classList.add('hidden');
       document.body.style.overflow = '';
+      opener?.focus({ preventScroll: true });
     }
 
     function showQuickActions() {
-      if (quickActions) quickActions.classList.remove('hidden');
-      if (searchResults) searchResults.classList.add('hidden');
+      quickActions!.classList.remove('hidden');
+      searchResults!.classList.add('hidden');
+      setActive(0);
     }
 
     function performSearch(query: string) {
-      if (!fuse || !searchResults || !quickActions) return;
-
+      if (!fuse) return;
       const results = fuse.search(query).slice(0, 10);
-
-      if (results.length === 0) {
-        searchResults.innerHTML = `
-          <div class="px-3 py-8 text-center text-primary-500">
-            No results found for "${query}"
-          </div>
-        `;
+      const rows = results.map(({ item }) => {
+        const row = rowTemplate!.content.cloneNode(true) as DocumentFragment;
+        row.querySelector('a')!.href = item.url;
+        row.querySelector('[data-title]')!.textContent = item.title;
+        row.querySelector('[data-line]')!.textContent = item.description;
+        return row;
+      });
+      if (rows.length) {
+        searchResults!.replaceChildren(...rows);
       } else {
-        searchResults.innerHTML = results
-          .map(
-            ({ item }) => `
-          <a href="${item.url}" class="command-palette-item flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800">
-            <span class="text-xs px-1.5 py-0.5 rounded-sm bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-400">
-              ${item.type}
-            </span>
-            <div class="flex-1 min-w-0">
-              <div class="text-primary-900 dark:text-primary-100 truncate">${item.title}</div>
-              ${item.description ? `<div class="text-xs text-primary-500 truncate">${item.description}</div>` : ''}
-            </div>
-          </a>
-        `
-          )
-          .join('');
+        const none = document.createElement('p');
+        none.className = 'ui-text px-2.5 py-2 text-[var(--ui-soft)]';
+        none.textContent = `Nothing found for "${query}"`;
+        searchResults!.replaceChildren(none);
       }
-
-      quickActions.classList.add('hidden');
-      searchResults.classList.remove('hidden');
+      quickActions!.classList.add('hidden');
+      searchResults!.classList.remove('hidden');
+      setActive(0);
     }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        if (!isOpen()) openPalette();
+        return;
+      }
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        closePalette();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const list = items();
+        if (!list.length) return;
+        e.preventDefault();
+        const now = list.findIndex((el) => el.classList.contains('is-active'));
+        setActive((now + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length);
+      } else if (e.key === 'Enter' && document.activeElement === input) {
+        items().find((el) => el.classList.contains('is-active'))?.click();
+      }
+    });
+
+    document.querySelectorAll('[data-open-search]').forEach((button) => button.addEventListener('click', openPalette));
+    document.getElementById('command-palette-backdrop')?.addEventListener('click', closePalette);
+
+    input.addEventListener('input', () => {
+      const query = input.value.trim();
+      if (query) performSearch(query);
+      else showQuickActions();
+    });
+
+    // The bar's own button does the work, so every part that follows the mode hears of it.
+    palette.querySelectorAll('[data-action="toggle-theme"]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelector<HTMLElement>('[data-theme-toggle]')?.click();
+        closePalette();
+      });
+    });
   }
 
   // Initialize

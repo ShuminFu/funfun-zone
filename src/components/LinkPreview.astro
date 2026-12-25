@@ -94,8 +94,8 @@ projects.forEach(project => {
         if (titleEl) titleEl.textContent = data.title;
         if (contentEl) contentEl.textContent = data.description || 'No description available.';
         if (metaEl) {
-          const typeLabel = data.type === 'post' ? '📝 Post' : '🚀 Project';
-          const growthLabel = data.growth ? ` · ${data.growth}` : '';
+          const typeLabel = data.type === 'post' ? 'Note' : 'Project';
+          const growthLabel = data.growth ? `, ${data.growth}` : '';
           metaEl.textContent = typeLabel + growthLabel;
         }
 

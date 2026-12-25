@@ -62,6 +62,19 @@
 
 ### Changed
 
+- The whole site wears the quiet style measured in `workspace-taste`: a plain
+  page, ink in two strengths, see-through greys, a 45px bar, one 24px serif
+  title per page, line icons, and one black button. The parts are in
+  `src/styles/parts.css`. The new theme `quiet` is the default; the other five
+  stay in the menu, and a reader who picked one keeps it.
+- The garden, public notes and tag pages are lists grouped by month. The switch
+  to cards is still there and is remembered.
+- Home shows the newest notes, then topics, then how notes grow.
+- Headings inside a note are Inter. Only the title of a page is serif, so the
+  Chinese heading font of each page holds fewer characters.
+- The graph fits all notes in its window, shows each note's real growth stage,
+  and loads d3 from the site instead of another host.
+- Search has a button in the bar, and arrow keys and Enter work in it.
 - Classic is rebuilt as single-hue scales. The neutral scale mixed three
   hues, so dark cards had the same lightness as the dark page. The accent
   has a full scale per mode (`accentDark`): blue for light, mint for dark.
@@ -89,6 +102,7 @@
 
 ### Fixed
 
+- What a reader types into search is shown as text and never read as HTML.
 - **Ctrl+K search never opened.** `CommandPalette.astro` used a `define:vars`
   script, which Astro inlines without compiling or bundling. Its TypeScript
   cast was a syntax error in the browser ("Unexpected identifier 'as'"), and

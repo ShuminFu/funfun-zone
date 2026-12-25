@@ -2,24 +2,29 @@
 /**
  * GlobalGraph Component
  *
- * Full-screen graph visualization showing all notes and their connections.
- * Opens in a modal overlay.
+ * All notes and the links between them, in a window over the page. Opens from
+ * the bar or with G; d3 is loaded the first time.
  */
 
 import { getCollection } from 'astro:content';
 import { extractAllLinks } from '../utils/backlinks';
+import { calculateAllGrowth, getEffectiveGrowth, participatesInGrowth } from '../utils/growth';
+import { siteConfig } from '../config';
+import Icon from './Icon.astro';
 
 // Get all posts for the graph
 const posts = await getCollection('posts', ({ data }) => {
   return import.meta.env.PROD ? !data.draft : true;
 });
 
-// Build graph data
+// Build graph data. The stage is the one the garden shows; public notes have none.
+const growthResults = calculateAllGrowth(posts);
 const nodes = posts.map(post => ({
   id: post.id,
   title: post.data.title,
-  growth: post.data.growth || 'seedling',
-  tags: post.data.tags || [],
+  growth: participatesInGrowth(post.data.tags)
+    ? getEffectiveGrowth(growthResults.get(post.id)!, siteConfig.garden.autoGrowth)
+    : 'note',
 }));
 
 // Extract links from content
@@ -37,133 +42,49 @@ for (const post of posts) {
 const graphData = { nodes, links };
 ---
 
-<!-- Graph Toggle Button -->
-<button
-  id="global-graph-toggle"
-  class="graph-fab fixed bottom-6 right-6 z-40 rounded-full border border-primary-200 bg-white p-3 text-primary-700 shadow-lg shadow-primary-900/10 transition-colors hover:border-primary-400 hover:text-primary-900 dark:border-primary-700 dark:bg-primary-900 dark:text-primary-200 dark:shadow-none dark:hover:border-primary-500 dark:hover:text-primary-50"
-  aria-label="Open graph view"
-  title="View all connections (G)"
->
-  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <circle cx="12" cy="12" r="3"/>
-    <circle cx="4" cy="6" r="2"/>
-    <circle cx="20" cy="6" r="2"/>
-    <circle cx="4" cy="18" r="2"/>
-    <circle cx="20" cy="18" r="2"/>
-    <path d="M9.5 10.5L5.5 7.5"/>
-    <path d="M14.5 10.5L18.5 7.5"/>
-    <path d="M9.5 13.5L5.5 16.5"/>
-    <path d="M14.5 13.5L18.5 16.5"/>
-  </svg>
-</button>
-
-<!-- Graph Modal -->
 <div
   id="global-graph-modal"
-  class="on-dark fixed inset-0 z-50 hidden"
+  class="fixed inset-0 z-50 hidden"
   role="dialog"
   aria-modal="true"
   aria-labelledby="graph-title"
 >
-  <!-- Backdrop -->
-  <div class="absolute inset-0 bg-black/80 backdrop-blur-xs" id="graph-backdrop"></div>
+  <div class="absolute inset-0 bg-[var(--ui-scrim)]" id="graph-backdrop"></div>
 
-  <!-- Modal Content -->
-  <div class="relative h-full flex flex-col">
-    <!-- Header -->
-    <header class="flex items-center justify-between px-6 py-4 bg-primary-900/90">
-      <h2 id="graph-title" class="text-xl font-semibold text-white">
-        Knowledge Graph
-      </h2>
-      <div class="flex items-center gap-4">
-        <span class="text-sm text-primary-300">
-          {nodes.length} notes · {links.length} connections
-        </span>
-        <button
-          id="graph-close"
-          class="p-2 text-primary-300 hover:text-white transition-colors"
-          aria-label="Close graph"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
+  <!-- A strip of the page stays in sight around the window. -->
+  <div class="absolute inset-2 flex flex-col overflow-hidden rounded-xl bg-[var(--background)] shadow-[var(--ui-shadow-menu)] sm:inset-10">
+    <header class="ui-bar flex-none">
+      <h2 id="graph-title" class="ui-text font-medium">All connections</h2>
+      <span class="ui-meta ml-2 mr-auto truncate">{nodes.length} notes, {links.length} links</span>
+      <button id="graph-close" type="button" class="ui-icon-btn" aria-label="Close graph"><Icon name="close" /></button>
     </header>
 
-    <!-- Graph Container -->
-    <div id="global-graph-container" class="flex-1 relative">
-      <!-- D3 will render here -->
-    </div>
+    <div id="global-graph-container" class="relative min-h-0 flex-1"></div>
 
-    <!-- Legend -->
-    <footer class="px-6 py-3 bg-primary-900/90 flex items-center gap-6 text-sm">
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full" style="background: var(--growth-seedling)"></span>
-        <span class="text-primary-300">Seedling</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full" style="background: var(--growth-budding)"></span>
-        <span class="text-primary-300">Budding</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="h-3 w-3 rounded-full" style="background: var(--growth-evergreen)"></span>
-        <span class="text-primary-300">Evergreen</span>
-      </div>
-      <div class="ml-auto text-primary-400">
-        Drag to move · Scroll to zoom · Click to navigate
-      </div>
+    <footer class="ui-meta flex flex-none flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--ui-line)] px-3 py-3">
+      {(['seedling', 'budding', 'evergreen'] as const).map((stage) => (
+        <span class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full" style={`background: var(--growth-${stage})`}></span>
+          <span class="first-letter:uppercase">{stage}</span>
+        </span>
+      ))}
+      <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-[var(--ui-soft)]"></span>Public note</span>
+      <span class="ml-auto hidden sm:block">Drag to move, scroll to zoom, click to open</span>
     </footer>
   </div>
 </div>
 
-<style>
-  /* Below desktop width the button sits on top of the text column. It slides
-     away while the reader scrolls down and returns on any scroll up. */
-  .graph-fab {
-    transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-
-  @media (max-width: 1023px) {
-    .graph-fab[data-away] {
-      transform: translateY(5rem);
-      opacity: 0;
-      pointer-events: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .graph-fab {
-      transition: none;
-    }
+<style is:global>
+  #global-graph-container .is-far text {
+    display: none;
   }
 </style>
 
-<script is:inline>
-  (function () {
-    var last = window.scrollY;
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var fab = document.getElementById('global-graph-toggle');
-        var y = window.scrollY;
-        // Ignore tiny movements so the button does not flicker.
-        if (fab && Math.abs(y - last) > 8) {
-          if (y > last && y > 160) fab.setAttribute('data-away', '');
-          else fab.removeAttribute('data-away');
-          last = y;
-        }
-        ticking = false;
-      });
-    }, { passive: true });
-  })();
-</script>
+<script type="application/json" id="global-graph-data" set:html={JSON.stringify(graphData).replace(/</g, '\\u003c')}></script>
 
-<script define:vars={{ graphData }}>
-  // D3.js for global graph
-  async function initGlobalGraph() {
+<script>
+  // @ts-nocheck
+  function initGlobalGraph() {
     const modal = document.getElementById('global-graph-modal');
     const toggle = document.getElementById('global-graph-toggle');
     const close = document.getElementById('graph-close');
@@ -171,30 +92,32 @@ const graphData = { nodes, links };
     const container = document.getElementById('global-graph-container');
 
     if (!modal || !toggle || !container) return;
+    // Both load events call this.
+    if (modal.dataset.bound) return;
+    modal.dataset.bound = '1';
 
+    const graphData = JSON.parse(document.getElementById('global-graph-data').textContent);
     let simulation = null;
     let isOpen = false;
 
-    // Open modal
     function openGraph() {
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       isOpen = true;
+      close.focus();
       renderGraph();
     }
 
-    // Close modal
     function closeGraph() {
       modal.classList.add('hidden');
       document.body.style.overflow = '';
       isOpen = false;
-      if (simulation) {
-        simulation.stop();
-      }
+      simulation?.stop();
+      toggle.focus({ preventScroll: true });
     }
 
     toggle.addEventListener('click', openGraph);
-    close?.addEventListener('click', closeGraph);
+    close.addEventListener('click', closeGraph);
     backdrop?.addEventListener('click', closeGraph);
 
     // Keyboard shortcuts
@@ -211,8 +134,8 @@ const graphData = { nodes, links };
     });
 
     async function renderGraph() {
-      // Dynamically import D3
-      const d3 = await import('https://cdn.jsdelivr.net/npm/d3@7/+esm');
+      const d3 = await import('d3');
+      if (!isOpen) return;
 
       // Clear previous
       container.innerHTML = '';
@@ -234,6 +157,8 @@ const graphData = { nodes, links };
         .scaleExtent([0.2, 4])
         .on('zoom', (event) => {
           g.attr('transform', event.transform);
+          // Too small to read is too small to show: on a phone the names come with zooming in.
+          g.classed('is-far', event.transform.k < 0.6);
         });
 
       svg.call(zoom);
@@ -244,25 +169,37 @@ const graphData = { nodes, links };
           case 'seedling': return 'var(--growth-seedling)';
           case 'budding': return 'var(--growth-budding)';
           case 'evergreen': return 'var(--growth-evergreen)';
-          default: return 'rgb(var(--color-primary-400))';
+          default: return 'var(--ui-soft)';
         }
       }
 
-      // Create force simulation
+      const linkCount = new Map();
+      for (const { source, target } of graphData.links) {
+        for (const end of [source.id ?? source, target.id ?? target]) linkCount.set(end, (linkCount.get(end) ?? 0) + 1);
+      }
+      const isLinked = (d) => linkCount.has(d.id);
+
+      // Linked notes sit in the middle and notes without a link form a ring
+      // around them. The pull along y is stronger, so the shape is as wide as the window.
+      const ring = Math.min(width, height) * 0.62;
       simulation = d3.forceSimulation(graphData.nodes)
-        .force('link', d3.forceLink(graphData.links).id(d => d.id).distance(100))
-        .force('charge', d3.forceManyBody().strength(-300))
-        .force('center', d3.forceCenter(width / 2, height / 2))
-        .force('collision', d3.forceCollide().radius(30));
+        .force('link', d3.forceLink(graphData.links).id(d => d.id).distance(70))
+        .force('charge', d3.forceManyBody().strength(d => isLinked(d) ? -260 : -40))
+        .force('x', d3.forceX(width / 2).strength(0.06 * Math.max(1, height / width)))
+        .force('y', d3.forceY(height / 2).strength(0.06 * Math.max(1, width / height)))
+        .force('ring', d3.forceRadial(ring, width / 2, height / 2).strength(d => isLinked(d) ? 0 : 0.5))
+        .force('collision', d3.forceCollide().radius(d => isLinked(d) ? 26 : 12))
+        .stop();
+      // Settle before the first paint: the reader finds a map, not a movement.
+      simulation.tick(300);
 
       // Draw links
       const link = g.append('g')
         .selectAll('line')
         .data(graphData.links)
         .join('line')
-        .style('stroke', 'rgb(var(--color-primary-600))')
-        .attr('stroke-opacity', 0.6)
-        .attr('stroke-width', 1.5);
+        .style('stroke', 'var(--ui-elbow)')
+        .attr('stroke-width', 1);
 
       // Draw nodes
       const node = g.append('g')
@@ -277,19 +214,28 @@ const graphData = { nodes, links };
 
       // Node circles
       node.append('circle')
-        .attr('r', 8)
+        .attr('r', 6)
         .style('fill', d => getColor(d.growth))
-        .style('stroke', 'rgb(var(--color-primary-950))')
+        .style('stroke', 'var(--background)')
         .attr('stroke-width', 2);
 
-      // Node labels
+      // Only linked notes are named, or 67 names would cover each other. The
+      // others say theirs under the pointer.
+      const shorten = (title) => {
+        const chars = Array.from(title);
+        return chars.length > 18 ? chars.slice(0, 17).join('') + '…' : title;
+      };
+      const restLabel = (d) => isLinked(d) ? shorten(d.title) : '';
+      node.append('title').text(d => d.title);
       node.append('text')
-        .text(d => d.title)
-        .attr('x', 12)
+        .text(restLabel)
+        .attr('x', 10)
         .attr('y', 4)
-        .style('fill', 'rgb(var(--color-primary-200))')
-        .attr('font-size', '12px')
-        .attr('font-family', 'system-ui, sans-serif');
+        .style('fill', 'var(--ui-soft)')
+        .style('paint-order', 'stroke')
+        .style('stroke', 'var(--background)')
+        .style('stroke-width', '3px')
+        .attr('font-size', '12px');
 
       // Click to navigate
       node.on('click', (event, d) => {
@@ -297,20 +243,22 @@ const graphData = { nodes, links };
       });
 
       // Hover effects
-      node.on('mouseenter', function() {
+      node.on('mouseenter', function(event, d) {
+        d3.select(this).raise().select('text').text(d.title).style('fill', 'var(--ui-ink)');
         d3.select(this).select('circle')
           .transition()
-          .duration(200)
-          .attr('r', 12);
-      }).on('mouseleave', function() {
+          .duration(120)
+          .attr('r', 9);
+      }).on('mouseleave', function(event, d) {
+        d3.select(this).select('text').text(restLabel(d)).style('fill', 'var(--ui-soft)');
         d3.select(this).select('circle')
           .transition()
-          .duration(200)
-          .attr('r', 8);
+          .duration(120)
+          .attr('r', 6);
       });
 
-      // Update positions on tick
-      simulation.on('tick', () => {
+      // Positions change only while a note is dragged.
+      const place = () => {
         link
           .attr('x1', d => d.source.x)
           .attr('y1', d => d.source.y)
@@ -318,7 +266,9 @@ const graphData = { nodes, links };
           .attr('y2', d => d.target.y);
 
         node.attr('transform', d => `translate(${d.x},${d.y})`);
-      });
+      };
+      place();
+      simulation.on('tick', place);
 
       // Drag functions
       function dragstarted(event) {
@@ -338,8 +288,14 @@ const graphData = { nodes, links };
         event.subject.fy = null;
       }
 
-      // Center on initial load
-      svg.call(zoom.transform, d3.zoomIdentity.translate(0, 0).scale(0.8));
+      // Fit everything, names included, into the window.
+      if (width < 640) g.classed('is-far', true);
+      const box = g.node().getBBox();
+      const scale = Math.min(width < 640 ? 0.59 : 1.2, (width - 48) / box.width, (height - 48) / box.height);
+      svg.call(zoom.transform, d3.zoomIdentity
+        .translate(width / 2, height / 2)
+        .scale(scale)
+        .translate(-(box.x + box.width / 2), -(box.y + box.height / 2)));
     }
   }
 

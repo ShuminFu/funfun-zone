@@ -12,7 +12,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import PostCard from '../../../components/PostCard.astro';
-import PostListItem from '../../../components/PostListItem.astro';
+import NoteList from '../../../components/NoteList.astro';
+import Tags from '../../../components/Tags.astro';
 import Pagination from '../../../components/Pagination.astro';
 import { siteConfig } from '../../../config';
 import { isNote } from '../../../utils/growth';
@@ -47,48 +48,23 @@ const allTags = [...new Set(page.data.flatMap((post) => post.data.tags || []))].
 <BaseLayout title={`Garden - Page ${page.currentPage}`} description="Posts growing in this garden.">
   <Header slot="header" />
 
-  <div class:list={["mx-auto px-4 py-8 sm:py-12", isList ? "max-w-3xl" : "max-w-5xl"]}>
-    <!-- Header -->
-    <div class="mb-8">
-      <h1 class="text-3xl font-semibold text-primary-900 dark:text-primary-100 mb-2">
-        The Garden
-      </h1>
-      <p class="text-primary-600 dark:text-primary-400">
-        Page {page.currentPage} of {page.lastPage}
-      </p>
+  <div class:list={["ui-page", isList ? "max-w-3xl" : "max-w-5xl"]}>
+    <h1 class="ui-title mb-2">Garden</h1>
+    <p class="ui-lead mb-5">Page {page.currentPage} of {page.lastPage}</p>
+
+    {allTags.length > 0 && <div class="mb-9"><Tags tags={allTags} /></div>}
+
+    <div class="mb-12">
+      {isList ? <NoteList posts={page.data} /> : (
+        <div class="grid gap-3 md:grid-flow-dense md:grid-cols-2 lg:grid-cols-3">
+          {page.data.map((post) => (
+            <div class:list={["flex min-w-0 flex-col", post.data.icon && "md:col-span-2"]}>
+              <PostCard headingLevel={2} post={post} />
+            </div>
+          ))}
+        </div>
+      )}
     </div>
-
-    <!-- Tags Filter -->
-    {allTags.length > 0 && (
-      <div class="mb-8 flex flex-wrap gap-2">
-        <span class="text-sm text-primary-600 dark:text-primary-400 mr-2">Filter by tag:</span>
-        {allTags.map((tag) => (
-          <a
-            href={`/posts/tag/${tag}/`}
-            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-700 dark:bg-primary-800 dark:text-primary-300 hover:bg-accent-100 dark:hover:bg-accent-900/30 hover:text-accent-700 dark:hover:text-accent-300 transition-colors"
-          >
-            #{tag}
-          </a>
-        ))}
-      </div>
-    )}
-
-    <!-- Posts -->
-    {isList ? (
-      <div class="divide-y divide-primary-100 dark:divide-primary-800 mb-12">
-        {page.data.map((post) => (
-          <PostListItem post={post} />
-        ))}
-      </div>
-    ) : (
-      <div class="mb-12 grid grid-cols-1 gap-6 md:grid-flow-dense md:grid-cols-2 lg:grid-cols-3">
-        {page.data.map((post) => (
-          <div class:list={["flex min-w-0 flex-col", post.data.icon && "md:col-span-2"]}>
-            <PostCard headingLevel={2} post={post} />
-          </div>
-        ))}
-      </div>
-    )}
 
     <!-- Pagination -->
     <Pagination

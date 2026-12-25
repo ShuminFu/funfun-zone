@@ -80,9 +80,10 @@ export interface MyceliumConfig {
 }
 
 export type ThemeName =
+  | 'quiet'       // Black on white, blue links (default)
   | 'sage'        // Therapeutic sage greens
   | 'anthropic'   // Warm cream paper, terracotta accent
-  | 'classic'     // Pre-Mycelium AstroPaper (default; blue light, teal dark)
+  | 'classic'     // Pre-Mycelium AstroPaper (blue light, teal dark)
   | 'nord'        // Nord color palette
   | 'minimal'     // Grayscale
   ;
@@ -117,7 +118,7 @@ export const siteConfig: MyceliumConfig = {
   timezone: 'Asia/Bangkok',
 
   // Appearance
-  theme: 'classic',
+  theme: 'quiet',
   fonts: {
     body: 'Inter',
     heading: 'Source Serif 4',
@@ -128,7 +129,7 @@ export const siteConfig: MyceliumConfig = {
   navigation: {
     items: [
       { title: 'Garden', url: '/posts/' },
-      { title: 'Public Notes', url: '/notes/' },
+      { title: 'Public notes', url: '/notes/' },
       { title: 'About', url: '/about/' },
     ],
     showSocialLinks: true,
@@ -171,7 +172,7 @@ export const siteConfig: MyceliumConfig = {
     showReadingTime: true,
     showWordCount: false,
     showTags: true,
-    layout: 'grid',        // 'grid' = card grid, 'list' = blog-style list
+    layout: 'list',        // 'list' = one line a note, by month; 'grid' = cards
     pagination: 'pages',   // 'pages' = numbered pages, 'infinite' = infinite scroll
   },
 

@@ -1,6 +1,6 @@
 ---
 name: workspace-taste
-description: Draw mock interfaces of a chat or agent product in the quiet style measured on Claude's own pages. Use when a note needs a mock thread list, chat, status marks, checklist, "what it is doing now" line, file card, side window, reply box, project list, form, settings, menu, usage numbers, loading or empty page, when asked to make a mock "look like Claude", or when such a mock looks off (spacing, greys, icon weight, Chinese text). Not for this site's own pages and components; design-audit covers those.
+description: Draw mock interfaces of a chat or agent product in the quiet style measured on Claude's own pages. Use when a note needs a mock thread list, chat, status marks, checklist, "what it is doing now" line, file card, side window, reply box, project list, form, settings, menu, usage numbers, loading or empty page, when asked to make a mock "look like Claude", or when such a mock looks off (spacing, greys, icon weight, Chinese text). The site's own pages follow the same rules, but are built from src/styles/parts.css; design-audit checks those.
 ---
 
 # Workspace taste
@@ -12,6 +12,11 @@ The values were measured on Claude's project, settings and library pages. The
 fonts are stand-ins, the icons are redrawn and the content is invented. The
 same values are drawn as 23 pieces on a canvas:
 https://funfun.zone/taste/claude-projects/
+
+The site itself wears this style too. Its own parts are the `ui-*` classes in
+`src/styles/parts.css`, made from the same numbers but tied to the site's
+colour themes. Use those for a page or component of the site, and the `ws`
+stylesheet here for a mock inside a note. The rules below hold for both.
 
 ## Use it
 

@@ -19,18 +19,14 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= maxDepth);
 
 {toc.length > 0 && (
   <nav class="toc" aria-label="Table of contents">
-    <h2 class="text-sm font-semibold text-primary-600 dark:text-primary-400 mb-3">
-      On this page
-    </h2>
-    <ul class="space-y-2 text-sm">
+    <h2 class="ui-group mb-1.5 px-2.5">On this page</h2>
+    <ul class="space-y-px">
       {toc.map((heading) => (
-        <li
-          style={`padding-left: ${(heading.depth - 2) * 12}px`}
-          class="toc-item"
-        >
+        <li class="toc-item">
           <a
             href={`#${heading.slug}`}
-            class="toc-link block py-1 text-primary-600 dark:text-primary-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors border-l-2 border-transparent hover:border-accent-500 pl-3 -ml-3"
+            class="toc-link"
+            style={`padding-left: ${10 + (heading.depth - 2) * 12}px`}
             data-heading={heading.slug}
           >
             {heading.text}
@@ -42,14 +38,23 @@ const toc = headings.filter(h => h.depth >= 2 && h.depth <= maxDepth);
 )}
 
 <style>
-  .toc-link.active {
-    color: rgb(var(--color-accent-600));
-    border-left-color: rgb(var(--color-accent-500));
-    font-weight: 500;
+  .toc-link {
+    display: block;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: var(--ui-soft);
+    font-size: 13px;
+    line-height: 18px;
   }
 
-  .dark .toc-link.active {
-    color: rgb(var(--color-accent-400));
+  .toc-link:hover {
+    background: var(--ui-fill);
+    color: var(--ui-ink);
+  }
+
+  .toc-link.active {
+    background: var(--ui-selected);
+    color: var(--ui-ink);
   }
 </style>
 

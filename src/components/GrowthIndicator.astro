@@ -14,11 +14,9 @@ export interface Props {
   status: GrowthStatus;
   showLabel?: boolean;
   size?: 'sm' | 'md' | 'lg';
-  /** Filter tabs inherit the button color so a stage tint does not vanish on the active tab. */
-  tint?: boolean;
 }
 
-const { status, showLabel = false, size = 'md', tint = true } = Astro.props;
+const { status, showLabel = false, size = 'md' } = Astro.props;
 
 const sizeClasses = {
   sm: 'w-4 h-4',
@@ -38,15 +36,12 @@ const descriptions = {
   evergreen: 'Mature and well-tended',
 };
 
-// Idle tabs keep the stage color on the svg, where the tab script can remove it.
-const iconClass = [sizeClasses[size], !tint && `growth-${status}`];
+// The mark wears the stage's colour, its name does not: colour stays small.
+const iconClass = [sizeClasses[size], `growth-${status}`];
 ---
 
 <span
-  class:list={[
-    'inline-flex items-center gap-1.5',
-    tint && `growth-${status}`,
-  ]}
+  class="inline-flex items-center gap-1.5"
   title={descriptions[status]}
 >
   {status === 'seedling' && (
@@ -106,6 +101,6 @@ const iconClass = [sizeClasses[size], !tint && `growth-${status}`];
   )}
 
   {showLabel && (
-    <span class="text-sm font-medium">{labels[status]}</span>
+    <span>{labels[status]}</span>
   )}
 </span>
