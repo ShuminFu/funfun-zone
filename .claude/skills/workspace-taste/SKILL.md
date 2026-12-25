@@ -39,6 +39,10 @@ What no example shows, build from the rules below and the numbers in
 it pressed or filled in, is it chosen, does it float? That gives its ground,
 corner and height. Do not invent a new colour or size for it.
 
+When no rule covers it, or two of them pull apart, read [why.md](why.md). It
+gives the reason behind each habit of the page, a way to check it, and the weak
+spots not to copy.
+
 ### In a note
 
 `post-figures` says what a figure should show. This is how a mock goes in.
@@ -206,6 +210,7 @@ happening now: a few orange dots, a sentence, sometimes a file name.
 - Look at 1280 and 375px, light and dark. No row may widen the page.
 - In a grey screenshot, the row that waits for someone is still found first.
 - Tab through the note. Focus stops only on controls that work.
+- Go through the six checks in [why.md](why.md).
 - Looks crowded or loose: check the numbers in [measures.md](measures.md)
   before you change one by feel. In Chinese, check the line height first.
 
