@@ -193,16 +193,7 @@
   .mark.is-waiting { color: var(--waiting); }
   .mark.is-ready { color: var(--ready); }
   .unread { width: 6px; height: 6px; border-radius: 50%; background: var(--unread); }
-  /* Working: an arc of 200° goes round in two seconds and leaves dots that fade. The dots themselves do not turn. */
-  .mark-arc { transform-origin: 8px 8px; animation: ws-turn 2s steps(60) infinite; }
-  .mark-trail circle { opacity: 0; animation: ws-trail 2s cubic-bezier(.37, 0, .63, 1) infinite; }
-  .mark-trail circle:nth-child(2) { animation-delay: -1.75s; }
-  .mark-trail circle:nth-child(3) { animation-delay: -1.5s; }
-  .mark-trail circle:nth-child(4) { animation-delay: -1.25s; }
-  .mark-trail circle:nth-child(5) { animation-delay: -1s; }
-  .mark-trail circle:nth-child(6) { animation-delay: -.75s; }
-  .mark-trail circle:nth-child(7) { animation-delay: -.5s; }
-  .mark-trail circle:nth-child(8) { animation-delay: -.25s; }
+  /* How the working mark moves stands after section 19. */
 
   /* ---------- 7. Thread list: no boxes and no rules between rows ---------- */
   .list-group { display: flex; align-items: center; gap: 4px; height: 28px; margin: 15px 0 6px; padding: 0 12px; color: var(--ink-soft); font: var(--t-control); white-space: nowrap; }
@@ -514,11 +505,28 @@
 
   /* ---------- 19. Stopping: a Pause button adds is-paused; reduced motion is the reader's own setting ---------- */
   &.is-paused * { animation-play-state: paused !important; }
+  &.is-paused { --ws-play: paused; }                      /* for the working mark */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .live-mark i { display: none; }                       /* one dot of 7px is left */
     .live-mark::after { inset: 6.5px; scale: 1; }
   }
+}
+
+/* Section 6, the working mark: an arc of 200° goes round in two seconds and leaves dots that fade. The dots themselves do not turn.
+   A mark is drawn with <use>, and a rule that starts with .ws does not reach inside that copy. So these start with the symbol. */
+#ws-m-working {
+  .mark-arc { transform-origin: 8px 8px; animation: ws-turn 2s steps(60) infinite; }
+  .mark-trail circle { opacity: 0; animation: ws-trail 2s cubic-bezier(.37, 0, .63, 1) infinite; }
+  .mark-trail circle:nth-child(2) { animation-delay: -1.75s; }
+  .mark-trail circle:nth-child(3) { animation-delay: -1.5s; }
+  .mark-trail circle:nth-child(4) { animation-delay: -1.25s; }
+  .mark-trail circle:nth-child(5) { animation-delay: -1s; }
+  .mark-trail circle:nth-child(6) { animation-delay: -.75s; }
+  .mark-trail circle:nth-child(7) { animation-delay: -.5s; }
+  .mark-trail circle:nth-child(8) { animation-delay: -.25s; }
+  :is(.mark-arc, .mark-trail circle) { animation-play-state: var(--ws-play, running); }
+  @media (prefers-reduced-motion: reduce) { :is(.mark-arc, .mark-trail circle) { animation: none; } }
 }
 
 /* Movement for sections 6, 10, 13 and 14. Keyframes cannot be nested, so their names carry the prefix. */
