@@ -18,7 +18,7 @@
   measured and redrawn as 23 pieces on a canvas to pan and zoom; on a phone
   they stack in one column. The page carries its own fonts. The skill
   `workspace-taste` holds the same values as a stylesheet with examples, for
-  mock interfaces in notes.
+  mock interfaces in notes. Its `why.md` gives the reasons behind the style.
 
 ### Performance
 

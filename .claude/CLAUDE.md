@@ -49,7 +49,8 @@ This is a digital garden publishing system built with Astro + Obsidian.
   `node .claude/skills/post-review/scripts/post-audit.mjs`
 - `.claude/skills/workspace-taste/` - mock chat and agent interfaces for
   notes, in the quiet style measured on Claude's own pages: stylesheet,
-  example pages, tables of measured sizes, English and Chinese.
+  example pages, tables of measured sizes, and why the style works,
+  English and Chinese.
 
 ## Commands
 
