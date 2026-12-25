@@ -60,6 +60,6 @@ Cloudflare Pages, static output. See [docs/cloudflare-pages.md](docs/cloudflare-
 
 ## Theme
 
-Titles use Source Serif 4 with Noto Serif SC for Chinese. Navigation, buttons, and meta stay in Inter. Five color themes: classic (default, AstroPaper grey-blue), sage (green), anthropic (warm cream paper), nord (cool grey-blue), and minimal (near-white / grey). Accent stays on links and small marks.
+The site follows the quiet style described in `.claude/skills/workspace-taste/`: a white page, black ink, see-through greys, and color only where it means something. The title of a page uses Source Serif 4 with Noto Serif SC for Chinese; headings, navigation, buttons, and meta are Inter. Six color themes: quiet (default, neutral grey with blue links), classic (AstroPaper grey-blue), sage (green), anthropic (warm cream paper), nord (cool grey-blue), and minimal (near-white / grey). Accent stays on links and small marks.
 
 `npm run update-theme` merges upstream theme updates. It will conflict if theme files here have local edits (date timezone, HTML-link backlinks, embed CSS aliases, footer link).

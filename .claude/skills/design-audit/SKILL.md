@@ -65,7 +65,9 @@ real pair; meta text that passes on the page can fail on a tinted chip.
 outlined tags to hold together, the page will read as a wireframe. Give the
 page a faint tint and the card a real surface, drop rules that spacing can
 replace, and fill small chips. Use border, fill, radius and shadow to set
-apart the one thing that needs it.
+apart the one thing that needs it. This site goes further: the page is plain,
+lists have no cards at all, and what must lie on the page gets a 3% ground.
+`workspace-taste` has the rules and the reasons.
 
 **One edge, one focal point.** The hero shares a left edge with the content
 below it. The heaviest element on a screen should be the most important.
@@ -98,13 +100,15 @@ choose a hue and a chroma curve (low at both ends, highest around 500 to
 | What | File |
 | --- | --- |
 | Theme ramps (source of truth) | `src/themes/index.ts` |
-| Classic fallback values, status tokens, prose, `card` utilities | `src/styles/global.css` |
+| Quiet fallback values, status and topic tokens, prose | `src/styles/global.css` |
+| Bar, buttons, menus, rows, cards, fields (`ui-*`) | `src/styles/parts.css` |
+| Line icons | `src/components/Icon.astro` |
 | Theme applied before first paint, per mode | inline script in `src/layouts/BaseLayout.astro` |
 | Typography plugin colours | `tailwind.config.mjs` |
 | Code block palettes | `shikiConfig` in `astro.config.mjs` |
 
-Change Classic's ramp in `src/themes/index.ts` and mirror it in the
-`:root` / `.dark` fallback block of `global.css`.
+Quiet is the default theme. Change its ramp in `src/themes/index.ts` and
+mirror it in the `:root` / `.dark` fallback block of `global.css`.
 
 ## Before you call it done
 

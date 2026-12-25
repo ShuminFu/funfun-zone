@@ -50,5 +50,5 @@ for (const target of targets) {
 if (!dry) {
   block = block.slice(0, rs) + seg + block.slice(re);
   fs.writeFileSync(file, src.slice(0, start) + block + src.slice(end));
-  console.log(`wrote ${file}. Run theme-audit.mjs, and mirror Classic changes into src/styles/global.css.`);
+  console.log(`wrote ${file}. Run theme-audit.mjs, and mirror Quiet changes into src/styles/global.css.`);
 }
